@@ -38,6 +38,11 @@ The palette is inspired by the supplied sign-in screenshot. Theme colors are def
 | Pink accent | `#D5A0C3` |
 
 Run `npm run typecheck` to check the TypeScript interfaces and application code.
+## Home page artwork
+
+The full-width background is an original, locally rendered city illustration at `public/ait-city-hero.png`. To regenerate it, run `node scripts/generate-hero.mjs`. The renderer uses Node.js built-in modules.
+
+The home page uses a separate artwork layout on smaller screens. Module cards open the corresponding feature details.
 ## Website settings
 
 Copy `.env.example` to `.env.local` and fill in the available values. Restart the development server after changes. Frontend settings are included at build time.
@@ -59,4 +64,5 @@ The enquiry API runs in the Vite development and preview servers. A static-only 
 - Verify the contact delivery workflow and test links and forms on mobile and desktop.
 
 The current logo and dashboard illustration are placeholders. Prices are sample values from the supplied documentation.
+
 

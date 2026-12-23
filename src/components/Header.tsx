@@ -5,7 +5,7 @@ import type { HeaderProps } from '../types/erp'
 import { Logo } from './Logo'
 export function Header({onSignIn}: HeaderProps) {
   const [open,setOpen] = useState(false)
-  return <header className="sticky top-0 z-30 bg-white border-b border-[#ded5e5]">
+  return <header className="site-header sticky top-0 z-30">
     <div className="wrap flex items-center justify-between gap-5 h-[76px]">
       <Logo/>
       <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-5 2xl:gap-7">
@@ -16,8 +16,9 @@ export function Header({onSignIn}: HeaderProps) {
         <button onClick={() => setOpen(!open)} className="xl:hidden flex items-center gap-1.5 font-semibold text-navy" aria-expanded={open} aria-label="Toggle menu">{open ? <X size={21}/> : <Menu size={21}/>} <span className="hidden sm:inline">Menu</span></button>
       </div>
     </div>
-    {open && <nav aria-label="Mobile navigation" className="xl:hidden border-t border-slate-100 bg-white px-6 py-3 grid sm:grid-cols-2 gap-1">
+    {open && <nav aria-label="Mobile navigation" className="xl:hidden mobile-nav px-6 py-3 grid sm:grid-cols-2 gap-1">
       {links.map(({label,id}) => <a key={id} href={'#'+id} onClick={() => setOpen(false)} className="py-2.5 px-3 rounded-lg hover:bg-pale font-semibold">{label}</a>)}
     </nav>}
   </header>
 }
+

@@ -1,3 +1,4 @@
+import { Preview } from '../components/Preview' 
 import { Target, Eye, CircleCheck, ArrowRight } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
 export function About() { return <section id="about" className="section-pad">
@@ -13,4 +14,5 @@ export function About() { return <section id="about" className="section-pad">
             <p className="text-sm text-slate-500 sm:col-span-2">Mission, vision and values are proposed for AIT review.</p>
           </div>
         </div>
-      </section> }
+      <div className="wrap mt-12"><h3 className="text-2xl font-bold mb-5">Workspace preview</h3><Preview/></div></section> }
+

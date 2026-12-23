@@ -1,15 +1,14 @@
-import { createElement, useState } from 'react'
+import { createElement } from 'react'
 import { CircleCheck } from 'lucide-react'
 import { modules } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
-export function Features() {
- const [active,setActive] = useState(0)
+export function Features({active,onSelect}: {active: number; onSelect: (index: number) => void}) {
  return <section id="features" className="section-pad">
         <div className="wrap">
           <SectionHeading tag="Features" title="Explore the ERP modules.">Choose an area to see what your teams can manage in AIT ERP.</SectionHeading>
           <div className="grid lg:grid-cols-[.9fr_1.1fr] gap-6">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5" aria-label="ERP modules">
-              {modules.map(({name,icon:Icon},i) => <button key={name} onClick={() => setActive(i)} aria-pressed={active===i} className={'flex items-center gap-2.5 text-left px-4 py-3 rounded-xl border font-semibold transition '+(active===i?'bg-brand border-brand text-white':'bg-white border-[#ded5e5] hover:bg-pale')}><Icon size={19} className="shrink-0"/>{name}</button>)}
+              {modules.map(({name,icon:Icon},i) => <button key={name} onClick={() => onSelect(i)} aria-pressed={active===i} className={'flex items-center gap-2.5 text-left px-4 py-3 rounded-xl border font-semibold transition '+(active===i?'bg-brand border-brand text-white':'bg-white border-[#ded5e5] hover:bg-pale')}><Icon size={19} className="shrink-0"/>{name}</button>)}
             </div>
             <div className="rounded-2xl bg-pale border border-[#ddd0e4] p-7 sm:p-10 flex flex-col justify-center" aria-live="polite">
               {createElement(modules[active].icon,{size:32,className:'text-brand mb-5'})}
@@ -21,3 +20,5 @@ export function Features() {
         </div>
       </section>
 }
+
+

@@ -10,10 +10,12 @@ import { Features } from './sections/Features'
 import { Benefits } from './sections/Benefits'
 import { Pricing } from './sections/Pricing'
 import { Contact } from './sections/Contact'
+import { modules } from './data/content'
 import type { PlanName } from './types/erp'
 
 export function App() {
   const [plan, setPlan] = useState<PlanName | ''>('')
+  const [activeModule, setActiveModule] = useState(0)
   const [dialog, setDialog] = useState<'signin' | 'privacy' | null>(null)
 
   function openLogin() {
@@ -27,14 +29,19 @@ export function App() {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  function selectModule(name: string) {
+    const index = modules.findIndex(module => module.name === name)
+    if (index >= 0) setActiveModule(index)
+  }
+
   return <>
     <Header onSignIn={openLogin}/>
     <main>
       <Home/>
-      <Highlights/>
+      <Highlights onSelect={selectModule}/>
       <About/>
       <HowItWorks/>
-      <Features/>
+      <Features active={activeModule} onSelect={setActiveModule}/>
       <Benefits/>
       <Pricing onChoose={choosePlan}/>
       <Contact plan={plan} onPlanChange={setPlan}/>

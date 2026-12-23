@@ -1,8 +1,8 @@
 import { Sparkles, LayoutDashboard, Users, BriefcaseBusiness, Boxes, Wallet, CalendarDays, Bell, ChevronRight } from 'lucide-react'
 export function Preview() {
   const screenshotUrl = import.meta.env.VITE_ERP_SCREENSHOT_URL
-  if (screenshotUrl) return <div className="hero-art"><img src={screenshotUrl} alt="AIT Operation ERP dashboard screenshot" className="w-full rounded-2xl border border-[#d5c9df] shadow-xl"/></div>
-  return <div className="hero-art" role="img" aria-label="Illustrative preview of the AIT ERP dashboard with project, stock and activity summaries">
+  if (screenshotUrl) return <div className="workspace-preview"><img src={screenshotUrl} alt="AIT Operation ERP dashboard screenshot" className="w-full rounded-2xl border border-[#d5c9df] shadow-xl"/></div>
+  return <div className="workspace-preview" role="img" aria-label="Illustrative preview of the AIT ERP dashboard with project, stock and activity summaries">
     <div className="art-orbit"/>
     <div className="preview-window">
       <div className="flex items-center gap-1.5 h-9 px-3 border-b border-[#ded5e5] bg-white">
@@ -39,3 +39,4 @@ export function Preview() {
     </div>
   </div>
 }
+
