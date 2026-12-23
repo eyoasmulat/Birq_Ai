@@ -1,5 +1,5 @@
 import { createElement } from 'react'
-import { CircleCheck } from 'lucide-react'
+import { ArrowRight, CircleCheck } from 'lucide-react'
 import { modules } from '../data/content'
 import { SectionHeading } from '../components/SectionHeading'
 export function Features({active,onSelect}: {active: number; onSelect: (index: number) => void}) {
@@ -17,9 +17,11 @@ export function Features({active,onSelect}: {active: number; onSelect: (index: n
               <ul className="space-y-3 mt-6">{modules[active].items.map(item => <li key={item} className="flex items-center gap-3 font-semibold"><CircleCheck size={19} className="text-brand shrink-0"/>{item}</li>)}</ul>
             </div>
           </div>
+          <a href="/features" className="inline-flex items-center gap-2 text-brand font-bold mt-6">Explore core features <ArrowRight size={18}/></a>
         </div>
       </section>
 }
+
 
 
 
