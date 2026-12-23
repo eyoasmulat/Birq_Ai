@@ -1,17 +1,17 @@
 import { Sparkles, LayoutDashboard, Users, BriefcaseBusiness, Boxes, Wallet, CalendarDays, Bell, ChevronRight } from 'lucide-react'
 export function Preview() {
   const screenshotUrl = import.meta.env.VITE_ERP_SCREENSHOT_URL
-  if (screenshotUrl) return <div className="workspace-preview"><img src={screenshotUrl} alt="AIT Operation ERP dashboard screenshot" className="w-full rounded-2xl border border-[#d5c9df] shadow-xl"/></div>
-  return <div className="workspace-preview" role="img" aria-label="Illustrative preview of the AIT ERP dashboard with project, stock and activity summaries">
+  if (screenshotUrl) return <div className="workspace-preview"><img src={screenshotUrl} alt="Birqai ERP dashboard screenshot" className="w-full rounded-2xl border border-[#d5c9df] shadow-xl"/></div>
+  return <div className="workspace-preview" role="img" aria-label="Illustrative preview of the Birqai ERP dashboard with project, stock and activity summaries">
     <div className="art-orbit"/>
     <div className="preview-window">
       <div className="flex items-center gap-1.5 h-9 px-3 border-b border-[#ded5e5] bg-white">
         <span className="w-2 h-2 rounded-full bg-[#dfa5c0]"/><span className="w-2 h-2 rounded-full bg-rose"/><span className="w-2 h-2 rounded-full bg-[#7ac9a5]"/>
-        <span className="mx-auto text-[9px] font-semibold text-slate-500 tracking-wide">AIT Operation ERP</span>
+        <span className="mx-auto text-[9px] font-semibold text-slate-500 tracking-wide">Birqai ERP</span>
       </div>
       <div className="preview-body">
         <div className="preview-side">
-          <div className="font-heading font-bold text-[14px] text-white mb-4 px-1">AIT ERP</div>
+          <div className="font-heading font-bold text-[14px] text-white mb-4 px-1">Birqai ERP</div>
           {([[LayoutDashboard,'Overview'],[Users,'People'],[BriefcaseBusiness,'Projects'],[Boxes,'Inventory'],[Wallet,'Finance']] as const).map(([Icon,label],i) =>
             <div className={'preview-menu '+(i===0?'bg-brand text-white':'')} key={label}><Icon size={13}/>{label}</div>)}
         </div>
@@ -39,4 +39,5 @@ export function Preview() {
     </div>
   </div>
 }
+
 

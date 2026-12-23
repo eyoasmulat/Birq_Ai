@@ -5,3 +5,4 @@ export function SectionHeading({tag,title,children,center=false}: SectionHeading
     {children && <p className="section-copy mt-4">{children}</p>}
   </div>
 }
+

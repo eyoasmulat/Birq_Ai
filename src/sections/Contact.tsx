@@ -22,7 +22,7 @@ export function Contact({plan,onPlanChange}: ContactProps) {
         <div className="wrap grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-20">
           <div>
             <SectionHeading tag="Contact Us" title="Let’s talk about your workspace.">Tell us about your organization and what you need. Our team can help you explore the right plan.</SectionHeading>
-            <div className="flex items-center gap-3 text-brand font-semibold"><MessagesSquare size={22}/> Send an enquiry to AIT</div>
+            <div className="flex items-center gap-3 text-brand font-semibold"><MessagesSquare size={22}/> Send an enquiry to Birqai</div>
             <div className="mt-5 space-y-2 text-slate-600">
               {import.meta.env.VITE_AIT_EMAIL && <a className="block hover:text-brand" href={'mailto:'+import.meta.env.VITE_AIT_EMAIL}>{import.meta.env.VITE_AIT_EMAIL}</a>}
               {import.meta.env.VITE_AIT_PHONE && <a className="block hover:text-brand" href={'tel:'+import.meta.env.VITE_AIT_PHONE}>{import.meta.env.VITE_AIT_PHONE}</a>}
@@ -46,3 +46,4 @@ export function Contact({plan,onPlanChange}: ContactProps) {
         </div>
       </section>
 }
+

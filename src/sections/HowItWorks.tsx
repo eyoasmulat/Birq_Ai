@@ -13,3 +13,4 @@ export function HowItWorks() { return <section id="how" className="section-pad b
           <div className="mt-6 rounded-xl bg-white border border-[#ddd0e4] p-5 flex items-start gap-3"><Workflow className="text-brand shrink-0" size={22}/><p className="text-slate-600"><strong className="text-navy">For example</strong> — An employee requests a laptop. After approval, procurement orders it, the warehouse receives it, and the laptop is assigned to the employee.</p></div>
         </div>
       </section> }
+

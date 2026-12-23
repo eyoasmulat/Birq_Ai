@@ -1,4 +1,4 @@
-# AIT Operation ERP website
+# Birqai ERP website
 
 A responsive public product website built with React, TypeScript, Tailwind CSS, Vite and Lucide icons.
 
@@ -47,8 +47,7 @@ The home page uses a separate artwork layout on smaller screens. Module cards op
 
 Copy `.env.example` to `.env.local` and fill in the available values. Restart the development server after changes. Frontend settings are included at build time.
 
-- `VITE_ERP_LOGIN_URL` opens the existing ERP login page.
-- `VITE_AIT_LOGO_URL` and `VITE_ERP_SCREENSHOT_URL` can point to official image assets. Local images can be placed in `public` and referenced with paths such as `/ait-logo.png`.
+- `VITE_BIRQAI_LOGO_URL` and `VITE_ERP_SCREENSHOT_URL` can point to official image assets. Local images can be placed in `public` and referenced with paths such as `/birqai-logo.png`.
 - `VITE_AIT_EMAIL`, `VITE_AIT_PHONE`, and `VITE_AIT_ADDRESS` display contact details when supplied.
 - `VITE_AIT_LINKEDIN_URL` and `VITE_AIT_TELEGRAM_URL` display social links when supplied.
 - `ENQUIRY_DIRECTORY` defaults to `data`. The local API writes enquiries to `enquiries.jsonl` in that directory.
@@ -59,10 +58,12 @@ The enquiry API runs in the Vite development and preview servers. A static-only 
 ## Before publication
 
 - Approve the copy, mission, vision, values, prices and plan limits.
-- Supply the official logo, real ERP screenshots, login URL and contact details.
-- Replace the privacy notice with AIT's approved privacy policy.
+- Supply the official logo, real ERP screenshots, contact details.
+- Replace the privacy notice with Birqai's approved privacy policy.
 - Verify the contact delivery workflow and test links and forms on mobile and desktop.
 
 The current logo and dashboard illustration are placeholders. Prices are sample values from the supplied documentation.
+
+
 
 

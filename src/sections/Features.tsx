@@ -5,7 +5,7 @@ import { SectionHeading } from '../components/SectionHeading'
 export function Features({active,onSelect}: {active: number; onSelect: (index: number) => void}) {
  return <section id="features" className="section-pad">
         <div className="wrap">
-          <SectionHeading tag="Features" title="Explore the ERP modules.">Choose an area to see what your teams can manage in AIT ERP.</SectionHeading>
+          <SectionHeading tag="Features" title="Explore the ERP modules.">Choose an area to see what your teams can manage in Birqai ERP.</SectionHeading>
           <div className="grid lg:grid-cols-[.9fr_1.1fr] gap-6">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5" aria-label="ERP modules">
               {modules.map(({name,icon:Icon},i) => <button key={name} onClick={() => onSelect(i)} aria-pressed={active===i} className={'flex items-center gap-2.5 text-left px-4 py-3 rounded-xl border font-semibold transition '+(active===i?'bg-brand border-brand text-white':'bg-white border-[#ded5e5] hover:bg-pale')}><Icon size={19} className="shrink-0"/>{name}</button>)}
@@ -20,5 +20,6 @@ export function Features({active,onSelect}: {active: number; onSelect: (index: n
         </div>
       </section>
 }
+
 
 

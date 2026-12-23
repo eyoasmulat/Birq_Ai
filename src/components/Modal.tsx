@@ -13,3 +13,4 @@ export function Modal({title, onClose, children}: ModalProps) {
     {children}
   </dialog>
 }
+

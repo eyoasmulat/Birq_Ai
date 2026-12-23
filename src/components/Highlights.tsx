@@ -34,3 +34,4 @@ export function Highlights({onSelect}: {onSelect: (name: string) => void}) {
     </div>
   </section>
 }
+

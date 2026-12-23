@@ -1,5 +1,5 @@
 {
-  "name": "ait-website",
+  "name": "birqai-website",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -25,3 +25,4 @@
     "typescript": "^7.1.2"
   }
 }
+
