@@ -1,13 +1,13 @@
 import { appendFile, mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, type Connect, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-function enquiryPlugin(env) {
-  async function handle(req, res, next) {
+function enquiryPlugin(env: Record<string, string>): Plugin {
+  const handle: Connect.NextHandleFunction = async (req, res, next) => {
     if (req.url?.split('?')[0] !== '/api/enquiries' || req.method !== 'POST') return next()
-    const reply = (code, body) => {
+    const reply = (code: number, body: unknown) => {
       res.writeHead(code, { 'Content-Type': 'application/json' })
       res.end(JSON.stringify(body))
     }
@@ -32,11 +32,11 @@ function enquiryPlugin(env) {
             body: JSON.stringify(entry)
           })
           if (!notification.ok) console.error('Sales notification failed:', notification.status)
-        } catch (error) { console.error('Sales notification failed:', error.message) }
+        } catch (error) { console.error('Sales notification failed:', error instanceof Error ? error.message : String(error)) }
       }
       return reply(201, { received: true })
     } catch (error) {
-      console.error('Enquiry could not be saved:', error.message)
+      console.error('Enquiry could not be saved:', error instanceof Error ? error.message : String(error))
       return reply(500, { error: 'Unable to save enquiry.' })
     }
   }
@@ -50,3 +50,4 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return { plugins: [react(), tailwindcss(), enquiryPlugin(env)] }
 })
+
