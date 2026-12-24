@@ -39,7 +39,7 @@ export function PricingPage() {
         </div>
         <p className="pricing-disclaimer">Prices and limits are samples and are subject to Birqai confirmation.</p>
         <div className="pricing-help"><div><h2>Need help choosing?</h2><p>Tell us about your team and the work you want to manage.</p></div>
-          <a href="/#contact" className="btn btn-primary">Contact Us <ArrowRight size={18}/></a>
+          <a href="/contact" className="btn btn-primary">Contact Us <ArrowRight size={18}/></a>
         </div>
       </div>
     </div>

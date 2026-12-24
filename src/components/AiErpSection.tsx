@@ -35,8 +35,8 @@ export function AiErpSection() {
 
       <div className="relative mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
         <div aria-hidden="true" className="absolute left-[12%] right-[12%] top-7 hidden h-px bg-linear-to-r from-transparent via-[#eee7f0]/45 to-transparent lg:block"/>
-        {capabilities.map(({ icon: Icon, label }, index) => <motion.div key={label} initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .5 }} transition={{ duration: .35, delay: index * .06 }} className="relative z-10 flex flex-col items-center gap-3">
-          <span className="grid size-14 place-items-center rounded-2xl border border-[#eee7f0]/45 bg-[#26345b] text-[#eee7f0] shadow-[0_8px_22px_#11182f55]"><Icon size={23}/></span>
+        {capabilities.map(({ icon: Icon, label }, index) => <motion.div key={label} initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .5 }} transition={{ duration: .35, delay: index * .06 }} className="group relative z-10 flex flex-col items-center gap-3">
+          <motion.span whileHover={reduced ? undefined : { y: -4, scale: 1.1, rotate: -4 }} transition={{ type: 'spring', stiffness: 320, damping: 16 }} className="grid size-14 place-items-center rounded-2xl border border-[#eee7f0]/45 bg-[#26345b] text-[#eee7f0] shadow-[0_8px_22px_#11182f55] transition-[background-color,color,box-shadow] duration-300 group-hover:border-[#eee7f0] group-hover:bg-[#eee7f0] group-hover:text-[#26345b] group-hover:shadow-[0_12px_28px_#11182f75]"><Icon size={23}/></motion.span>
           <span className="text-sm font-semibold sm:text-base">{label}</span>
         </motion.div>)}
       </div>
@@ -45,7 +45,7 @@ export function AiErpSection() {
         {audiences.map(audience => <span key={audience} className="rounded-full border border-[#eee7f0]/30 bg-[#26345b]/75 px-4 py-2 text-xs font-semibold tracking-wide text-[#eee7f0]/90 sm:text-sm">{audience}</span>)}
       </div>
 
-      <a href="#features" className="mt-9 inline-flex items-center gap-2 rounded-full border border-[#eee7f0]/60 bg-linear-to-r from-[#eee7f0]/15 to-[#eee7f0]/[.06] px-6 py-3.5 font-semibold text-[#eee7f0] shadow-[0_0_24px_#eee7f026] transition hover:-translate-y-0.5 hover:bg-[#eee7f0] hover:text-[#26345b] hover:shadow-[0_0_30px_#eee7f040] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#eee7f0] motion-reduce:transform-none">Explore AI Features <ArrowRight size={18}/></a>
+      <motion.a href="/features" whileHover={reduced ? undefined : { y: -3, scale: 1.035 }} whileTap={reduced ? undefined : { scale: .98 }} transition={{ type: 'spring', stiffness: 320, damping: 18 }} className="group mt-9 inline-flex items-center gap-2 rounded-full border border-[#eee7f0]/60 bg-linear-to-r from-[#eee7f0]/15 to-[#eee7f0]/[.06] px-6 py-3.5 font-semibold text-[#eee7f0] shadow-[0_0_24px_#eee7f026] transition-colors duration-300 hover:bg-[#eee7f0] hover:text-[#26345b] hover:shadow-[0_0_30px_#eee7f040] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#eee7f0] motion-reduce:transform-none">Explore AI Features <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1"/></motion.a>
     </div>
   </section>
 }

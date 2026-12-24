@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Globe2, Mail, Menu, MessageCircle, Phone, Send, X } from 'lucide-react'
+import { Mail, Menu, Phone, X } from 'lucide-react'
+import { FaFacebookF, FaLinkedinIn, FaTelegramPlane } from 'react-icons/fa'
 import { links } from '../data/content'
 import { Logo } from './Logo'
 import { navigationSurface } from '../styles/appearance'
@@ -16,8 +17,8 @@ export function Header() {
   const path = window.location.pathname.replace(new RegExp("/+$"), '') || '/'
   const active = (id: string) => destinations[id] === path
   const blend = path === '/' && !scrolled
-  const email = import.meta.env.VITE_AIT_EMAIL
-  const phone = import.meta.env.VITE_AIT_PHONE
+  const email = import.meta.env.VITE_AIT_EMAIL || 'aittechworld@gmail.com'
+  const phone = import.meta.env.VITE_AIT_PHONE || '+251 907412708'
   const linkedIn = import.meta.env.VITE_AIT_LINKEDIN_URL
   const facebook = import.meta.env.VITE_AIT_FACEBOOK_URL
   const telegram = import.meta.env.VITE_AIT_TELEGRAM_URL
@@ -33,14 +34,14 @@ export function Header() {
     (blend ? ' border-b border-transparent' : ' border-b border-[#26345b]/20 shadow-[0_4px_16px_#26345b18]')}>
     <div className="-mx-4 -mt-2 mb-2 bg-[#26345b] text-[#ece6f1]">
       <div className="mx-auto flex min-h-10 w-full max-w-[1600px] flex-wrap items-center justify-between gap-x-5 gap-y-1 px-5 py-2 text-xs sm:px-8 sm:text-sm">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-          {email && <a href={'mailto:' + email} className="inline-flex items-center gap-2 transition hover:text-white"><Mail size={15}/><span className="break-all">{email}</span></a>}
-          {phone && <a href={'tel:' + phone} className="inline-flex items-center gap-2 whitespace-nowrap transition hover:text-white"><Phone size={15}/>{phone}</a>}
-        </div>
         <div className="flex items-center gap-2.5">
-          {linkedIn ? <a href={linkedIn} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white transition hover:bg-white/25"><Globe2 size={16}/></a> : <span aria-label="LinkedIn" title="LinkedIn" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white"><Globe2 size={16}/></span>}
-          {facebook ? <a href={facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white transition hover:bg-white/25"><MessageCircle size={16}/></a> : <span aria-label="Facebook" title="Facebook" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white"><MessageCircle size={16}/></span>}
-          {telegram ? <a href={telegram} target="_blank" rel="noreferrer" aria-label="Telegram" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white transition hover:bg-white/25"><Send size={16}/></a> : <span aria-label="Telegram" title="Telegram" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white"><Send size={16}/></span>}
+          {facebook ? <a href={facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white transition hover:bg-white/25"><FaFacebookF size={15}/></a> : <span aria-label="Facebook" title="Facebook" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white"><FaFacebookF size={15}/></span>}
+          {linkedIn ? <a href={linkedIn} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white transition hover:bg-white/25"><FaLinkedinIn size={15}/></a> : <span aria-label="LinkedIn" title="LinkedIn" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white"><FaLinkedinIn size={15}/></span>}
+          {telegram ? <a href={telegram} target="_blank" rel="noreferrer" aria-label="Telegram" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white transition hover:bg-white/25"><FaTelegramPlane size={15}/></a> : <span aria-label="Telegram" title="Telegram" className="grid size-8 place-items-center rounded-full border border-white/70 bg-white/10 text-white"><FaTelegramPlane size={15}/></span>}
+        </div>
+        <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-1.5 text-white">
+          {email && <a href={'mailto:' + email} className="inline-flex items-center gap-2 transition hover:opacity-75"><Mail size={15}/><span className="break-all">{email}</span></a>}
+          {phone && <a href={'tel:' + phone} className="inline-flex items-center gap-2 whitespace-nowrap transition hover:opacity-75"><Phone size={15}/>{phone}</a>}
         </div>
       </div>
     </div>

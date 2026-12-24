@@ -92,7 +92,7 @@ export function AboutPage() {
         </Reveal>
       </section>
       <div className="wrap about-end">
-        <a className="btn btn-primary" href="/#contact">Contact Us <ArrowRight size={18}/></a>
+        <a className="btn btn-primary" href="/contact">Contact Us <ArrowRight size={18}/></a>
       </div>
     </div>
   </MotionConfig>

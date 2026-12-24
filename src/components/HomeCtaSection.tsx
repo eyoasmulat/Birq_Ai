@@ -10,7 +10,7 @@ export function HomeCtaSection() {
     </svg>
     <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-8 lg:grid-cols-[.95fr_1.05fr] lg:gap-10">
       <motion.div initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .35 }} transition={{ duration: .45 }}>
-        <span className="inline-flex rounded-full border border-[#eee7f0]/25 bg-[#eee7f0]/[.07] px-4 py-1.5 text-xs font-semibold tracking-[.14em]">READY TO GET STARTED</span>
+      
         <h2 id="home-cta-title" className="mt-5 max-w-2xl font-heading text-[clamp(34px,4.2vw,54px)] font-bold leading-[1.08] tracking-[-.045em]">Ready to simplify your business operations?</h2>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-[#eee7f0]/80 sm:text-lg">Bring your teams, workflows, and business insights together in one connected AIT ERP workspace.</p>
         <div className="mt-7 flex flex-wrap gap-3">

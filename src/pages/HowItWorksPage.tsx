@@ -80,7 +80,7 @@ export function HowItWorksPage() {
         </motion.section>
         <div className="how-actions">
           <a href="/#home" className="btn"><ArrowLeft size={18}/> Back to Home</a>
-          <a href="/#contact" className="btn btn-primary">Contact Us <ArrowRight size={18}/></a>
+          <a href="/contact" className="btn btn-primary">Contact Us <ArrowRight size={18}/></a>
         </div>
       </div>
     </div>
