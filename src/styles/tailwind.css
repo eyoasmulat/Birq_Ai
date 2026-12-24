@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "./components.css" layer(components);
+
+@theme {
+  --color-brand: #304b80;
+  --color-navy: #14234b;
+  --color-rose: #d5a0c3;
+  --color-pale: #f1eaf4;
+  --color-slate-400: #89879e;
+  --color-slate-500: #626981;
+  --color-slate-600: #515c76;
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-heading: "Sora", "Segoe UI", sans-serif;
+}

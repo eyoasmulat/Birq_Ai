@@ -1,0 +1,1 @@
+export const navigationSurface = 'bg-[radial-gradient(ellipse_at_12%_18%,rgba(196,215,241,0.9),transparent_38%),radial-gradient(ellipse_at_84%_78%,rgba(235,205,226,0.82),transparent_48%),linear-gradient(135deg,#e7e9f3_0%,#f4eaf2_100%)] bg-fixed'
