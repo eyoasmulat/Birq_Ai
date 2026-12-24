@@ -867,14 +867,6 @@ footer .text-slate-500 { color: #d4cce0; }
 .ai-circuit-vertical-two { animation-duration: 32s; animation-direction: reverse; }
 .ai-circuit-node { fill: #eee7f0; fill-opacity: .5; filter: drop-shadow(0 0 8px #eee7f0); animation: ai-node-glow 3.2s ease-in-out infinite alternate; }
 .ai-circuit-node:nth-of-type(2n) { animation-delay: -1.4s; }
-.ai-dashboard-chart {
-  background-image:
-    linear-gradient(to bottom, transparent 24%, #eee7f026 25%, transparent 26%, transparent 49%, #eee7f026 50%, transparent 51%, transparent 74%, #eee7f026 75%, transparent 76%),
-    linear-gradient(145deg, transparent 57%, #eee7f0 58% 59%, transparent 60%),
-    linear-gradient(35deg, transparent 39%, #eee7f0a8 40% 41%, transparent 42%);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-}
 @keyframes ai-circuit-flow { to { stroke-dashoffset: -220; } }
 @keyframes ai-node-glow { from { opacity: .35; r: 4px; } to { opacity: .9; r: 7px; } }
 @media (prefers-reduced-motion: reduce) {
