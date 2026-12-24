@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Check, Layers3 } from 'lucide-react'
 import { plans } from '../data/content'
+import { HeroGradient } from '../components/HeroGradient'
 
 export function PricingPage() {
   const reduced = useReducedMotion()
@@ -11,7 +12,8 @@ export function PricingPage() {
     return () => { document.title = previous }
   }, [])
   return <MotionConfig reducedMotion="user">
-    <div className="pricing-page">
+      <div className="pricing-page">
+      <HeroGradient/>
       <div className="wrap">
         <motion.div className="pricing-intro" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <span className="about-eyebrow">Birqai Pricing</span>
@@ -21,7 +23,7 @@ export function PricingPage() {
         <div className="pricing-grid">
           {plans.map((plan, index) => <motion.article key={plan.name} className={'pricing-card' + (plan.name === 'Normal' ? ' pricing-recommended' : '')}
             initial={reduced ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.5, delay: index * 0.08 }}>
+            viewport={{ once: true, amount: 0.15 }} whileHover={reduced ? undefined : { y: -4, scale: 1.015 }} onPointerMove={event => { const bounds = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`); event.currentTarget.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`) }} transition={{ duration: 0.35, delay: index * 0.08 }}>
             <div className="pricing-card-head"><span className="about-icon"><Layers3 size={23}/></span>
               {plan.name === 'Normal' && <span className="pricing-badge">Recommended</span>}
             </div>

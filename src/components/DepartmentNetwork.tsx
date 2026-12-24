@@ -57,9 +57,9 @@ export function DepartmentNetwork() {
         <motion.div className="mx-auto max-w-3xl text-center"
           initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: .5 }} transition={{ duration: .4 }}>
-          <p className="mb-3 text-sm font-semibold tracking-wide text-[#2563eb]">Connected departments</p>
+          
           <h2 id="department-network-title" className="font-heading text-[clamp(28px,3.4vw,44px)] font-bold leading-tight tracking-tight">One Platform, Every Department</h2>
-          <p className="mt-3 text-lg font-semibold">Connect Every Department. Manage Everything in One Place.</p>
+          <p className="mt-3 text-lg font-semibold text-[#465475]">Connect Every Department. Manage Everything in One Place.</p>
           <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-[#465475]">AIT ERP brings all business departments together through one integrated platform, improving collaboration, operational visibility, and business efficiency.</p>
         </motion.div>
 

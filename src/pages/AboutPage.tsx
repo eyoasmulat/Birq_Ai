@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import { ArrowRight, CheckCircle2, Eye, HeartHandshake, Layers3, LifeBuoy, LockKeyhole, Target, Users } from 'lucide-react'
+import { HeroGradient } from '../components/HeroGradient'
 
 const values = [
   { icon: Layers3, title: 'Simplicity', text: 'Everyday tasks should be easy to learn and complete.' },
@@ -11,9 +12,11 @@ const values = [
 
 function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
   const reduced = useReducedMotion()
+  const isCard = className.includes('about-card')
   return <motion.div className={className}
     initial={reduced ? false : { opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
+    whileHover={isCard && !reduced ? { y: -6, scale: 1.015 } : undefined}
     viewport={{ once: true, amount: 0.12 }}
     transition={{ duration: 0.5, delay, ease: 'easeOut' }}>
     {children}
@@ -30,8 +33,9 @@ export function AboutPage() {
 
   return <MotionConfig reducedMotion="user">
     <div className="about-page">
+      <HeroGradient/>
       <section className="about-hero">
-        <div className="wrap">
+        <div className="wrap about-hero-content">
           <motion.div className="about-hero-copy"
             initial={reduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -40,9 +44,6 @@ export function AboutPage() {
             <h1>One workspace for the way you work.</h1>
             <p>Birqai brings an organization’s daily work into one place, connecting human resources, customer relations, projects, inventory, procurement, finance and documents so teams can work from shared, accurate information.</p>
           </motion.div>
-          <Reveal className="about-image-frame">
-            <img src="/birqai-workspace-preview.png" alt="Birqai workspace dashboard showing navigation, reporting duties and task summaries" />
-          </Reveal>
         </div>
       </section>
 

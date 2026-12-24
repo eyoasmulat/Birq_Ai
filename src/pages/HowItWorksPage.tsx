@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { motion, MotionConfig, useReducedMotion, useScroll } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Laptop } from 'lucide-react'
+import { HeroGradient } from '../components/HeroGradient'
 
 const steps = [
   { title: 'Set Up', summary: 'Add departments, employees, roles and permissions.', description: 'Create your organization’s structure in the system. Assign roles and permissions so each person can access the information their role allows.' },
@@ -32,7 +33,7 @@ function TimelineStep({ index }: { index: number }) {
       whileInView={{ x: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.7, ease: 'easeOut' }}>
-      <img src={'/how-it-works/step-' + (index + 1) + '.png'} alt={'Illustration of the ' + step.title + ' step'} loading={index === 0 ? 'eager' : 'lazy'} width="1024" height="1024" />
+      <img src="/how-it-works-dashboard.png" alt={'AIT ERP dashboard illustrating the ' + step.title + ' step'} loading={index === 0 ? 'eager' : 'lazy'} />
     </motion.div>
   </motion.li>
 }
@@ -49,6 +50,7 @@ export function HowItWorksPage() {
 
   return <MotionConfig reducedMotion="user">
     <div className="how-page">
+      <HeroGradient/>
       <section className="how-intro">
         <motion.div className="wrap"
           initial={reduced ? false : { opacity: 0, y: 16 }}

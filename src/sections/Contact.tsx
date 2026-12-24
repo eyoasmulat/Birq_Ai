@@ -35,7 +35,7 @@ export function Contact({plan,onPlanChange}: ContactProps) {
             <div className="grid sm:grid-cols-2 gap-4">
               <label className="font-semibold">Full name *<input name="name" className="field mt-1" required autoComplete="name" placeholder="Your full name"/></label>
               <label className="font-semibold">Organization<input name="organization" className="field mt-1" autoComplete="organization" placeholder="Organization name"/></label>
-              <label className="font-semibold">Email *<input name="email" type="email" className="field mt-1" required autoComplete="email" placeholder="you@organization.com"/></label>
+              <label className="font-semibold">Email *<input name="email" type="email" className="field mt-1" required autoComplete="email" defaultValue={new URLSearchParams(window.location.search).get('email') ?? undefined} placeholder="you@organization.com"/></label>
               <label className="font-semibold">Phone<input name="phone" type="tel" className="field mt-1" autoComplete="tel" placeholder="Phone number"/></label>
               <label className="font-semibold sm:col-span-2">Selected plan<select name="plan" className="field mt-1" value={plan} onChange={e => onPlanChange(e.target.value as PlanName | '')}><option value="">Select a plan</option>{plans.map(p => <option key={p.name}>{p.name}</option>)}</select></label>
               <label className="font-semibold sm:col-span-2">Message *<textarea name="message" required rows={4} className="field mt-1 resize-y" placeholder="How can we help?"/></label>

@@ -8,6 +8,7 @@ interface ImportMetaEnv {
   readonly VITE_AIT_PHONE?: string
   readonly VITE_AIT_ADDRESS?: string
   readonly VITE_AIT_LINKEDIN_URL?: string
+  readonly VITE_AIT_FACEBOOK_URL?: string
   readonly VITE_AIT_TELEGRAM_URL?: string
 }
 interface ImportMeta { readonly env: ImportMetaEnv }

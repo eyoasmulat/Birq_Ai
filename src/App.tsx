@@ -8,11 +8,13 @@ import { HowItWorksPage } from './pages/HowItWorksPage'
 import { FeaturesPage } from './pages/FeaturesPage'
 import { WhyPage } from './pages/WhyPage'
 import { PricingPage } from './pages/PricingPage'
-import { Features } from './sections/Features'
 import { Contact } from './sections/Contact'
 import { DepartmentNetwork } from './components/DepartmentNetwork'
 import { AiErpSection } from './components/AiErpSection'
 import { RolePermissionsSection } from './components/RolePermissionsSection'
+import { HomeCtaSection } from './components/HomeCtaSection'
+import { DemoSection } from './components/DemoSection'
+import { HeroGradient } from './components/HeroGradient'
 import type { PlanName } from './types/erp'
 
 export function App() {
@@ -22,22 +24,21 @@ export function App() {
   const isWhyPage = window.location.pathname.replace(/\/+$/, '') === '/why-birqai'
   const isPricingPage = window.location.pathname.replace(/\/+$/, '') === '/pricing'
   const isContactPage = window.location.pathname.replace(/\/+$/, '') === '/contact'
-  const isModulesPage = window.location.pathname.replace(/\/+$/, '') === '/modules'
   const [plan, setPlan] = useState<PlanName | ''>(() => {
     const selected = new URLSearchParams(window.location.search).get('plan')
     return selected === 'Starter' || selected === 'Normal' || selected === 'VIP' ? selected : ''
   })
-  const [activeModule, setActiveModule] = useState(0)
   const [privacy, setPrivacy] = useState(false)
   return <>
     <Header/>
     <main>{isAboutPage ? <AboutPage/> : isHowPage ? <HowItWorksPage/> : isFeaturesPage ? <FeaturesPage/> : isWhyPage ? <WhyPage/> : isPricingPage ? <PricingPage/> : <>
-      {isContactPage ? <Contact plan={plan} onPlanChange={setPlan}/> : isModulesPage ? <Features active={activeModule} onSelect={setActiveModule}/> : <>
+      {isContactPage ? <div className="contact-page"><HeroGradient/><Contact plan={plan} onPlanChange={setPlan}/></div> : <>
         <Home/>
         <DepartmentNetwork/>
         <AiErpSection/>
         <RolePermissionsSection/>
-        <Features active={activeModule} onSelect={setActiveModule}/>
+        <HomeCtaSection/>
+        <DemoSection/>
       </>}
     </>}</main>
     <Footer onPrivacy={() => setPrivacy(true)}/>

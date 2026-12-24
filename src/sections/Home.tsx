@@ -17,9 +17,7 @@ export function Home() {
       <HeroGradient />
       <div className="relative z-10 mx-auto grid min-h-[calc(100svh-76px)] w-[calc(100%-64px)] max-w-[1440px] grid-cols-1 content-center items-center gap-6 py-6 md:grid-cols-[0.9fr_1.1fr] md:gap-[clamp(22px,4vw,56px)] md:py-0 max-md:w-[calc(100%-32px)]">
         <motion.div initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }}>
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#26345b]/20 bg-white/30 px-3 py-1.5 text-xs font-semibold">
-            <span className="size-2 rounded-full bg-[#26345b]"/>Unified Enterprise ERP
-          </div>
+    
           <h1 className="font-heading text-[clamp(29px,3.3vw,54px)] leading-[1.13] font-bold tracking-[-0.045em]">
             One Platform. Every Business Operation. <span className="block text-[#26345b]">Complete Control.</span>
           </h1>

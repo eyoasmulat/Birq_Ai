@@ -26,7 +26,7 @@ export function AiErpSection() {
 
     <div className="relative z-10 mx-auto max-w-[1240px] text-center">
       <motion.div initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .35 }} transition={{ duration: .45 }}>
-        <span className="inline-flex rounded-full border border-[#eee7f0]/25 bg-[#eee7f0]/[.06] px-4 py-1.5 text-xs font-semibold tracking-[.16em] text-[#eee7f0]/90 sm:text-sm">AI-POWERED ERP</span>
+        
         <h2 id="ai-erp-title" className="mx-auto mt-5 max-w-5xl font-heading text-[clamp(32px,4.2vw,56px)] font-bold leading-[1.12] tracking-[-.045em]">
           Supercharge Your Business, <span className="block text-[#eee7f0]/75">with AI-Powered Intelligence</span>
         </h2>
