@@ -2,7 +2,6 @@
 
 interface ImportMetaEnv {
   readonly VITE_BIRQAI_LOGO_URL?: string
-  readonly VITE_AIT_LOGO_URL?: string
   readonly VITE_ERP_SCREENSHOT_URL?: string
   readonly VITE_AIT_EMAIL?: string
   readonly VITE_AIT_PHONE?: string

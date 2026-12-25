@@ -51,7 +51,7 @@ export function DepartmentNetwork() {
 
   return <MotionConfig reducedMotion="user">
     <section aria-labelledby="department-network-title"
-      className="relative isolate overflow-hidden px-4 py-16 text-[#26345b] sm:px-8 lg:py-24">
+      className="relative isolate overflow-hidden px-4 py-16 pt-36 text-[#26345b] sm:px-8 lg:py-24 lg:pt-44">
       <HeroGradient />
       <div className="relative z-10 mx-auto max-w-[1120px]">
         <motion.div className="mx-auto max-w-3xl text-center"

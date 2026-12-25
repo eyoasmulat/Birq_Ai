@@ -1,27 +1,19 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
-import { ArrowRight, CheckCircle2, Eye, HeartHandshake, Layers3, LifeBuoy, LockKeyhole, Target, Users } from 'lucide-react'
+import { ArrowRight, Database, Radar, ShieldCheck, Target, Workflow } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
 
-const values = [
-  { icon: Layers3, title: 'Simplicity', text: 'Everyday tasks should be easy to learn and complete.' },
-  { icon: LockKeyhole, title: 'Security', text: 'People should see only the information their role allows.' },
-  { icon: CheckCircle2, title: 'Accountability', text: 'Important actions and decisions should be traceable.' },
-  { icon: LifeBuoy, title: 'Support', text: 'Users should get help when they need it.' },
+const story = [
+  { icon: Database, title: 'Connected Operations', text: 'Birqai brings finance, customer work, projects, people, inventory, procurement, and documents into one organized platform. Teams can follow requests and updates from shared records instead of repeating work across separate tools.' },
+  { icon: Target, title: 'Mission & Vision', text: 'Our mission is to help organizations manage daily work with clarity through connected and dependable technology. Our vision is to become a trusted digital backbone for growing teams as their operations become more complex.' },
 ]
 
-function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
-  const reduced = useReducedMotion()
-  const isCard = className.includes('about-card')
-  return <motion.div className={className}
-    initial={reduced ? false : { opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    whileHover={isCard && !reduced ? { y: -6, scale: 1.015 } : undefined}
-    viewport={{ once: true, amount: 0.12 }}
-    transition={{ duration: 0.5, delay, ease: 'easeOut' }}>
-    {children}
-  </motion.div>
-}
+const principles = [
+  { icon: Database, title: 'Single Source of Truth', text: 'Shared records help teams use consistent customer, finance, project, HR, and inventory information. Changes remain connected to the work they affect, giving people a clearer view of current details.' },
+  { icon: ShieldCheck, title: 'Governance Built Into Work', text: 'Role-based access, clear approval paths, and recorded activity support responsible operations. Teams can control who sees information and who can approve or update it.' },
+  { icon: Workflow, title: 'Local Reality, Enterprise Rigor', text: 'Workflows account for local calendars, currency, tax requirements, and practical business needs. Clear steps and permissions help organizations stay consistent as they grow.' },
+  { icon: Radar, title: 'Actionable Intelligence', text: 'Reports and timely alerts help teams notice important work, understand progress, and decide what needs attention. Managers can review shared information and plan follow-up with more confidence.' },
+]
 
 export function AboutPage() {
   const reduced = useReducedMotion()
@@ -32,67 +24,52 @@ export function AboutPage() {
   }, [])
 
   return <MotionConfig reducedMotion="user">
-    <div className="about-page">
-      <HeroGradient/>
-      <section className="about-hero">
-        <div className="wrap about-hero-content">
-          <motion.div className="about-hero-copy"
-            initial={reduced ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}>
-            <span className="about-eyebrow">About Birqai</span>
-            <h1>One workspace for the way you work.</h1>
-            <p>Birqai brings an organization’s daily work into one place, connecting human resources, customer relations, projects, inventory, procurement, finance and documents so teams can work from shared, accurate information.</p>
+    <div className="about-page about-editorial-page">
+      <HeroGradient />
+      <div className="about-editorial-wrap">
+        <section className="about-editorial-hero">
+          <motion.div className="about-editorial-copy" initial={reduced ? false : { opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
+
+            <h1>Built by AIT Technology to Bring Clarity to Complex Operations.</h1>
+            <p>We engineer enterprise software designed for how modern organizations actually operate—uniting commercial growth, daily execution, people operations, physical inventory, and financial accounting in one disciplined platform. Birqai connects teams around shared information, clearer processes, and practical tools for managing work from start to finish.</p>
+            <a className="about-editorial-cta" href="/features">Explore Operation ERP <ArrowRight size={16} /></a>
           </motion.div>
-        </div>
-      </section>
+          <motion.div aria-label="Birqai ERP laptop workspace" className="about-editorial-laptop" initial={reduced ? false : { opacity: 0, x: 18, scale: .96 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: .6, delay: .12 }}>
+            <img src="/about-erp-laptop-cutout.png" alt="Birqai ERP calendar workspace on a laptop" />
+          </motion.div>
+        </section>
 
-      <section className="wrap about-section about-story">
-        <Reveal>
-          <span className="about-eyebrow">Why Birqai</span>
-          <h2>From scattered records to shared work</h2>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <p>Many organizations keep records in separate spreadsheets, paper files and chat messages. Information becomes hard to find, approvals slow down and work gets repeated. Birqai brings these steps into clear processes, so requests can be recorded, reviewed and followed from start to finish.</p>
-        </Reveal>
-      </section>
-
-      <section className="wrap about-section about-pair" aria-label="Mission and vision">
-        {([
-          [Target, 'Our Mission', 'Help organizations work more efficiently through simple, connected and secure technology.'],
-          [Eye, 'Our Vision', 'Become a trusted management platform for growing organizations in Ethiopia and beyond.'],
-        ] as const).map(([Icon, title, text], i) => <Reveal key={title} delay={i * 0.08} className="about-card">
-          <span className="about-icon"><Icon size={25}/></span>
-          <h3>{title}</h3><p>{text}</p>
-        </Reveal>)}
-      </section>
-
-      <section className="about-values">
-        <div className="wrap about-section">
-          <Reveal><span className="about-eyebrow">What guides us</span><h2>Our Values</h2></Reveal>
-          <div className="about-values-grid">
-            {values.map(({ icon: Icon, title, text }, i) => <Reveal key={title} delay={i * 0.06} className="about-card">
-              <span className="about-icon"><Icon size={23}/></span>
-              <h3>{title}</h3><p>{text}</p>
-            </Reveal>)}
+        <section className="about-editorial-section" aria-labelledby="about-story-title">
+          <h2 id="about-story-title">Our Story &amp; Purpose</h2>
+          <p className="about-editorial-section-note">We focus on making everyday operations easier to understand, coordinate, and improve across an organization.</p>
+          <div className="about-editorial-story-grid">
+            {story.map(({ icon: Icon, title, text }, index) => <motion.article key={title} className="about-editorial-card about-story-card" initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .3 }} transition={{ duration: .4, delay: index * .08 }} whileHover={reduced ? undefined : { y: -4 }}>
+              <span className="about-editorial-icon"><Icon size={25} /></span><div><h3>{title}</h3><p>{text}</p></div><span className="about-editorial-card-strip" />
+            </motion.article>)}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="wrap about-section about-pair">
-        <Reveal className="about-card">
-          <span className="about-icon"><Users size={25}/></span>
-          <h3>Who We Serve</h3>
-          <p>Birqai is designed for organizations managing staff, customers, projects and resources across departments. Managers gain a clearer view of progress, while employees have one place to manage their work and requests.</p>
-        </Reveal>
-        <Reveal className="about-card" delay={0.08}>
-          <span className="about-icon"><HeartHandshake size={25}/></span>
-          <h3>Our Commitment</h3>
-          <p>We keep improving the system around how people actually work, so it stays useful as their organizations grow.</p>
-        </Reveal>
-      </section>
-      <div className="wrap about-end">
-        <a className="btn btn-primary" href="/contact">Contact Us <ArrowRight size={18}/></a>
+        <section className="about-editorial-section about-principles-section" aria-labelledby="about-principles-title">
+          <h2 id="about-principles-title">Our 4 Engineering Principles</h2>
+          <p className="about-editorial-section-note">These principles guide how we shape features, permissions, workflows, and information across Birqai ERP.</p>
+          <div className="about-editorial-principles-grid">
+            {principles.map(({ icon: Icon, title, text }, index) => <motion.article key={title} className="about-editorial-card about-principle-card" initial={reduced ? false : { opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .4, delay: index * .06 }} whileHover={reduced ? undefined : { y: -4 }} onPointerMove={event => {
+              const bounds = event.currentTarget.getBoundingClientRect()
+              event.currentTarget.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`)
+              event.currentTarget.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`)
+            }}>
+              <span className="about-editorial-icon"><Icon size={25} /></span><h3>{title}</h3><p>{text}</p><span className="about-editorial-card-strip" />
+            </motion.article>)}
+          </div>
+        </section>
+
+        <section className="about-editorial-industries" aria-labelledby="about-industries-title">
+          <div><span className="about-editorial-kicker">Who we serve</span><h2 id="about-industries-title">Target Industries</h2><p className="about-industries-note">Birqai supports teams that coordinate customers, people, projects, and resources every day.</p></div>
+          <div className="about-industry-list">
+            {['Service & Consulting', 'BPO & Customer Support', 'Educational Institutions', 'Trading & Procurement'].map(label => <span key={label} className="about-industry-pill">{label}</span>)}
+          </div>
+        </section>
+
       </div>
     </div>
   </MotionConfig>

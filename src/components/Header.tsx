@@ -49,8 +49,7 @@ export function Header() {
       <Logo/>
       <nav aria-label="Main navigation" className="hidden items-center justify-center gap-1 xl:flex">
         {pageLinks.map(({ label, id }) => <a key={id} href={destinations[id]} aria-current={active(id) ? 'page' : undefined}
-          className={'rounded-full px-3 py-2.5 text-[14px] font-semibold whitespace-nowrap transition-colors 2xl:px-4 ' +
-            (active(id) ? 'bg-[#26345b]/10' : 'hover:bg-[#26345b]/10')}>
+          className="rounded-full px-3 py-2.5 text-[14px] font-semibold whitespace-nowrap transition-colors 2xl:px-4">
           {label}
         </a>)}
       </nav>
@@ -67,7 +66,7 @@ export function Header() {
         className="mobile-nav mx-4 mb-3 grid gap-1 rounded-3xl border border-[#26345b]/20 bg-[#eee7f0] p-2 shadow-lg sm:grid-cols-2 xl:hidden">
       {pageLinks.map(({ label, id }) => <a key={id} href={destinations[id]} aria-current={active(id) ? 'page' : undefined}
         onClick={() => setOpen(false)}
-        className={'rounded-full px-4 py-2.5 text-sm font-semibold ' + (active(id) ? 'bg-[#26345b] text-[#ece6f1]' : 'hover:bg-[#26345b]/10')}>{label}</a>)}
+        className="rounded-full px-4 py-2.5 text-sm font-semibold">{label}</a>)}
     </nav>}
   </header>
 }

@@ -3,9 +3,19 @@ import { MessagesSquare, Send } from 'lucide-react'
 import { plans } from '../data/content'
 import type { ContactProps, PlanName } from '../types/erp'
 import { SectionHeading } from '../components/SectionHeading'
+
+function queryValue(key: string) {
+  return new URLSearchParams(window.location.search).get(key) ?? ''
+}
+
 export function Contact({plan,onPlanChange}: ContactProps) {
  const [status,setStatus] = useState('')
  const [busy,setBusy] = useState(false)
+ const initialEmail = queryValue('email')
+ const initialIndustry = queryValue('industry')
+ const initialSize = queryValue('size')
+ const initialNeed = queryValue('need')
+ const initialMessage = [initialIndustry && `Industry: ${initialIndustry}`, initialSize && `Company size: ${initialSize}`, initialNeed && `Primary need: ${initialNeed}`].filter(Boolean).join('\n')
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = e.currentTarget
@@ -35,10 +45,10 @@ export function Contact({plan,onPlanChange}: ContactProps) {
             <div className="grid sm:grid-cols-2 gap-4">
               <label className="font-semibold">Full name *<input name="name" className="field mt-1" required autoComplete="name" placeholder="Your full name"/></label>
               <label className="font-semibold">Organization<input name="organization" className="field mt-1" autoComplete="organization" placeholder="Organization name"/></label>
-              <label className="font-semibold">Email *<input name="email" type="email" className="field mt-1" required autoComplete="email" defaultValue={new URLSearchParams(window.location.search).get('email') ?? undefined} placeholder="you@organization.com"/></label>
+              <label className="font-semibold">Email *<input name="email" type="email" className="field mt-1" required autoComplete="email" defaultValue={initialEmail || undefined} placeholder="you@organization.com"/></label>
               <label className="font-semibold">Phone<input name="phone" type="tel" className="field mt-1" autoComplete="tel" placeholder="Phone number"/></label>
               <label className="font-semibold sm:col-span-2">Selected plan<select name="plan" className="field mt-1" value={plan} onChange={e => onPlanChange(e.target.value as PlanName | '')}><option value="">Select a plan</option>{plans.map(p => <option key={p.name}>{p.name}</option>)}</select></label>
-              <label className="font-semibold sm:col-span-2">Message *<textarea name="message" required rows={4} className="field mt-1 resize-y" placeholder="How can we help?"/></label>
+              <label className="font-semibold sm:col-span-2">Message *<textarea name="message" required rows={4} className="field mt-1 resize-y" defaultValue={initialMessage || undefined} placeholder="How can we help?"/></label>
             </div>
             <button disabled={busy} className="btn btn-primary mt-5 disabled:opacity-60"><Send size={17}/>{busy?'Sending…':'Send Enquiry'}</button>
             {status && <p role="status" className="mt-3 font-semibold text-brand">{status}</p>}

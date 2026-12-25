@@ -5,5 +5,4 @@ data/
 .env.local
 .env.*.local
 *.log
-[Environment]::NewLine
 *.tsbuildinfo

@@ -17,13 +17,18 @@ import { DemoSection } from './components/DemoSection'
 import { HeroGradient } from './components/HeroGradient'
 import type { PlanName } from './types/erp'
 
+function normalizePathname(pathname: string) {
+  return pathname.replace(/\/+$/, '') || '/'
+}
+
 export function App() {
-  const isAboutPage = window.location.pathname.replace(/\/+$/, '') === '/about'
-  const isHowPage = window.location.pathname.replace(/\/+$/, '') === '/how-it-works'
-  const isFeaturesPage = window.location.pathname.replace(/\/+$/, '') === '/features'
-  const isWhyPage = window.location.pathname.replace(/\/+$/, '') === '/why-birqai'
-  const isPricingPage = window.location.pathname.replace(/\/+$/, '') === '/pricing'
-  const isContactPage = window.location.pathname.replace(/\/+$/, '') === '/contact'
+  const pathname = normalizePathname(window.location.pathname)
+  const isAboutPage = pathname === '/about'
+  const isHowPage = pathname === '/how-it-works'
+  const isFeaturesPage = pathname === '/features'
+  const isWhyPage = pathname === '/why-birqai'
+  const isPricingPage = pathname === '/pricing'
+  const isContactPage = pathname === '/contact'
   const [plan, setPlan] = useState<PlanName | ''>(() => {
     const selected = new URLSearchParams(window.location.search).get('plan')
     return selected === 'Starter' || selected === 'Normal' || selected === 'VIP' ? selected : ''

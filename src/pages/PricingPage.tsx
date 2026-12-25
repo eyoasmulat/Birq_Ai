@@ -32,7 +32,7 @@ export function PricingPage() {
             <p className="pricing-note">per month · sample price</p>
             <div className="pricing-users">{plan.users}</div>
             <ul>{plan.features.map(feature => <li key={feature}><Check size={18}/><span>{feature}</span></li>)}</ul>
-            <a className={'btn ' + (plan.name === 'Normal' ? 'btn-primary' : 'btn-outline')} href={'/?plan=' + encodeURIComponent(plan.name) + '#contact'}>
+            <a className={'btn ' + (plan.name === 'Normal' ? 'btn-primary' : 'btn-outline')} href={'/contact?plan=' + encodeURIComponent(plan.name)}>
               {plan.button} <ArrowRight size={17}/>
             </a>
           </motion.article>)}
