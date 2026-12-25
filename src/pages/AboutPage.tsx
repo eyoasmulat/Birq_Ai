@@ -28,11 +28,26 @@ export function AboutPage() {
       <HeroGradient />
       <main className="about-editorial-wrap">
         <section className="about-editorial-hero">
-          <motion.div className="about-editorial-copy" initial={reduced ? false : { opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
-
-            <h1>Built by AIT Technology to Bring Clarity to Complex Operations.</h1>
-            <p>We engineer enterprise software designed for how modern organizations actually operate—uniting commercial growth, daily execution, people operations, physical inventory, and financial accounting in one disciplined platform. Birqai connects teams around shared information, clearer processes, and practical tools for managing work from start to finish.</p>
-            <a className="about-editorial-cta" href="/features">Explore Operation ERP <ArrowRight size={16} /></a>
+          <motion.div className="about-editorial-copy" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55, ease: 'easeOut' }}>
+      
+            <h1>
+              <span className="text-[#26345b]">Built by AIT Technology to Bring Clarity to </span>
+              <motion.span
+                className="text-gradient-brand inline-block"
+                initial={reduced ? false : { opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: .65, delay: .18 }}
+              >
+                Complex Operations.
+              </motion.span>
+            </h1>
+            <div className="hero-accent-strip hero-accent-strip-left" aria-hidden="true"><span /></div>
+            <motion.p initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .5, delay: .28 }}>
+              We engineer enterprise software designed for how modern organizations actually operate-uniting commercial growth, daily execution, people operations, physical inventory, and financial accounting in one disciplined platform. Birqai connects teams around shared information, clearer processes, and practical tools for managing work from start to finish.
+            </motion.p>
+            <motion.a className="about-editorial-cta" href="/features" whileHover={reduced ? undefined : { y: -2, scale: 1.01 }} whileTap={reduced ? undefined : { scale: .98 }}>
+              Explore Operation ERP <ArrowRight size={16} />
+            </motion.a>
           </motion.div>
           <motion.div aria-label="Birqai ERP laptop workspace" className="about-editorial-laptop" initial={reduced ? false : { opacity: 0, x: 18, scale: .96 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: .6, delay: .12 }}>
             <img src="/about-erp-laptop-cutout.png" alt="Birqai ERP calendar workspace on a laptop" />

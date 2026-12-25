@@ -93,10 +93,19 @@ export function FeaturesPage() {
     <div className="features-page">
       <HeroGradient/>
       <div className="core-catalog">
-        <header className="core-catalog-heading">
-          <span className="core-catalog-eyebrow">Birqai ERP · Product catalog</span>
-          <h1>Core System Features</h1>
-          <p>Explore the platform capabilities by suite. Choose a category to see the workflows, controls, and tools included.</p>
+                <header className="core-catalog-heading">
+          <motion.span className="core-catalog-eyebrow" initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .4 }}>
+            <span className="mr-2 inline-block size-1.5 rounded-full bg-[#d5a0c3] align-middle shadow-[0_0_0_4px_rgba(213,160,195,0.18)]" aria-hidden="true" />
+            Birqai ERP Product Catalog
+          </motion.span>
+          <motion.h1 initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5, delay: .06 }}>
+            <span className="text-[#26345b]">Core System </span>
+            <span className="text-gradient-brand">Features</span>
+          </motion.h1>
+          <div className="hero-accent-strip" aria-hidden="true"><span /></div>
+          <motion.p initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .5, delay: .18 }}>
+            Explore the platform capabilities by suite. Choose a category to see the workflows, controls, and tools included.
+          </motion.p>
         </header>
         <div className="core-catalog-layout">
           <nav className="core-suite-nav" aria-label="Core feature suites">
@@ -108,7 +117,7 @@ export function FeaturesPage() {
           <motion.section key={selected.name} className="core-suite-content" aria-live="polite" initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .28 }}>
             <div className="core-suite-header"><span className="core-suite-icon"><selected.icon size={23}/></span><div><p>SUITE {String(activeSuite + 1).padStart(2, '0')} / {String(suites.length).padStart(2, '0')}</p><h2>{selected.name}</h2><span>{selected.summary}</span></div></div>
             <div className="core-suite-grid">
-              {selected.features.map((feature, index) => <motion.article key={feature.title} className="core-suite-card" initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} whileHover={reduced ? undefined : { y: -2 }} transition={{ duration: .25, delay: index * .035 }}>
+              {selected.features.map((feature, index) => <motion.article key={feature.title} className="core-suite-card feature-glow-card" initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} whileHover={reduced ? undefined : { y: -4, scale: 1.01 }} transition={{ duration: .28, delay: index * .04 }}>
                 <span className="core-suite-card-index">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{feature.title}</h3>
                 <p>{feature.detail}</p>

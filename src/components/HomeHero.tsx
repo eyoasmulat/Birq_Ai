@@ -4,7 +4,7 @@ import { navigationSurface } from '../styles/appearance'
 
 const highlights = ['Connected departments', 'Shared workspace', 'Clear reporting']
 
-export function Home() {
+export function HomeHero() {
   const reduced = useReducedMotion()
   return <MotionConfig reducedMotion="user">
     <section id="home" className={'landing-hero relative z-20 isolate overflow-visible text-[#eee7f0] ' + navigationSurface}>

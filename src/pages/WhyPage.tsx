@@ -41,9 +41,10 @@ export function WhyPage() {
     <div className="why-page">
       <HeroGradient/>
       <div className="wrap">
-        <motion.div className="why-intro" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
-        
-          <h1>Connected work, clearer results.</h1>
+                <motion.div className="why-intro" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
+          <span className="about-eyebrow">Why Choose Birqai</span>
+          <h1><span className="text-[#26345b]">Connected work, </span><span className="text-gradient-brand">clearer results.</span></h1>
+          <div className="hero-accent-strip" aria-hidden="true"><span /></div>
           <p>Birqai brings departments, processes, and information together so your people can move work forward with confidence.</p>
         </motion.div>
         <div className="why-orbit">

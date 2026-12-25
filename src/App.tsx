@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { Modal } from './components/Modal'
-import { Home } from './sections/Home'
+import { HomeHero } from './components/HomeHero'
 import { AboutPage } from './pages/AboutPage'
 import { HowItWorksPage } from './pages/HowItWorksPage'
 import { FeaturesPage } from './pages/FeaturesPage'
 import { WhyPage } from './pages/WhyPage'
 import { PricingPage } from './pages/PricingPage'
-import { Contact } from './sections/Contact'
+import { ContactPage } from './pages/ContactPage'
 import { DepartmentNetwork } from './components/DepartmentNetwork'
 import { AiErpSection } from './components/AiErpSection'
 import { RolePermissionsSection } from './components/RolePermissionsSection'
@@ -37,8 +37,8 @@ export function App() {
   return <>
     <Header/>
     <main>{isAboutPage ? <AboutPage/> : isHowPage ? <HowItWorksPage/> : isFeaturesPage ? <FeaturesPage/> : isWhyPage ? <WhyPage/> : isPricingPage ? <PricingPage/> : <>
-      {isContactPage ? <div className="contact-page"><HeroGradient/><Contact plan={plan} onPlanChange={setPlan}/></div> : <>
-        <Home/>
+      {isContactPage ? <div className="contact-page"><HeroGradient/><ContactPage plan={plan} onPlanChange={setPlan}/></div> : <>
+        <HomeHero/>
         <DepartmentNetwork/>
         <AiErpSection/>
         <RolePermissionsSection/>

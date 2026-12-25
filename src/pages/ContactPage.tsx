@@ -8,7 +8,7 @@ function queryValue(key: string) {
   return new URLSearchParams(window.location.search).get(key) ?? ''
 }
 
-export function Contact({plan,onPlanChange}: ContactProps) {
+export function ContactPage({plan,onPlanChange}: ContactProps) {
  const [status,setStatus] = useState('')
  const [busy,setBusy] = useState(false)
  const initialEmail = queryValue('email')
