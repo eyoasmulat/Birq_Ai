@@ -33,7 +33,7 @@ function TimelineStep({ index }: { index: number }) {
       whileInView={{ x: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.7, ease: 'easeOut' }}>
-      <img src="/how-it-works-dashboard.png" alt={'AIT ERP dashboard illustrating the ' + step.title + ' step'} loading={index === 0 ? 'eager' : 'lazy'} />
+      <img src="/how-it-works-dashboard.png" alt={'Birqai dashboard illustrating the ' + step.title + ' step'} loading={index === 0 ? 'eager' : 'lazy'} />
     </motion.div>
   </motion.li>
 }

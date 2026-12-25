@@ -60,7 +60,7 @@ export function DepartmentNetwork() {
           
           <h2 id="department-network-title" className="font-heading text-[clamp(28px,3.4vw,44px)] font-bold leading-tight tracking-tight">One Platform, Every Department</h2>
           <p className="mt-3 text-lg font-semibold text-[#465475]">Connect Every Department. Manage Everything in One Place.</p>
-          <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-[#465475]">AIT ERP brings all business departments together through one integrated platform, improving collaboration, operational visibility, and business efficiency.</p>
+          <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-[#465475]">Birqai brings all business departments together through one integrated platform, improving collaboration, operational visibility, and business efficiency.</p>
         </motion.div>
 
         <div className="relative mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-12 lg:block lg:h-[510px]">

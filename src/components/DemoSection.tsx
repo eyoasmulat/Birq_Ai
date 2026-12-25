@@ -10,7 +10,7 @@ export function DemoSection() {
       initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .3 }} transition={{ duration: .4 }}>
       <div>
         <p className="mb-2 text-xs font-bold tracking-[.14em]">GET A DEMO</p>
-        <h2 id="demo-title" className="font-heading text-[clamp(30px,3vw,40px)] font-bold leading-tight tracking-[-.04em] text-[#26345b]">Experience AIT ERP</h2>
+        <h2 id="demo-title" className="font-heading text-[clamp(30px,3vw,40px)] font-bold leading-tight tracking-[-.04em] text-[#26345b]">Experience Birqai ERP</h2>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#26345b]/75 sm:text-base">Get a personalized walkthrough for your organization. Our team can show you how connected workflows support your day-to-day operations.</p>
       </div>
       <div className="demo-form-shell">

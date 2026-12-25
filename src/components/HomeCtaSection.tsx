@@ -12,7 +12,7 @@ export function HomeCtaSection() {
       <motion.div initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .35 }} transition={{ duration: .45 }}>
       
         <h2 id="home-cta-title" className="mt-5 max-w-2xl font-heading text-[clamp(34px,4.2vw,54px)] font-bold leading-[1.08] tracking-[-.045em]">Ready to simplify your business operations?</h2>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-[#eee7f0]/80 sm:text-lg">Bring your teams, workflows, and business insights together in one connected AIT ERP workspace.</p>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-[#eee7f0]/80 sm:text-lg">Bring your teams, workflows, and business insights together in one connected Birqai workspace.</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <a href="/features" className="inline-flex items-center gap-2 rounded-full bg-[#eee7f0] px-5 py-3 font-semibold text-[#26345b] shadow-[0_10px_26px_#11182f50] transition hover:-translate-y-0.5 hover:shadow-[0_15px_34px_#11182f70]">Explore Features <ArrowRight size={17}/></a>
           <a href="/contact" className="inline-flex items-center gap-2 rounded-full border border-[#eee7f0]/55 bg-[#26345b]/35 px-5 py-3 font-semibold text-[#eee7f0] transition hover:bg-[#eee7f0]/10">Contact Our Team <ArrowRight size={17}/></a>
@@ -20,7 +20,7 @@ export function HomeCtaSection() {
       </motion.div>
       <motion.div className="relative mx-auto w-full max-w-[720px]" initial={reduced ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .5, delay: .08 }}>
         <div aria-hidden="true" className="absolute inset-[18%_8%_8%] rounded-full bg-[#eee7f0]/10 blur-3xl"/>
-        <img src="/birqai-dashboard-laptop.png" alt="AIT ERP dashboard displayed on a laptop" className="relative block w-full object-contain drop-shadow-[0_20px_35px_#11182f88]"/>
+        <img src="/birqai-dashboard-laptop.png" alt="Birqai dashboard displayed on a laptop" className="relative block w-full object-contain drop-shadow-[0_20px_35px_#11182f88]"/>
       </motion.div>
     </div>
   </section>

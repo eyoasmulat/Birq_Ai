@@ -6,7 +6,7 @@ export interface NavigationLink { label: string; id: SectionId }
 export interface ModuleDefinition { name: string; icon: LucideIcon; text: string; items: string[] }
 export interface WorkflowStep { title: string; icon: LucideIcon; description: string }
 export interface PlanDefinition { name: PlanName; price: string; audience: string; users: string; features: string[]; button: string }
-export interface SectionHeadingProps { tag: string; title: string; children?: ReactNode; center?: boolean }
+export interface SectionHeadingProps { tag: string; title: string; children?: ReactNode; center?: boolean; as?: 'h1' | 'h2' }
 export interface ModalProps { title: string; onClose: () => void; children: ReactNode }
 export interface PricingProps { onChoose: (plan: PlanName) => void }
 export interface ContactProps { plan: PlanName | ''; onPlanChange: (plan: PlanName | '') => void }

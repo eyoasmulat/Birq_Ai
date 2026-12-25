@@ -26,7 +26,7 @@ export function AboutPage() {
   return <MotionConfig reducedMotion="user">
     <div className="about-page about-editorial-page">
       <HeroGradient />
-      <div className="about-editorial-wrap">
+      <main className="about-editorial-wrap">
         <section className="about-editorial-hero">
           <motion.div className="about-editorial-copy" initial={reduced ? false : { opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
 
@@ -70,7 +70,7 @@ export function AboutPage() {
           </div>
         </section>
 
-      </div>
+      </main>
     </div>
   </MotionConfig>
 }

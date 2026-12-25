@@ -31,7 +31,7 @@ export function Contact({plan,onPlanChange}: ContactProps) {
  return <section id="contact" className="section-pad">
         <div className="wrap grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-20">
           <div>
-            <SectionHeading tag="Contact Us" title="Let’s talk about your workspace.">Tell us about your organization and what you need. Our team can help you explore the right plan.</SectionHeading>
+            <SectionHeading as="h1" tag="Contact Us" title="Let's talk about your workspace.">Tell us about your organization and what you need. Our team can help you explore the right plan.</SectionHeading>
             <div className="flex items-center gap-3 text-brand font-semibold"><MessagesSquare size={22}/> Send an enquiry to Birqai</div>
             <div className="mt-5 space-y-2 text-slate-600">
               {import.meta.env.VITE_AIT_EMAIL && <a className="block hover:text-brand" href={'mailto:'+import.meta.env.VITE_AIT_EMAIL}>{import.meta.env.VITE_AIT_EMAIL}</a>}
@@ -43,12 +43,12 @@ export function Contact({plan,onPlanChange}: ContactProps) {
           </div>
           <form onSubmit={submit} className="card p-6 sm:p-8 shadow-sm">
             <div className="grid sm:grid-cols-2 gap-4">
-              <label className="font-semibold">Full name *<input name="name" className="field mt-1" required autoComplete="name" placeholder="Your full name"/></label>
-              <label className="font-semibold">Organization<input name="organization" className="field mt-1" autoComplete="organization" placeholder="Organization name"/></label>
-              <label className="font-semibold">Email *<input name="email" type="email" className="field mt-1" required autoComplete="email" defaultValue={initialEmail || undefined} placeholder="you@organization.com"/></label>
-              <label className="font-semibold">Phone<input name="phone" type="tel" className="field mt-1" autoComplete="tel" placeholder="Phone number"/></label>
-              <label className="font-semibold sm:col-span-2">Selected plan<select name="plan" className="field mt-1" value={plan} onChange={e => onPlanChange(e.target.value as PlanName | '')}><option value="">Select a plan</option>{plans.map(p => <option key={p.name}>{p.name}</option>)}</select></label>
-              <label className="font-semibold sm:col-span-2">Message *<textarea name="message" required rows={4} className="field mt-1 resize-y" defaultValue={initialMessage || undefined} placeholder="How can we help?"/></label>
+              <label className="font-semibold">Full name *<input name="name" className="field mt-1 font-normal" required autoComplete="name" placeholder="Your full name"/></label>
+              <label className="font-semibold">Organization<input name="organization" className="field mt-1 font-normal" autoComplete="organization" placeholder="Organization name"/></label>
+              <label className="font-semibold">Email *<input name="email" type="email" className="field mt-1 font-normal" required autoComplete="email" defaultValue={initialEmail || undefined} placeholder="you@organization.com"/></label>
+              <label className="font-semibold">Phone<input name="phone" type="tel" className="field mt-1 font-normal" autoComplete="tel" placeholder="Phone number"/></label>
+              <label className="font-semibold sm:col-span-2">Selected plan<select name="plan" className="field mt-1 font-normal" value={plan} onChange={e => onPlanChange(e.target.value as PlanName | '')}><option value="">Select a plan</option>{plans.map(p => <option key={p.name}>{p.name}</option>)}</select></label>
+              <label className="font-semibold sm:col-span-2">Message *<textarea name="message" required rows={4} className="field mt-1 resize-y font-normal" defaultValue={initialMessage || undefined} placeholder="How can we help?"/></label>
             </div>
             <button disabled={busy} className="btn btn-primary mt-5 disabled:opacity-60"><Send size={17}/>{busy?'Sending…':'Send Enquiry'}</button>
             {status && <p role="status" className="mt-3 font-semibold text-brand">{status}</p>}
