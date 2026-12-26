@@ -53,7 +53,6 @@ export function Footer({ onPrivacy }: { onPrivacy: () => void }) {
         <span className="inline-flex h-10 w-[58px] items-center justify-center rounded-md bg-[#eee7f0] p-1.5">
           <img src="/ait-technology-logo.png" alt="AIT Technology" className="max-h-full max-w-full object-contain" />
         </span>
-        <button type="button" onClick={onPrivacy} className="underline decoration-[#eee7f0]/35 underline-offset-4 transition hover:text-[#eee7f0] hover:decoration-[#eee7f0]">Privacy</button>
       </div>
     </div>
   </footer>

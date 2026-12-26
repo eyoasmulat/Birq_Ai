@@ -39,24 +39,24 @@ export function WhyPage() {
   }, [])
   return <MotionConfig reducedMotion="user">
     <div className="why-page">
-      <HeroGradient/>
+      <HeroGradient />
       <div className="wrap">
-                <motion.div className="why-intro" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
+        <motion.div className="why-intro" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
           <span className="about-eyebrow">Why Choose Birqai</span>
           <h1><span className="text-[#00008B]">Connected work, </span><span className="text-gradient-brand">clearer results.</span></h1>
           <div className="hero-accent-strip" aria-hidden="true"><span /></div>
-          <p>Birqai brings departments, processes, and information together so your people can move work forward with confidence.</p>
+
         </motion.div>
         <div className="why-orbit">
-          <div className="why-column">{[0, 1, 2].map(index => <Reason key={index} index={index} side="left"/>)}</div>
+          <div className="why-column">{[0, 1, 2].map(index => <Reason key={index} index={index} side="left" />)}</div>
           <div className="why-center" aria-hidden="true">
             <motion.span initial={reduced ? false : { scale: 0.92, opacity: 0.6 }} whileInView={{ scale: 1.2, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>?</motion.span>
           </div>
-          <div className="why-column">{[3, 4, 5].map(index => <Reason key={index} index={index} side="right"/>)}</div>
+          <div className="why-column">{[3, 4, 5].map(index => <Reason key={index} index={index} side="right" />)}</div>
         </div>
         <motion.section className="why-end" initial={reduced ? false : { opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           <div><h2>Bring your work together</h2><p>Give your teams one place to manage daily work, follow progress and share information.</p></div>
-          <a className="btn btn-primary" href="/contact">Contact Us <ArrowRight size={18}/></a>
+          <a className="btn btn-primary" href="/contact">Contact Us <ArrowRight size={18} /></a>
         </motion.section>
       </div>
     </div>
