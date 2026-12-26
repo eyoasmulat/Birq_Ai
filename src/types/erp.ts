@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
-export type SectionId = 'home' | 'about' | 'how' | 'features' | 'why' | 'pricing' | 'contact'
+export type SectionId = 'home' | 'about' | 'how' | 'features' | 'why' | 'pricing' | 'blog' | 'contact'
 export type PlanName = 'Starter' | 'Normal' | 'VIP'
 export interface NavigationLink { label: string; id: SectionId }
 export interface ModuleDefinition { name: string; icon: LucideIcon; text: string; items: string[] }

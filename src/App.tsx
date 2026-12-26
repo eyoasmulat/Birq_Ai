@@ -9,6 +9,7 @@ import { FeaturesPage } from './pages/FeaturesPage'
 import { WhyPage } from './pages/WhyPage'
 import { PricingPage } from './pages/PricingPage'
 import { ContactPage } from './pages/ContactPage'
+import { BlogPage } from './pages/BlogPage'
 import { DepartmentNetwork } from './components/DepartmentNetwork'
 import { AiErpSection } from './components/AiErpSection'
 import { RolePermissionsSection } from './components/RolePermissionsSection'
@@ -28,6 +29,8 @@ export function App() {
   const isFeaturesPage = pathname === '/features'
   const isWhyPage = pathname === '/why-birqai'
   const isPricingPage = pathname === '/pricing'
+  const isBlogPage = pathname === '/blog' || pathname.startsWith('/blog/')
+  const blogSlug = pathname.startsWith('/blog/') ? pathname.slice('/blog/'.length) : undefined
   const isContactPage = pathname === '/contact'
   const [plan, setPlan] = useState<PlanName | ''>(() => {
     const selected = new URLSearchParams(window.location.search).get('plan')
@@ -36,7 +39,7 @@ export function App() {
   const [privacy, setPrivacy] = useState(false)
   return <>
     <Header/>
-    <main>{isAboutPage ? <AboutPage/> : isHowPage ? <HowItWorksPage/> : isFeaturesPage ? <FeaturesPage/> : isWhyPage ? <WhyPage/> : isPricingPage ? <PricingPage/> : <>
+    <main>{isAboutPage ? <AboutPage/> : isHowPage ? <HowItWorksPage/> : isFeaturesPage ? <FeaturesPage/> : isWhyPage ? <WhyPage/> : isPricingPage ? <PricingPage/> : isBlogPage ? <BlogPage articleSlug={blogSlug}/> : <>
       {isContactPage ? <div className="contact-page"><HeroGradient/><ContactPage plan={plan} onPlanChange={setPlan}/></div> : <>
         <HomeHero/>
         <DepartmentNetwork/>
@@ -44,6 +47,7 @@ export function App() {
         <RolePermissionsSection/>
         <HomeCtaSection/>
         <DemoSection/>
+        <PricingPage embedded/>
       </>}
     </>}</main>
     <Footer onPrivacy={() => setPrivacy(true)}/>

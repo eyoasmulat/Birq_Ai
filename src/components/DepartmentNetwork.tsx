@@ -1,7 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
-import { HeroGradient } from './HeroGradient'
-import { BarChart3, Boxes, ClipboardCheck, ClipboardList, ContactRound, Landmark, LayoutDashboard, ShoppingCart, Users } from 'lucide-react'
+import { Building2, GraduationCap, Headset, LayoutDashboard, Megaphone, Monitor, UserRound, Workflow } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 interface Department {
@@ -13,14 +12,13 @@ interface Department {
 }
 
 const departments: Department[] = [
-  { name: 'Finance', description: 'Connect budgets, expenses and financial records.', icon: Landmark, x: 23, y: 23 },
-  { name: 'HR', description: 'Manage employee information and people processes.', icon: Users, x: 50, y: 12 },
-  { name: 'Inventory', description: 'Track stock, locations and item movements.', icon: Boxes, x: 77, y: 23 },
-  { name: 'Procurement', description: 'Follow purchase requests and supplier orders.', icon: ShoppingCart, x: 13, y: 53 },
-  { name: 'CRM', description: 'Keep customer relationships and activity in view.', icon: ContactRound, x: 87, y: 53 },
-  { name: 'Task Management', description: 'Coordinate assignments, deadlines and progress.', icon: ClipboardList, x: 30, y: 84 },
-  { name: 'Operations', description: 'Manage projects, tasks, weekly plans and tickets.', icon: ClipboardCheck, x: 50, y: 84 },
-  { name: 'Reporting', description: 'Review shared information and performance.', icon: BarChart3, x: 70, y: 84 },
+  { name: 'Arif Education', description: 'Coordinate school programs, staff and student services.', icon: GraduationCap, x: 23, y: 23 },
+  { name: 'Call Center', description: 'Respond to requests and coordinate customer support.', icon: Headset, x: 50, y: 12 },
+  { name: 'IT', description: 'Support systems, devices and secure access.', icon: Monitor, x: 77, y: 23 },
+  { name: 'Marketing', description: 'Plan campaigns and share communications.', icon: Megaphone, x: 13, y: 53 },
+  { name: 'Office Admin', description: 'Coordinate office services and administration.', icon: Building2, x: 87, y: 53 },
+  { name: 'Operation', description: 'Coordinate day-to-day work across the organization.', icon: Workflow, x: 30, y: 84 },
+  { name: 'Unassigned', description: 'Keep staff visible until a department is assigned.', icon: UserRound, x: 70, y: 84 },
 ]
 
 function connectionPath(x: number, y: number) {
@@ -51,8 +49,7 @@ export function DepartmentNetwork() {
 
   return <MotionConfig reducedMotion="user">
     <section aria-labelledby="department-network-title"
-      className="relative isolate overflow-hidden px-4 py-16 pt-36 text-[#26345b] sm:px-8 lg:py-24 lg:pt-44">
-      <HeroGradient />
+      className="relative isolate overflow-hidden px-4 py-16 pt-36 text-[#00008B] sm:px-8 lg:py-24 lg:pt-44">
       <div className="relative z-10 mx-auto max-w-[1120px]">
         <motion.div className="mx-auto max-w-3xl text-center"
           initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }}
@@ -60,7 +57,7 @@ export function DepartmentNetwork() {
           
           <h2 id="department-network-title" className="font-heading text-[clamp(28px,3.4vw,44px)] font-bold leading-tight tracking-tight">One Platform, Every Department</h2>
           <p className="mt-3 text-lg font-semibold text-[#465475]">Connect Every Department. Manage Everything in One Place.</p>
-          <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-[#465475]">Birqai brings all business departments together through one integrated platform, improving collaboration, operational visibility, and business efficiency.</p>
+          
         </motion.div>
 
         <div className="relative mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-12 lg:block lg:h-[510px]">
@@ -89,7 +86,7 @@ export function DepartmentNetwork() {
               </g>
             })}
           </svg>
-          <div className="relative z-10 col-span-full mx-auto flex w-full max-w-[260px] flex-col items-center rounded-2xl border border-[#7183bf] bg-linear-to-br from-[#26345b] to-[#465a91] px-5 py-5 text-center text-white shadow-[0_10px_35px_#26345b38] transition-shadow duration-300 hover:shadow-[0_0_35px_#2563eb55] sm:mb-3 lg:absolute lg:top-1/2 lg:left-1/2 lg:mb-0 lg:-translate-x-1/2 lg:-translate-y-1/2">
+          <div className="relative z-10 col-span-full mx-auto flex w-full max-w-[260px] flex-col items-center rounded-2xl border border-[#7183bf] bg-linear-to-br from-[#00008B] to-[#465a91] px-5 py-5 text-center text-white shadow-[0_10px_35px_#00008B38] transition-shadow duration-300 hover:shadow-[0_0_35px_#2563eb55] sm:mb-3 lg:absolute lg:top-1/2 lg:left-1/2 lg:mb-0 lg:-translate-x-1/2 lg:-translate-y-1/2">
             <LayoutDashboard size={28} aria-hidden="true"/>
             <h3 className="mt-2 font-heading text-xl font-bold">ERP System</h3>
             <p className="mt-1 text-sm text-[#e0e7ff]">Shared workspace</p>
@@ -105,12 +102,12 @@ export function DepartmentNetwork() {
                 onClick={() => setSelected(selected === name ? null : name)}
                 onPointerEnter={() => setHovered(name)} onPointerLeave={() => setHovered(null)}
                 onFocus={() => setHovered(name)} onBlur={() => setHovered(null)}
-                className={'group flex h-full w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left shadow-[0_10px_28px_#26345b1c,0_2px_6px_#26345b0d] backdrop-blur-sm transition-[transform,box-shadow,border-color,background,color] duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_38px_#26345b38] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#26345b] motion-reduce:transform-none motion-reduce:transition-none lg:flex-col lg:gap-1.5 lg:px-3 lg:py-3 lg:text-center ' +
+                className={'group flex h-full w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left shadow-[0_10px_28px_#00008B1c,0_2px_6px_#00008B0d] backdrop-blur-sm transition-[transform,box-shadow,border-color,background,color] duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_38px_#00008B38] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00008B] motion-reduce:transform-none motion-reduce:transition-none lg:flex-col lg:gap-1.5 lg:px-3 lg:py-3 lg:text-center ' +
                   (highlighted === name
-                    ? 'border-[#26345b] bg-linear-to-br from-[#26345b] to-[#465a91] text-white shadow-[0_18px_38px_#26345b38]'
-                    : 'border-white/90 bg-white/90 text-[#26345b]')}>
+                    ? 'border-[#00008B] bg-linear-to-br from-[#00008B] to-[#465a91] text-white shadow-[0_18px_38px_#00008B38]'
+                    : 'border-white/90 bg-white/90 text-[#00008B]')}>
                 <span className={'grid size-9 shrink-0 place-items-center rounded-xl transition-[transform,background,color] duration-300 group-hover:scale-110 group-focus-visible:scale-110 motion-reduce:transform-none ' +
-                  (highlighted === name ? 'bg-white/15 text-white' : 'bg-[#e5e8f2] text-[#26345b]')}><Icon size={21} aria-hidden="true"/></span>
+                  (highlighted === name ? 'bg-white/15 text-white' : 'bg-[#e5e8f2] text-[#00008B]')}><Icon size={21} aria-hidden="true"/></span>
                 <span><span className="block text-sm font-bold">{name}</span><span className={'mt-0.5 block text-xs leading-snug ' + (highlighted === name ? 'text-[#e0e7ff]' : 'text-[#52617e]')}>{description}</span></span>
               </button>
             </motion.div>

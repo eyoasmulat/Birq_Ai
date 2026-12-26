@@ -31,7 +31,7 @@ export function AboutPage() {
           <motion.div className="about-editorial-copy" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55, ease: 'easeOut' }}>
       
             <h1>
-              <span className="text-[#26345b]">Built by AIT Technology to Bring Clarity to </span>
+              <span className="text-[#00008B]">Built by AIT Technology to Bring Clarity to </span>
               <motion.span
                 className="text-gradient-brand inline-block"
                 initial={reduced ? false : { opacity: 0, x: -10 }}

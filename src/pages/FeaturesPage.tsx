@@ -99,7 +99,7 @@ export function FeaturesPage() {
             Birqai ERP Product Catalog
           </motion.span>
           <motion.h1 initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5, delay: .06 }}>
-            <span className="text-[#26345b]">Core System </span>
+            <span className="text-[#00008B]">Core System </span>
             <span className="text-gradient-brand">Features</span>
           </motion.h1>
           <div className="hero-accent-strip" aria-hidden="true"><span /></div>

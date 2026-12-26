@@ -4,15 +4,16 @@ import { ArrowRight, Check, Layers3 } from 'lucide-react'
 import { plans } from '../data/content'
 import { HeroGradient } from '../components/HeroGradient'
 
-export function PricingPage() {
+export function PricingPage({ embedded = false }: { embedded?: boolean }) {
   const reduced = useReducedMotion()
   useEffect(() => {
+    if (embedded) return
     const previous = document.title
     document.title = 'Pricing | Birqai'
     return () => { document.title = previous }
-  }, [])
+  }, [embedded])
   return <MotionConfig reducedMotion="user">
-      <div className="pricing-page">
+      <div className={'pricing-page' + (embedded ? ' pricing-embedded' : '')}>
       <HeroGradient/>
       <div className="wrap">
         <motion.div className="pricing-intro" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>

@@ -43,20 +43,11 @@ export function WhyPage() {
       <div className="wrap">
                 <motion.div className="why-intro" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
           <span className="about-eyebrow">Why Choose Birqai</span>
-          <h1><span className="text-[#26345b]">Connected work, </span><span className="text-gradient-brand">clearer results.</span></h1>
+          <h1><span className="text-[#00008B]">Connected work, </span><span className="text-gradient-brand">clearer results.</span></h1>
           <div className="hero-accent-strip" aria-hidden="true"><span /></div>
           <p>Birqai brings departments, processes, and information together so your people can move work forward with confidence.</p>
         </motion.div>
         <div className="why-orbit">
-          <svg aria-hidden="true" className="why-connectors" viewBox="0 0 1200 620" preserveAspectRatio="none" fill="none">
-            <defs><marker id="why-arrow" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#26345b"/></marker></defs>
-            <path d="M600 310C485 220 430 95 390 84" markerEnd="url(#why-arrow)"/>
-            <path d="M600 310C485 280 430 280 390 300" markerEnd="url(#why-arrow)"/>
-            <path d="M600 310C485 390 430 515 390 535" markerEnd="url(#why-arrow)"/>
-            <path d="M600 310C715 220 770 95 810 84" markerEnd="url(#why-arrow)"/>
-            <path d="M600 310C715 280 770 280 810 300" markerEnd="url(#why-arrow)"/>
-            <path d="M600 310C715 390 770 515 810 535" markerEnd="url(#why-arrow)"/>
-          </svg>
           <div className="why-column">{[0, 1, 2].map(index => <Reason key={index} index={index} side="left"/>)}</div>
           <div className="why-center" aria-hidden="true">
             <motion.span initial={reduced ? false : { scale: 0.92, opacity: 0.6 }} whileInView={{ scale: 1.2, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>?</motion.span>
