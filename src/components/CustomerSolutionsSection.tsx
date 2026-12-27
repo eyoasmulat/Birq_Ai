@@ -12,7 +12,7 @@ const modules = ['People', 'Finance', 'Operations']
 
 const proofPoints = [
   { value: '01', label: 'Unified ERP platform' },
-  { value: '05', label: 'Connected business areas' },
+  { value: '>10', label: 'Connected business areas' },
   { value: 'AI', label: 'Built-in insights' },
 ]
 
@@ -65,7 +65,7 @@ export function CustomerSolutionsSection() {
         viewport={{ once: true, amount: .25 }}
         transition={{ duration: .6, delay: .08, ease: 'easeOut' }}
       >
-        <span className="customer-solutions-eyebrow"><Sparkles size={13} /> BUILT AROUND YOUR BUSINESS</span>
+
         <h2 id="customer-solutions-title" className="mt-4 max-w-[620px] font-heading text-[clamp(29px,3.5vw,46px)] font-extrabold leading-[1.08] tracking-[-.05em] text-[#101d48]">Customer-Driven ERP Solutions for Growing Businesses</h2>
         <p className="mt-4 max-w-[610px] text-[14px] leading-relaxed text-[#586581] sm:text-[15px]">Birqai connects HR, finance, inventory, procurement, and customer operations in one adaptable platform, with real-time information and AI-powered insights to help teams move forward together.</p>
 
