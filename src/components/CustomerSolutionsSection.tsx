@@ -23,14 +23,14 @@ export function CustomerSolutionsSection() {
     <div aria-hidden="true" className="customer-solutions-glow pointer-events-none absolute inset-0" />
     <div className="relative z-10 mx-auto grid w-full max-w-[1160px] items-center gap-9 lg:grid-cols-[.96fr_1.04fr] lg:gap-14">
       <motion.figure
-        className="customer-solutions-visual relative mx-auto w-full max-w-[520px]"
+        className="customer-solutions-visual relative mx-auto w-full max-w-[500px]"
         initial={reduced ? false : { opacity: 0, x: -24, scale: .98 }}
         whileInView={{ opacity: 1, x: 0, scale: 1 }}
         viewport={{ once: true, amount: .25 }}
         transition={{ duration: .65, ease: 'easeOut' }}
       >
-        <div className="customer-solutions-photo-frame relative h-[300px] overflow-hidden rounded-[26px] sm:h-[380px] lg:h-[430px]">
-          <img src="/office-team.jpg" alt="A team collaborating around computers in a bright workspace" className="customer-solutions-photo h-full w-full object-cover" />
+        <div className="customer-solutions-photo-frame relative aspect-[3/2] overflow-hidden rounded-[28px]">
+          <img src="/customer-solutions-team.png" alt="A team collaborating around computers in a bright workspace" className="customer-solutions-photo h-full w-full object-cover" loading="lazy" decoding="async" />
           <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#071638]/55 via-transparent to-[#071638]/10" />
 
           <motion.div

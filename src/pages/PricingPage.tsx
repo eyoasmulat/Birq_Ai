@@ -23,8 +23,8 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
     return () => { document.title = previous }
   }, [embedded])
   return <MotionConfig reducedMotion="user">
-      <div className={'pricing-page' + (embedded ? ' pricing-embedded' : '')}>
-      <HeroGradient/>
+    <div className={'pricing-page' + (embedded ? ' pricing-embedded' : '')}>
+      <HeroGradient />
       <div className="wrap">
         <motion.div className="pricing-intro" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <span className="about-eyebrow">Birqai Pricing</span>
@@ -50,16 +50,16 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
                 }}
                 transition={{ duration: 0.35, delay: index * 0.08 }}
               >
-                <div className="pricing-card-head"><span className="about-icon"><Layers3 size={23}/></span>
+                <div className="pricing-card-head"><span className="about-icon"><Layers3 size={23} /></span>
                   {plan.name === 'Normal' && <span className="pricing-badge">Recommended</span>}
                 </div>
                 <h2>{plan.name}</h2><p className="pricing-audience">{plan.audience}</p>
                 <div className="pricing-price">ETB {plan.price}</div>
                 <p className="pricing-note">per month · sample price</p>
                 <div className="pricing-users">{plan.users}</div>
-                <ul>{plan.features.map(feature => <li key={feature}><Check size={18}/><span>{feature}</span></li>)}</ul>
+                <ul>{plan.features.map(feature => <li key={feature}><Check size={18} /><span>{feature}</span></li>)}</ul>
                 <a className={'btn ' + (plan.name === 'Normal' ? 'btn-primary' : 'btn-outline')} href={'/contact?plan=' + encodeURIComponent(plan.name)}>
-                  {plan.button} <ArrowRight size={17}/>
+                  {plan.button} <ArrowRight size={17} />
                 </a>
               </motion.article>
             )
@@ -71,7 +71,7 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
             className="pricing-carousel-arrow"
             aria-label="Show previous plan"
             onClick={() => setActivePlanIndex(index => (index - 1 + plans.length) % plans.length)}
-          ><ArrowLeft size={18}/></button>
+          ><ArrowLeft size={18} /></button>
           <div className="pricing-carousel-steps" role="group" aria-label="Choose the featured plan">
             {plans.map((plan, index) => <button
               key={plan.name}
@@ -80,7 +80,7 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
               aria-label={`Feature the ${plan.name} plan`}
               aria-pressed={index === activePlanIndex}
               onClick={() => setActivePlanIndex(index)}
-            ><span aria-hidden="true"/></button>)}
+            ><span aria-hidden="true" /></button>)}
           </div>
           <span className="pricing-carousel-status">Featured: {plans[activePlanIndex].name}</span>
           <button
@@ -88,12 +88,10 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
             className="pricing-carousel-arrow"
             aria-label="Show next plan"
             onClick={() => setActivePlanIndex(index => (index + 1) % plans.length)}
-          ><ArrowRight size={18}/></button>
+          ><ArrowRight size={18} /></button>
         </div>}
         <p className="pricing-disclaimer">Prices and limits are samples and are subject to Birqai confirmation.</p>
-        <div className="pricing-help"><div><h2>Need help choosing?</h2><p>Tell us about your team and the work you want to manage.</p></div>
-          <a href="/contact" className="btn btn-primary">Contact Us <ArrowRight size={18}/></a>
-        </div>
+
       </div>
     </div>
   </MotionConfig>

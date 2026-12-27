@@ -46,10 +46,11 @@ export function App() {
         <DepartmentNetwork />
         <AiErpSection />
         <CustomerSolutionsSection />
-        <HomeCtaSection />
+
 
         <WorkflowNotesSection />
         <PricingPage embedded />
+        <HomeCtaSection />
         <DemoSection />
       </>}
     </>}</main>
