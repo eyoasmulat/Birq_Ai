@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
-import { Building2, GraduationCap, Headset, LayoutDashboard, Megaphone, Monitor, UserRound, Workflow } from 'lucide-react'
+import { Building2, GraduationCap, Headset, Megaphone, Monitor, UserRound, Workflow } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 interface Department {
@@ -32,7 +32,7 @@ function connectionPath(x: number, y: number) {
     halfWidth / Math.max(Math.abs(dx), 1),
     halfHeight / Math.max(Math.abs(dy), 1),
   )
-  const startScale = edgeScale(118, 82)
+  const startScale = edgeScale(170, 100)
   const endScale = edgeScale(92, 48)
   const startX = centerX + dx * startScale
   const startY = centerY + dy * startScale
@@ -86,10 +86,8 @@ export function DepartmentNetwork() {
               </g>
             })}
           </svg>
-          <div className="relative z-10 col-span-full mx-auto flex w-full max-w-[260px] flex-col items-center rounded-2xl border border-[#7183bf] bg-linear-to-br from-[#00008B] to-[#465a91] px-5 py-5 text-center text-white shadow-[0_10px_35px_#00008B38] transition-shadow duration-300 hover:shadow-[0_0_35px_#2563eb55] sm:mb-3 lg:absolute lg:top-1/2 lg:left-1/2 lg:mb-0 lg:-translate-x-1/2 lg:-translate-y-1/2">
-            <LayoutDashboard size={28} aria-hidden="true"/>
-            <h3 className="mt-2 font-heading text-xl font-bold">ERP System</h3>
-            <p className="mt-1 text-sm text-[#e0e7ff]">Shared workspace</p>
+          <div className="relative z-10 col-span-full mx-auto flex h-[190px] w-full max-w-[320px] items-center justify-center sm:mb-3 lg:absolute lg:top-1/2 lg:left-1/2 lg:mb-0 lg:h-[210px] lg:w-[360px] lg:max-w-none lg:-translate-x-1/2 lg:-translate-y-1/2">
+            <img src="/department-monitor.png" alt="Birqai ERP workspace displayed on a desktop monitor" className="h-full w-full object-contain drop-shadow-[0_14px_22px_#00008B24]"/>
           </div>
           {departments.map(({ name, description, icon: Icon, x, y }, index) =>
             <motion.div key={name}
@@ -102,13 +100,9 @@ export function DepartmentNetwork() {
                 onClick={() => setSelected(selected === name ? null : name)}
                 onPointerEnter={() => setHovered(name)} onPointerLeave={() => setHovered(null)}
                 onFocus={() => setHovered(name)} onBlur={() => setHovered(null)}
-                className={'group flex h-full w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left shadow-[0_10px_28px_#00008B1c,0_2px_6px_#00008B0d] backdrop-blur-sm transition-[transform,box-shadow,border-color,background,color] duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_38px_#00008B38] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00008B] motion-reduce:transform-none motion-reduce:transition-none lg:flex-col lg:gap-1.5 lg:px-3 lg:py-3 lg:text-center ' +
-                  (highlighted === name
-                    ? 'border-[#00008B] bg-linear-to-br from-[#00008B] to-[#465a91] text-white shadow-[0_18px_38px_#00008B38]'
-                    : 'border-white/90 bg-white/90 text-[#00008B]')}>
-                <span className={'grid size-9 shrink-0 place-items-center rounded-xl transition-[transform,background,color] duration-300 group-hover:scale-110 group-focus-visible:scale-110 motion-reduce:transform-none ' +
-                  (highlighted === name ? 'bg-white/15 text-white' : 'bg-[#e5e8f2] text-[#00008B]')}><Icon size={21} aria-hidden="true"/></span>
-                <span><span className="block text-sm font-bold">{name}</span><span className={'mt-0.5 block text-xs leading-snug ' + (highlighted === name ? 'text-[#e0e7ff]' : 'text-[#52617e]')}>{description}</span></span>
+                className={'department-card group flex h-full w-full items-center gap-3 px-4 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00008B] lg:flex-col lg:gap-1.5 lg:px-3 lg:py-3 lg:text-center ' + (highlighted === name ? 'is-highlighted' : '')}>
+                <span className="department-card-icon grid size-10 shrink-0 place-items-center rounded-full"><Icon size={20} aria-hidden="true"/></span>
+                <span className="min-w-0"><span className="department-card-title block text-sm font-bold">{name}</span><span className="department-card-description mt-0.5 block text-xs leading-snug">{description}</span></span>
               </button>
             </motion.div>
           )}

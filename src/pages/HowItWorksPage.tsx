@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { motion, MotionConfig, useReducedMotion, useScroll } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Laptop } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
 
 const steps = [
@@ -50,7 +50,7 @@ export function HowItWorksPage() {
 
   return <MotionConfig reducedMotion="user">
     <div className="how-page">
-      <HeroGradient/>
+      <HeroGradient />
       <section className="how-intro">
         <motion.div className="wrap"
           initial={reduced ? false : { opacity: 0, y: 16 }}
@@ -63,24 +63,15 @@ export function HowItWorksPage() {
       <div className="wrap">
         <div className="how-timeline">
           <div className="how-timeline-line" aria-hidden="true">
-            <motion.div style={{ scaleY: reduced ? 1 : scrollYProgress }}/>
+            <motion.div style={{ scaleY: reduced ? 1 : scrollYProgress }} />
           </div>
           <ol className="how-step-list" ref={timeline}>
-          {steps.map((step, index) => <TimelineStep key={step.title} index={index}/>)}
+            {steps.map((step, index) => <TimelineStep key={step.title} index={index} />)}
           </ol>
         </div>
-        <motion.section className="how-example"
-          initial={reduced ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}>
-          <span className="about-icon"><Laptop size={25}/></span>
-          <div><span className="about-eyebrow">In practice</span><h2>Following a laptop request</h2>
-            <p>An employee requests a laptop. The responsible person approves it, procurement orders it, the warehouse receives it and the laptop is assigned to the employee. The request can be followed along the way.</p>
-          </div>
-        </motion.section>
         <div className="how-actions">
-          <a href="/#home" className="btn"><ArrowLeft size={18}/> Back to Home</a>
-          <a href="/contact" className="btn btn-primary">Contact Us <ArrowRight size={18}/></a>
+          <a href="/#home" className="btn"><ArrowLeft size={18} /> Back to Home</a>
+          <a href="/contact" className="btn btn-primary">Contact Us <ArrowRight size={18} /></a>
         </div>
       </div>
     </div>

@@ -11,6 +11,7 @@ import { PricingPage } from './pages/PricingPage'
 import { ContactPage } from './pages/ContactPage'
 import { BlogPage } from './pages/BlogPage'
 import { DepartmentNetwork } from './components/DepartmentNetwork'
+import { WorkflowNotesSection } from './components/WorkflowNotesSection'
 import { AiErpSection } from './components/AiErpSection'
 import { RolePermissionsSection } from './components/RolePermissionsSection'
 import { HomeCtaSection } from './components/HomeCtaSection'
@@ -38,19 +39,21 @@ export function App() {
   })
   const [privacy, setPrivacy] = useState(false)
   return <>
-    <Header/>
-    <main>{isAboutPage ? <AboutPage/> : isHowPage ? <HowItWorksPage/> : isFeaturesPage ? <FeaturesPage/> : isWhyPage ? <WhyPage/> : isPricingPage ? <PricingPage/> : isBlogPage ? <BlogPage articleSlug={blogSlug}/> : <>
-      {isContactPage ? <div className="contact-page"><HeroGradient/><ContactPage plan={plan} onPlanChange={setPlan}/></div> : <>
-        <HomeHero/>
-        <DepartmentNetwork/>
-        <AiErpSection/>
-        <RolePermissionsSection/>
-        <HomeCtaSection/>
-        <DemoSection/>
-        <PricingPage embedded/>
+    <Header />
+    <main>{isAboutPage ? <AboutPage /> : isHowPage ? <HowItWorksPage /> : isFeaturesPage ? <FeaturesPage /> : isWhyPage ? <WhyPage /> : isPricingPage ? <PricingPage /> : isBlogPage ? <BlogPage articleSlug={blogSlug} /> : <>
+      {isContactPage ? <div className="contact-page"><HeroGradient /><ContactPage plan={plan} onPlanChange={setPlan} /></div> : <>
+        <HomeHero />
+        <DepartmentNetwork />
+        <AiErpSection />
+        <RolePermissionsSection />
+        <HomeCtaSection />
+
+        <WorkflowNotesSection />
+        <PricingPage embedded />
+        <DemoSection />
       </>}
     </>}</main>
-    <Footer onPrivacy={() => setPrivacy(true)}/>
+    <Footer onPrivacy={() => setPrivacy(true)} />
     {privacy && <Modal title="Privacy information" onClose={() => setPrivacy(false)}>
       <p className="text-slate-600 mt-3">Enquiry details are used to respond to your request. A full privacy policy will be provided by Birqai before launch.</p>
     </Modal>}

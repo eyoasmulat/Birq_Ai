@@ -17,8 +17,7 @@ const benefits = [
 
 export function RolePermissionsSection() {
   const reduced = useReducedMotion()
-  return <section aria-labelledby="role-permissions-title" className="role-permissions-section relative isolate flex min-h-[calc(100svh-76px)] items-center overflow-hidden bg-[radial-gradient(ellipse_at_12%_8%,rgba(0,0,139,.1),transparent_32%),radial-gradient(ellipse_at_90%_92%,rgba(0,0,139,.12),transparent_35%),linear-gradient(135deg,#eee7f0,#e9e1ed_55%,#eee7f0)] px-4 py-4 text-[#00008B] sm:px-6 lg:py-5">
-    <div aria-hidden="true" className="pointer-events-none absolute right-5 top-8 grid grid-cols-6 gap-3 opacity-25">{Array.from({ length: 24 }, (_, i) => <span key={i} className="size-1.5 rounded-full bg-[#00008B]"/>)}</div>
+  return <section aria-labelledby="role-permissions-title" className="role-permissions-section relative isolate flex min-h-[calc(100svh-76px)] items-center overflow-hidden px-4 py-4 text-[#00008B] sm:px-6 lg:py-5">
     <div className="relative z-10 mx-auto w-full max-w-[1120px]">
       <motion.header className="mx-auto max-w-4xl text-center" initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={{ duration: .45 }}>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00008B]/20 bg-[#eee7f0] px-2.5 py-1 text-[11px] font-semibold"><ShieldCheck size={14}/>Role-Based Access</span>

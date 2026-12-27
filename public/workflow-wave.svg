@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wave-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10264d"/>
+      <stop offset=".43" stop-color="#14518b"/>
+      <stop offset=".76" stop-color="#17569b"/>
+      <stop offset="1" stop-color="#00008b"/>
+    </linearGradient>
+    <filter id="wave-shadow" x="-10%" y="-10%" width="120%" height="135%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <path d="M0 104c105 91 218 107 350 94 150-15 221-13 310 7 140 31 132 113 290 135 160 23 320-2 490 4" transform="translate(0 14)" fill="none" stroke="#04132f" stroke-width="24" stroke-linecap="round" opacity=".8" filter="url(#wave-shadow)"/>
+  <path fill="url(#wave-fill)" d="M0 104c105 91 218 107 350 94 150-15 221-13 310 7 140 31 132 113 290 135 160 23 320-2 490 4v176H0V104Z"/>
+  <path d="M0 104c105 91 218 107 350 94 150-15 221-13 310 7 140 31 132 113 290 135 160 23 320-2 490 4" fill="none" stroke="#06142f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M0 114c105 91 218 107 350 94 150-15 221-13 310 7 140 31 132 113 290 135 160 23 320-2 490 4" fill="none" stroke="#2475c0" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+</svg>

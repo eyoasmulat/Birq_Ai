@@ -6,7 +6,7 @@ export function Preview() {
     <div className="art-orbit"/>
     <div className="preview-window">
       <div className="flex items-center gap-1.5 h-9 px-3 border-b border-[#ded5e5] bg-white">
-        <span className="w-2 h-2 rounded-full bg-[#dfa5c0]"/><span className="w-2 h-2 rounded-full bg-rose"/><span className="w-2 h-2 rounded-full bg-[#7ac9a5]"/>
+        <span className="w-2 h-2 rounded-full bg-white"/><span className="w-2 h-2 rounded-full bg-rose"/><span className="w-2 h-2 rounded-full bg-[#7ac9a5]"/>
         <span className="mx-auto text-[9px] font-semibold text-slate-500 tracking-wide">Birqai ERP</span>
       </div>
       <div className="preview-body">
@@ -26,7 +26,7 @@ export function Preview() {
             <div className="flex justify-between items-center"><span className="text-[11px] font-bold">Project activity</span><span className="text-[9px] text-slate-500">This month</span></div>
             <svg viewBox="0 0 300 85" className="w-full mt-2" aria-hidden="true">
               {[15,38,61,80].map(y => <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="#e3dce9" strokeDasharray="3 3"/>)}
-              {[28,42,35,49,41,57,50,63,54,70,65,78].map((v,i) => <rect key={i} x={i*25+3} y={80-v} width="14" height={v} rx="3" fill={i===11?'#d5a0c3':i%2?'#304b80':'#a8a8d0'}/>)}
+              {[28,42,35,49,41,57,50,63,54,70,65,78].map((v,i) => <rect key={i} x={i*25+3} y={80-v} width="14" height={v} rx="3" fill={i===11?'#ffffff':i%2?'#304b80':'#a8a8d0'}/>)}
             </svg>
           </div>
           <div className="preview-box mt-2.5 flex items-center gap-2 p-2 sm:p-3"><CalendarDays size={16} className="text-brand"/><div><div className="text-[10px] font-bold">Upcoming approvals</div><div className="text-[9px] text-slate-500">Review pending requests</div></div><ChevronRight size={13} className="ml-auto text-slate-400"/></div>

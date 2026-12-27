@@ -95,7 +95,7 @@ export function FeaturesPage() {
       <div className="core-catalog">
                 <header className="core-catalog-heading">
           <motion.span className="core-catalog-eyebrow" initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .4 }}>
-            <span className="mr-2 inline-block size-1.5 rounded-full bg-[#d5a0c3] align-middle shadow-[0_0_0_4px_rgba(213,160,195,0.18)]" aria-hidden="true" />
+            <span className="mr-2 inline-block size-1.5 rounded-full bg-white align-middle shadow-[0_0_0_4px_rgba(255,255,255,0.18)]" aria-hidden="true" />
             Birqai ERP Product Catalog
           </motion.span>
           <motion.h1 initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5, delay: .06 }}>

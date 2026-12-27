@@ -1,4 +1,4 @@
-import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { modules } from '../data/content'
 import { Logo } from './Logo'
 
@@ -12,6 +12,9 @@ const companyLinks = [
 
 export function Footer({ onPrivacy }: { onPrivacy: () => void }) {
   const platform = platformModules.map(name => modules.find(module => module.name === name)).filter((module): module is typeof modules[number] => Boolean(module))
+  const phone = import.meta.env.VITE_AIT_PHONE || '+251 907412708'
+  const email = import.meta.env.VITE_AIT_EMAIL || 'aittechworld@gmail.com'
+  const address = import.meta.env.VITE_AIT_ADDRESS || 'Addis Ababa, Ethiopia'
   return <footer className="border-t border-[#eee7f0]/15 bg-[#00008B] text-[#eee7f0]">
     <div className="mx-auto w-[min(100%-40px,1440px)] py-12 sm:py-16">
       <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-[1.2fr_.9fr_.9fr_1fr] xl:gap-12">
@@ -36,15 +39,13 @@ export function Footer({ onPrivacy }: { onPrivacy: () => void }) {
         </div>
 
         <div>
-          <h2 className="footer-column-title">Contact</h2>
-          <p className="text-sm leading-relaxed text-[#eee7f0]/80">Have questions or want a walkthrough? Talk with our team.</p>
+          <h2 className="footer-column-title">Direct Support</h2>
+          <p className="text-sm leading-relaxed text-[#eee7f0]/80">Need help with your ERP setup or account? Contact our team.</p>
           <div className="mt-4 grid gap-3 text-sm text-[#eee7f0]/80">
-            {import.meta.env.VITE_AIT_PHONE && <a className="flex items-center gap-2.5 hover:text-[#eee7f0]" href={'tel:' + import.meta.env.VITE_AIT_PHONE}><Phone size={16} />{import.meta.env.VITE_AIT_PHONE}</a>}
-            {import.meta.env.VITE_AIT_EMAIL && <a className="flex items-center gap-2.5 hover:text-[#eee7f0]" href={'mailto:' + import.meta.env.VITE_AIT_EMAIL}><Mail size={16} />{import.meta.env.VITE_AIT_EMAIL}</a>}
-            {import.meta.env.VITE_AIT_ADDRESS && <p className="flex items-start gap-2.5"><MapPin className="mt-0.5 shrink-0" size={16} />{import.meta.env.VITE_AIT_ADDRESS}</p>}
-            {!import.meta.env.VITE_AIT_PHONE && !import.meta.env.VITE_AIT_EMAIL && <a href="/contact" className="w-fit font-semibold underline decoration-[#eee7f0]/40 underline-offset-4 hover:decoration-[#eee7f0]">Contact our team</a>}
+            <a className="flex items-center gap-2.5 hover:text-[#eee7f0]" href={'tel:' + phone.replace(/\s+/g, '')}><Phone size={16} />{phone}</a>
+            <a className="flex items-center gap-2.5 hover:text-[#eee7f0]" href={'mailto:' + email}><Mail size={16} />{email}</a>
+            <p className="flex items-start gap-2.5"><MapPin className="mt-0.5 shrink-0" size={16} />{address}</p>
           </div>
-          <a href="/contact" className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#eee7f0]/40 bg-[#eee7f0] px-4 py-2.5 text-sm font-semibold text-[#00008B] shadow-[0_7px_18px_#11182f35] transition hover:-translate-y-0.5 hover:shadow-[0_11px_24px_#11182f50]">Talk to our team <ArrowUp size={15} className="rotate-45" /></a>
         </div>
       </div>
 
@@ -53,6 +54,7 @@ export function Footer({ onPrivacy }: { onPrivacy: () => void }) {
         <span className="inline-flex h-10 w-[58px] items-center justify-center rounded-md bg-[#eee7f0] p-1.5">
           <img src="/ait-technology-logo.png" alt="AIT Technology" className="max-h-full max-w-full object-contain" />
         </span>
+        <button type="button" onClick={onPrivacy} className="underline decoration-[#eee7f0]/35 underline-offset-4 transition hover:text-[#eee7f0] hover:decoration-[#eee7f0]">Privacy</button>
       </div>
     </div>
   </footer>
