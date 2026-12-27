@@ -2,7 +2,7 @@ import { Sparkles, LayoutDashboard, Users, BriefcaseBusiness, Boxes, ShoppingCar
 import type { NavigationLink, ModuleDefinition, WorkflowStep, PlanDefinition } from '../types/erp'
 export const links: NavigationLink[] = [
   { label: 'Home', id: 'home' }, { label: 'About Us', id: 'about' }, { label: 'How It Works', id: 'how' },
-  { label: 'Features', id: 'features' }, { label: 'Why Choose Birqai ERP', id: 'why' }, { label: 'Blog', id: 'blog' }, { label: 'Contact Us', id: 'contact' }
+  { label: 'Features', id: 'features' }, { label: 'Why Birqai ERP', id: 'why' }, { label: 'Blog', id: 'blog' }, { label: 'Contact Us', id: 'contact' }
 ]
 export const modules: ModuleDefinition[] = [
   { name: 'AI', icon: Sparkles, text: 'Stay informed with AI notifications across the system, bringing important updates to your attention.', items: ['Cross-module notifications', 'Relevant updates', 'Timely reminders'] },
