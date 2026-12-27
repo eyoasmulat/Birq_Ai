@@ -1,121 +1,289 @@
-import { useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Clock3 } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowLeft, ArrowRight, BookOpen, Copy } from 'lucide-react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
+
+type ArticleSection = {
+  heading: string
+  paragraphs: string[]
+  points?: string[]
+  callout?: string
+}
+
+type Article = {
+  slug: string
+  category: string
+  title: string
+  summary: string
+  image: string
+  alt: string
+  readTime: string
+  publishedAt: string
+  tags: string[]
+  intro: string
+  sections: ArticleSection[]
+}
 
 const categories = [
   { name: 'ERP & Business Management' },
   { name: 'AI & Innovation' },
   { name: 'Digital Transformation' },
+  { name: 'CRM' },
 ] as const
 
-const articles = [
-  {
-    slug: 'erp-connected-departments',
-    category: categories[0].name,
-    title: 'ERP and business management: one workspace, clearer operations',
-    summary: 'See how connected records help finance, people, operations, and leadership coordinate everyday work.',
-    image: '/home-hero-office.png',
-    alt: 'Team using a shared ERP workspace in an office',
-    readTime: '6 min read',
-    intro: 'When teams keep separate records, simple work can turn into repeated entry, missed updates, and unclear ownership. An ERP workspace gives departments a shared place to record work and follow it through.',
-    sections: [
-      { heading: 'Connect the work between teams', body: 'A purchase request can move from an employee to a manager and then to finance without being copied into several systems. The people involved can see its status, next owner, and supporting details in one place.' },
-      { heading: 'Use shared records with clear access', body: 'A shared platform does not mean every employee needs access to everything. Role and department permissions can keep sensitive records limited while giving each person the information needed for their work.' },
-      { heading: 'Start with a practical workflow', body: 'Choose a workflow that crosses departments, such as onboarding, purchasing, or project delivery. Agree on who records each step, who approves it, and which updates other teams need to see.' },
-    ],
-  },
+const articles: Article[] = [
   {
     slug: 'practical-ai-for-erp-teams',
     category: categories[1].name,
-    title: 'AI in ERP: practical intelligence for everyday work',
-    summary: 'Explore useful ways AI can help teams find patterns, prepare updates, and focus on the work that needs attention.',
-    image: '/ai-powered-erp.png',
-    alt: 'AI-powered ERP concept artwork',
+    title: 'How Artificial Intelligence Is Changing ERP Systems',
+    summary: 'Explore how AI can support enterprise resource planning through helpful automation, clearer analysis, and more informed decisions.',
+    image: '/erp-ai-insights.png',
+    alt: 'ERP and AI illustrated as connected digital systems',
     readTime: '5 min read',
-    intro: 'AI is most useful in business software when it helps people act on information they already trust. In an ERP workspace, it can make large sets of operational records easier to review and understand.',
+    publishedAt: '2026-12-27',
+    tags: ['Artificial intelligence', 'ERP', 'Automation'],
+    intro: 'AI is changing how teams find and use information in enterprise software. When it is connected to reliable business records and clear review steps, it can help people spend less time preparing information and more time deciding what to do next.',
     sections: [
-      { heading: 'Find patterns worth reviewing', body: 'AI can summarize changes in sales, stock, or task activity and point out records that differ from a usual pattern. A manager can then review the source information and decide what action is appropriate.' },
-      { heading: 'Reduce routine preparation', body: 'Teams can use AI to draft a report summary, organize a long update, or locate relevant records. This gives people a useful starting point while keeping review and approval with the responsible team.' },
-      { heading: 'Keep people accountable', body: 'Good AI workflows show where an insight came from, respect access permissions, and make it clear when a person needs to confirm a result. AI should support business judgment, not hide it.' },
+      {
+        heading: 'Make business information easier to understand',
+        paragraphs: [
+          'ERP systems bring together information from many parts of an organization. AI can help people explore that information by summarizing a report, finding relevant records, or highlighting a change that may deserve a closer look.',
+          'The useful result is a faster starting point for a person. Teams should still be able to open the underlying records, check the context, and understand how a summary was created.',
+        ],
+        points: ['Summarize long operational updates', 'Find records related to a business question', 'Bring unusual changes to a person’s attention'],
+      },
+      {
+        heading: 'Reduce repetitive preparation work',
+        paragraphs: [
+          'People often spend time collecting updates, formatting reports, and looking up information before they can begin their main work. AI assistance can help organize these routine tasks so employees have a clearer first draft or a shorter path to the information they need.',
+          'The right level of automation depends on the work. A draft or recommendation can be reviewed by a person, while a sensitive action can remain behind an explicit approval step.',
+        ],
+        callout: 'Start with tasks that are repetitive, easy to review, and supported by trustworthy records.',
+      },
+      {
+        heading: 'Keep people in control',
+        paragraphs: [
+          'AI should work within the same access rules as the ERP system. Employees should only receive information they are allowed to see, and important decisions should retain a clear owner.',
+          'A practical rollout begins with one team and one well-understood use case. Collect feedback, check the quality of the results, and expand only when the workflow is useful and understandable to the people who rely on it.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'erp-connected-departments',
+    category: categories[0].name,
+    title: 'ERP and Business Management: One Workspace, Clearer Operations',
+    summary: 'See how shared records help finance, people, operations, and leadership coordinate everyday work.',
+    image: '/home-hero-office.png',
+    alt: 'Team members collaborating around a shared business workspace',
+    readTime: '6 min read',
+    publishedAt: '2026-12-27',
+    tags: ['ERP', 'Operations', 'Business management'],
+    intro: 'When departments keep separate records, even simple work can involve repeated entry, missed updates, and unclear ownership. An ERP workspace gives teams a shared place to record work and follow it through.',
+    sections: [
+      {
+        heading: 'Connect the work between teams',
+        paragraphs: [
+          'A purchase request may involve an employee, a manager, and finance. When each step is recorded in a shared workflow, the people involved can follow its status and see what is needed next without relying on a chain of separate messages.',
+          'The same approach can support onboarding, inventory requests, project work, and other processes that cross team boundaries.',
+        ],
+        points: ['Give each step a clear owner', 'Keep supporting details with the request', 'Make progress visible to the right people'],
+      },
+      {
+        heading: 'Use shared records with clear access',
+        paragraphs: [
+          'A shared platform does not mean every employee needs access to every record. Roles and permissions can limit sensitive information while giving each person the details they need to complete their work.',
+          'Agreeing on who can view, update, and approve information helps teams collaborate while keeping responsibilities clear.',
+        ],
+      },
+      {
+        heading: 'Begin with a practical workflow',
+        paragraphs: [
+          'Choose a process that has visible handoffs or repeated data entry. Map what happens today, identify the people who own each step, and decide which updates other teams need to see.',
+          'Once the workflow is working for its users, use their feedback to decide what to improve or connect next. A focused starting point makes it easier to build confidence and learn as you go.',
+        ],
+        callout: 'A useful ERP workflow makes the next step and its owner easier to see.',
+      },
     ],
   },
   {
     slug: 'digital-transformation-roadmap',
     category: categories[2].name,
-    title: 'A practical roadmap for digital transformation',
+    title: 'A Practical Roadmap for Digital Transformation',
     summary: 'Build a steady transformation plan around real workflows, connected information, and useful measures of progress.',
     image: '/birqai-dashboard-laptop.png',
-    alt: 'ERP workspace shown on a laptop',
+    alt: 'Birqai ERP workspace displayed on a laptop',
     readTime: '7 min read',
-    intro: 'Digital transformation is a change in how an organization gets work done. New tools help, but lasting progress comes from improving real processes and making information easier for people to use.',
+    publishedAt: '2026-12-27',
+    tags: ['Digital transformation', 'Workflows', 'Planning'],
+    intro: 'Digital transformation changes how an organization gets work done. New technology can help, but lasting progress comes from improving real processes and making information easier for people to use.',
     sections: [
-      { heading: 'Map the current process', body: 'Talk with the people who do the work and note where handoffs, approvals, and repeated entry happen. This makes it easier to choose a first improvement that matters to the team.' },
-      { heading: 'Connect information in stages', body: 'Start with a small number of related departments and records. Agree on common terms, ownership, and permissions before expanding to more workflows.' },
-      { heading: 'Measure outcomes people can see', body: 'Track practical results such as fewer duplicate entries, clearer request status, faster approvals, or more reliable reports. Use feedback to improve the process before adding more scope.' },
+      {
+        heading: 'Understand the current process',
+        paragraphs: [
+          'Start by talking with the people who do the work. Map the handoffs, approvals, repeated entry, and delays they encounter. This gives the team a shared view of the problem before choosing a tool or redesigning a workflow.',
+          'Look for a first improvement that matters to its users and can be described clearly. A smaller scope is easier to explain, deliver, and review.',
+        ],
+        points: ['Where does work wait for an update?', 'Which information is entered more than once?', 'Who needs to approve or act next?'],
+      },
+      {
+        heading: 'Connect information in stages',
+        paragraphs: [
+          'Begin with a manageable set of related teams and records. Agree on shared terms, ownership, and access before expanding the change to more departments.',
+          'A staged rollout gives people time to learn the new process and gives the organization a chance to address issues while the scope is still focused.',
+        ],
+      },
+      {
+        heading: 'Measure progress people can see',
+        paragraphs: [
+          'Use practical measures that reflect the original problem: fewer duplicate entries, clearer request status, more consistent reports, or a smoother approval handoff. Pair these measures with feedback from the people using the workflow.',
+          'Review what is working, refine the process, and then choose the next step. Transformation is an ongoing way of improving work, rather than a single technology launch.',
+        ],
+        callout: 'Choose measures that describe a better workday, not just a completed software rollout.',
+      },
     ],
   },
-] as const
+  {
+    slug: 'customer-relationships-with-connected-crm',
+    category: categories[3].name,
+    title: 'Build Better Customer Relationships with a Connected CRM',
+    summary: 'Learn how a shared customer view can help teams keep conversations organized and follow through with care.',
+    image: '/customer-solutions-team.png',
+    alt: 'Customer and business teams working together',
+    readTime: '5 min read',
+    publishedAt: '2026-12-27',
+    tags: ['CRM', 'Customer experience', 'Sales'],
+    intro: 'Customers may speak with sales, service, and operations at different points in their relationship with a business. A connected CRM helps teams keep those conversations organized and understand what has already happened.',
+    sections: [
+      {
+        heading: 'Give teams a shared customer history',
+        paragraphs: [
+          'When contact details, requests, and follow-ups are scattered across inboxes and spreadsheets, a colleague may not know what a customer has already discussed. A shared CRM record gives authorized team members a more useful place to review that history.',
+          'Keeping notes timely and focused on relevant business context helps the next person respond with continuity.',
+        ],
+        points: ['Record the next step and its owner', 'Keep contact information up to date', 'Make relevant conversations easier to find'],
+      },
+      {
+        heading: 'Make follow-up easier to manage',
+        paragraphs: [
+          'A clear follow-up process helps teams see which conversations need attention and when. Reminders, task ownership, and a consistent way to record outcomes can reduce the chance that a useful conversation is forgotten.',
+          'The goal is a dependable process that supports thoughtful communication, not simply more messages.',
+        ],
+      },
+      {
+        heading: 'Connect customer work to operations',
+        paragraphs: [
+          'Customer commitments often depend on work happening elsewhere in the business. Linking CRM activity with relevant service, inventory, or finance workflows can help teams coordinate next steps using current information.',
+          'Start by deciding which information each team needs and how it should be protected. Then improve the handoff based on feedback from both employees and customers.',
+        ],
+        callout: 'Good customer records help people continue a conversation with context and care.',
+      },
+    ],
+  },
+]
+
+const featuredSlug = 'practical-ai-for-erp-teams'
+
+function formatDate(date: string) {
+  return new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(date + 'T12:00:00'))
+}
+
+function headingId(heading: string) {
+  return heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+}
+
+function BlogCard({ article, index, reduced }: { article: Article; index: number; reduced: boolean }) {
+  return <motion.article
+    initial={reduced ? false : { opacity: 0, y: 10 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: .1 }}
+    transition={{ duration: .28, delay: index * .035 }}
+    whileHover={reduced ? undefined : { y: -3 }}
+    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#071B49]/10 bg-white shadow-[0_8px_22px_#071B490e] transition-shadow hover:shadow-[0_14px_30px_#071B491a]"
+  >
+    <a href={'/blog/' + article.slug} className="relative block aspect-[1.85] overflow-hidden bg-[#EAF2FF]" aria-label={'Read ' + article.title}>
+      <img src={article.image} alt={article.alt} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.035]" />
+      <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#155EEF] shadow-sm">{article.category}</span>
+      {article.slug === featuredSlug && <span className="absolute right-3 top-3 rounded-full bg-gradient-to-r from-[#155EEF] to-[#7546E8] px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">Featured</span>}
+    </a>
+    <div className="flex flex-1 flex-col p-4">
+      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#071B49]/55"><span>{formatDate(article.publishedAt)}</span><span aria-hidden="true">·</span><span>{article.readTime}</span></div>
+      <h2 className="mt-2 line-clamp-2 font-heading text-base font-bold leading-snug tracking-[-.02em] text-[#071B49] sm:text-lg">
+        <a href={'/blog/' + article.slug} className="transition-colors group-hover:text-[#155EEF]">{article.title}</a>
+      </h2>
+      <p className="mt-2 line-clamp-3 flex-1 text-[13px] leading-5 text-[#071B49]/70">{article.summary}</p>
+      <a href={'/blog/' + article.slug} className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-bold text-[#155EEF] transition hover:gap-2.5">Read article <ArrowRight size={14} /></a>
+    </div>
+  </motion.article>
+}
+
+function ArticleDetails({ article, reduced }: { article: Article; reduced: boolean }) {
+  const [copied, setCopied] = useState(false)
+  const related = articles.filter(item => item.slug !== article.slug && item.category === article.category)
+    .concat(articles.filter(item => item.slug !== article.slug && item.category !== article.category)).slice(0, 3)
+
+  useEffect(() => {
+    document.title = article.title + ' | Birqai Insights'
+    document.querySelector('meta[name="description"]')?.setAttribute('content', article.summary)
+  }, [article])
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  return <motion.article initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3 }} className="mx-auto max-w-[1080px]">
+    <a href="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-[#155EEF] transition hover:gap-3"><ArrowLeft size={16} />All insights</a>
+    <header className="mx-auto mt-7 max-w-[820px]">
+      <span className="inline-flex rounded-full bg-[#EAF2FF] px-3.5 py-1.5 text-xs font-bold text-[#155EEF]">{article.category}</span>
+      <h1 className="mt-4 font-heading text-[clamp(34px,5vw,58px)] font-extrabold leading-[1.08] tracking-[-.05em] text-[#071B49]">{article.title}</h1>
+      <p className="mt-4 text-lg leading-8 text-[#071B49]/70">{article.intro}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#071B49]/55">
+        <span>{formatDate(article.publishedAt)}</span><span aria-hidden="true">·</span><span>{article.readTime}</span>
+        <button type="button" onClick={copyLink} className="inline-flex items-center gap-1.5 font-semibold text-[#155EEF] hover:underline"><Copy size={14} />{copied ? 'Link copied' : 'Copy link'}</button>
+      </div>
+    </header>
+    <img src={article.image} alt={article.alt} className="mt-7 aspect-[1.9] max-h-[540px] w-full rounded-3xl object-cover shadow-[0_20px_55px_#071B491a]" />
+    <div className="mx-auto mt-9 max-w-[760px] space-y-8">
+      {article.sections.map(section => <section id={headingId(section.heading)} key={section.heading} className="scroll-mt-28">
+        <h2 className="font-heading text-2xl font-extrabold tracking-[-.03em] text-[#071B49] sm:text-[28px]">{section.heading}</h2>
+        <p className="mt-3 text-base leading-8 text-[#071B49]/75">{section.paragraphs.join(' ')}</p>
+      </section>)}
+    </div>
+    <section className="mt-12 border-t border-[#071B49]/10 pt-8" aria-labelledby="related-title">
+      <div className="mb-4 flex items-end justify-between gap-3"><h2 id="related-title" className="font-heading text-2xl font-extrabold text-[#071B49]">Related insights</h2><a href="/blog" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#155EEF]">All articles <ArrowRight size={16} /></a></div>
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{related.map((item, index) => <BlogCard key={item.slug} article={item} index={index} reduced={reduced} />)}</div>
+    </section>
+  </motion.article>
+}
 
 export function BlogPage({ articleSlug }: { articleSlug?: string }) {
   const reduced = useReducedMotion()
-  const [category, setCategory] = useState<string>('All topics')
-  const [sort, setSort] = useState<'Featured' | 'A–Z'>('Featured')
   const article = articles.find(item => item.slug === articleSlug)
-  const visibleArticles = useMemo(() => {
-    const filtered = category === 'All topics' ? [...articles] : articles.filter(item => item.category === category)
-    return sort === 'A–Z' ? filtered.sort((a, b) => a.title.localeCompare(b.title)) : filtered
-  }, [category, sort])
+
+  useEffect(() => {
+    if (articleSlug && !article) {
+      document.title = 'Article not found | Birqai Insights'
+      document.querySelector('meta[name="description"]')?.setAttribute('content', 'Browse Birqai insights on ERP, AI, digital transformation, and customer relationships.')
+    } else if (!articleSlug) {
+      document.title = 'Birqai Insights | ERP, AI & Business Guides'
+      document.querySelector('meta[name="description"]')?.setAttribute('content', 'Explore practical Birqai guides on ERP, artificial intelligence, digital transformation, and customer relationships.')
+    }
+  }, [article, articleSlug])
 
   return <MotionConfig reducedMotion="user">
-    <section className="blog-page relative isolate min-h-[calc(100svh-76px)] overflow-hidden px-4 py-12 text-[#00008B] sm:px-8 lg:py-16">
-      <div className="relative z-10 mx-auto max-w-[1160px]">
-        {article ? <motion.article initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35 }} className="mx-auto max-w-4xl">
-          <a href="/blog" className="inline-flex items-center gap-2 rounded-full border border-[#00008B]/20 bg-[#eee7f0]/80 px-4 py-2 text-sm font-semibold text-[#00008B] transition hover:bg-[#00008B] hover:text-[#eee7f0]"><ArrowLeft size={16} />Back to Blog</a>
-          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-[#00008B]/70 sm:text-sm">
-            <span className="rounded-full border border-[#00008B]/20 bg-[#eee7f0]/75 px-3 py-1.5">{article.category}</span>
-            <span className="inline-flex items-center gap-1.5"><Clock3 size={15} />{article.readTime}</span>
+    <section className="blog-page relative isolate min-h-[calc(100svh-76px)] overflow-x-clip px-4 py-5 text-[#071B49] sm:px-8 sm:py-7 lg:py-8">
+      <div className="relative z-10 mx-auto max-w-[1380px]">
+        {articleSlug ? article ? <ArticleDetails article={article} reduced={reduced} /> : <div className="mx-auto max-w-xl rounded-2xl border border-[#071B49]/10 bg-white p-8 text-center shadow-lg"><BookOpen className="mx-auto text-[#155EEF]" size={28} /><h1 className="mt-4 font-heading text-2xl font-bold text-[#071B49]">Article not found</h1><p className="mt-2 text-sm leading-6 text-[#071B49]/65">Browse the latest Birqai insights to find another guide.</p><a href="/blog" className="mt-5 inline-flex items-center gap-2 font-bold text-[#155EEF]">Browse insights <ArrowRight size={16} /></a></div> : <>
+          <header className="mb-4 flex items-end justify-between border-b border-[#071B49]/10 pb-3 sm:mb-5">
+            <div><p className="text-[11px] font-extrabold uppercase tracking-[.14em] text-[#155EEF]">Birqai Insights</p><h1 className="mt-1 font-heading text-3xl font-extrabold tracking-[-.04em] text-[#071B49] sm:text-4xl">Latest Articles</h1></div>
+          </header>
+          <div className="mb-10 grid items-stretch gap-3 sm:mb-14 sm:grid-cols-2 lg:grid-cols-4">
+            {articles.map((item, index) => <BlogCard key={item.slug} article={item} index={index} reduced={reduced} />)}
           </div>
-          <h1 className="mt-4 font-heading text-[clamp(30px,4.5vw,52px)] font-bold leading-[1.1] tracking-[-.045em]">{article.title}</h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#00008B]/75 sm:text-lg">{article.intro}</p>
-          <img src={article.image} alt={article.alt} className="mt-7 max-h-[440px] w-full rounded-2xl border border-[#00008B]/15 object-cover shadow-[0_16px_38px_#00008B18]" />
-          <div className="mx-auto mt-7 max-w-3xl space-y-7">
-            {article.sections.map(section => <section key={section.heading}>
-              <h2 className="font-heading text-xl font-bold tracking-tight sm:text-2xl">{section.heading}</h2>
-              <p className="mt-2 text-sm leading-7 text-[#00008B]/80 sm:text-base">{section.body}</p>
-            </section>)}
-          </div>
-          <div className="mt-8 border-t border-[#00008B]/15 pt-5"><a href="/blog" className="inline-flex items-center gap-2 font-semibold text-[#00008B] hover:underline">More articles <ArrowRight size={16} /></a></div>
-        </motion.article> : <>
-          <motion.header className="mx-auto max-w-3xl text-center" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .4 }}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#00008B]/20 bg-[#eee7f0]/80 px-3 py-1.5 text-xs font-bold uppercase tracking-[.12em]"><BookOpen size={15} />Birqai Insights</span>
-            <h1 className="mt-3 font-heading text-[clamp(34px,5vw,54px)] font-extrabold leading-tight tracking-[-.05em]">Blog</h1>
-            <p className="mx-auto mt-2 max-w-2xl text-base leading-relaxed text-[#00008B]/75 sm:text-lg">Learn and read about ERP, AI, and digital transformation from practical business guides.</p>
-          </motion.header>
-
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2" aria-label="Filter articles by category">
-              {['All topics', ...categories.map(item => item.name)].map(name => <button key={name} type="button" aria-pressed={category === name} onClick={() => setCategory(name)} className={'rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:text-sm ' + (category === name ? 'border-[#00008B] bg-[#00008B] text-[#eee7f0]' : 'border-[#00008B]/20 bg-[#eee7f0]/75 text-[#00008B] hover:border-[#00008B]/50 hover:bg-[#eee7f0]')}>{name}</button>)}
-            </div>
-            <label className="flex items-center gap-2 text-xs font-semibold text-[#00008B]/70">Sort
-              <select value={sort} onChange={event => setSort(event.target.value as 'Featured' | 'A–Z')} className="rounded-full border border-[#00008B]/20 bg-[#eee7f0]/85 px-3 py-2 text-sm text-[#00008B] outline-none focus:border-[#00008B]"><option>Featured</option><option>A–Z</option></select>
-            </label>
-          </div>
-
-          <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {visibleArticles.map((item, index) => <motion.article key={item.slug} initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .35, delay: index * .05 }} whileHover={reduced ? undefined : { y: -4 }} className="group flex flex-col overflow-hidden rounded-2xl border border-[#00008B]/15 bg-[#eee7f0]/80 shadow-[0_10px_26px_#00008B12] transition-[border-color,box-shadow] duration-300 hover:border-[#00008B]/35 hover:shadow-[0_18px_36px_#00008B20]">
-              <a href={'/blog/' + item.slug} className="relative block h-48 overflow-hidden bg-[#dfe4f0]">
-                <img src={item.image} alt={item.alt} className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.035]" />
-                <span className="absolute left-3 top-3 rounded-full border border-white/60 bg-[#eee7f0]/90 px-3 py-1 text-[11px] font-bold text-[#00008B]">{item.category}</span>
-              </a>
-              <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <div className="flex items-center gap-2 text-[11px] font-medium text-[#00008B]/60"><CalendarDays size={13} />Birqai guide<span aria-hidden="true">·</span><Clock3 size={13} />{item.readTime}</div>
-                <h2 className="mt-2 font-heading text-lg font-bold leading-snug tracking-tight sm:text-xl"><a href={'/blog/' + item.slug} className="transition-colors hover:text-[#465a91]">{item.title}</a></h2>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#00008B]/75">{item.summary}</p>
-                <a href={'/blog/' + item.slug} className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#00008B]/35 bg-[#f5f3f7] px-4 py-2 text-sm font-semibold text-[#00008B] transition hover:border-[#00008B] hover:bg-[#00008B] hover:text-[#eee7f0]">Read Article <ArrowRight size={16} /></a>
-              </div>
-            </motion.article>)}
-          </div>
-
         </>}
       </div>
     </section>
