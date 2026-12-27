@@ -13,7 +13,7 @@ import { BlogPage } from './pages/BlogPage'
 import { DepartmentNetwork } from './components/DepartmentNetwork'
 import { WorkflowNotesSection } from './components/WorkflowNotesSection'
 import { AiErpSection } from './components/AiErpSection'
-import { RolePermissionsSection } from './components/RolePermissionsSection'
+import { CustomerSolutionsSection } from './components/CustomerSolutionsSection'
 import { HomeCtaSection } from './components/HomeCtaSection'
 import { DemoSection } from './components/DemoSection'
 import { HeroGradient } from './components/HeroGradient'
@@ -45,7 +45,7 @@ export function App() {
         <HomeHero />
         <DepartmentNetwork />
         <AiErpSection />
-        <RolePermissionsSection />
+        <CustomerSolutionsSection />
         <HomeCtaSection />
 
         <WorkflowNotesSection />

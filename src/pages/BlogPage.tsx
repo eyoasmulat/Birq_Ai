@@ -3,9 +3,9 @@ import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Clock3 } from 'lucide-re
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 
 const categories = [
-  { name: 'ERP & Business Management', focus: 'ERP እና የንግድ አስተዳደር' },
-  { name: 'AI & Innovation', focus: 'AI እና አዳዲስ ቴክኖሎጂዎች' },
-  { name: 'Digital Transformation', focus: 'ዲጂታል ለውጥ' },
+  { name: 'ERP & Business Management' },
+  { name: 'AI & Innovation' },
+  { name: 'Digital Transformation' },
 ] as const
 
 const articles = [
@@ -70,10 +70,10 @@ export function BlogPage({ articleSlug }: { articleSlug?: string }) {
     <section className="blog-page relative isolate min-h-[calc(100svh-76px)] overflow-hidden px-4 py-12 text-[#00008B] sm:px-8 lg:py-16">
       <div className="relative z-10 mx-auto max-w-[1160px]">
         {article ? <motion.article initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35 }} className="mx-auto max-w-4xl">
-          <a href="/blog" className="inline-flex items-center gap-2 rounded-full border border-[#00008B]/20 bg-[#eee7f0]/80 px-4 py-2 text-sm font-semibold text-[#00008B] transition hover:bg-[#00008B] hover:text-[#eee7f0]"><ArrowLeft size={16}/>Back to Blog</a>
+          <a href="/blog" className="inline-flex items-center gap-2 rounded-full border border-[#00008B]/20 bg-[#eee7f0]/80 px-4 py-2 text-sm font-semibold text-[#00008B] transition hover:bg-[#00008B] hover:text-[#eee7f0]"><ArrowLeft size={16} />Back to Blog</a>
           <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-[#00008B]/70 sm:text-sm">
             <span className="rounded-full border border-[#00008B]/20 bg-[#eee7f0]/75 px-3 py-1.5">{article.category}</span>
-            <span className="inline-flex items-center gap-1.5"><Clock3 size={15}/>{article.readTime}</span>
+            <span className="inline-flex items-center gap-1.5"><Clock3 size={15} />{article.readTime}</span>
           </div>
           <h1 className="mt-4 font-heading text-[clamp(30px,4.5vw,52px)] font-bold leading-[1.1] tracking-[-.045em]">{article.title}</h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#00008B]/75 sm:text-lg">{article.intro}</p>
@@ -84,10 +84,10 @@ export function BlogPage({ articleSlug }: { articleSlug?: string }) {
               <p className="mt-2 text-sm leading-7 text-[#00008B]/80 sm:text-base">{section.body}</p>
             </section>)}
           </div>
-          <div className="mt-8 border-t border-[#00008B]/15 pt-5"><a href="/blog" className="inline-flex items-center gap-2 font-semibold text-[#00008B] hover:underline">More articles <ArrowRight size={16}/></a></div>
+          <div className="mt-8 border-t border-[#00008B]/15 pt-5"><a href="/blog" className="inline-flex items-center gap-2 font-semibold text-[#00008B] hover:underline">More articles <ArrowRight size={16} /></a></div>
         </motion.article> : <>
           <motion.header className="mx-auto max-w-3xl text-center" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .4 }}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#00008B]/20 bg-[#eee7f0]/80 px-3 py-1.5 text-xs font-bold uppercase tracking-[.12em]"><BookOpen size={15}/>Birqai Insights</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#00008B]/20 bg-[#eee7f0]/80 px-3 py-1.5 text-xs font-bold uppercase tracking-[.12em]"><BookOpen size={15} />Birqai Insights</span>
             <h1 className="mt-3 font-heading text-[clamp(34px,5vw,54px)] font-extrabold leading-tight tracking-[-.05em]">Blog</h1>
             <p className="mx-auto mt-2 max-w-2xl text-base leading-relaxed text-[#00008B]/75 sm:text-lg">Learn and read about ERP, AI, and digital transformation from practical business guides.</p>
           </motion.header>
@@ -108,19 +108,14 @@ export function BlogPage({ articleSlug }: { articleSlug?: string }) {
                 <span className="absolute left-3 top-3 rounded-full border border-white/60 bg-[#eee7f0]/90 px-3 py-1 text-[11px] font-bold text-[#00008B]">{item.category}</span>
               </a>
               <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <div className="flex items-center gap-2 text-[11px] font-medium text-[#00008B]/60"><CalendarDays size={13}/>Birqai guide<span aria-hidden="true">·</span><Clock3 size={13}/>{item.readTime}</div>
+                <div className="flex items-center gap-2 text-[11px] font-medium text-[#00008B]/60"><CalendarDays size={13} />Birqai guide<span aria-hidden="true">·</span><Clock3 size={13} />{item.readTime}</div>
                 <h2 className="mt-2 font-heading text-lg font-bold leading-snug tracking-tight sm:text-xl"><a href={'/blog/' + item.slug} className="transition-colors hover:text-[#465a91]">{item.title}</a></h2>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-[#00008B]/75">{item.summary}</p>
-                <a href={'/blog/' + item.slug} className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#00008B]/35 bg-[#f5f3f7] px-4 py-2 text-sm font-semibold text-[#00008B] transition hover:border-[#00008B] hover:bg-[#00008B] hover:text-[#eee7f0]">Read Article <ArrowRight size={16}/></a>
+                <a href={'/blog/' + item.slug} className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#00008B]/35 bg-[#f5f3f7] px-4 py-2 text-sm font-semibold text-[#00008B] transition hover:border-[#00008B] hover:bg-[#00008B] hover:text-[#eee7f0]">Read Article <ArrowRight size={16} /></a>
               </div>
             </motion.article>)}
           </div>
-          <div className="mt-7 grid gap-3 sm:grid-cols-3">
-            {categories.map(item => <div key={item.name} className="rounded-xl border border-[#00008B]/12 bg-[#eee7f0]/55 px-4 py-3 text-center">
-              <strong className="block text-xs font-bold text-[#00008B] sm:text-sm">{item.name}</strong>
-              <span lang="am" className="mt-1 block text-xs text-[#00008B]/65">{item.focus}</span>
-            </div>)}
-          </div>
+
         </>}
       </div>
     </section>

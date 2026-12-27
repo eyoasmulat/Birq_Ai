@@ -1,11 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BrainCircuit, BriefcaseBusiness, Boxes, CircleDollarSign, Files, LayoutDashboard, LifeBuoy, ShieldCheck, UsersRound } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BrainCircuit, BriefcaseBusiness, Boxes, CircleDollarSign, Files, LayoutDashboard, LifeBuoy, ShieldCheck, UsersRound } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
 
 type CatalogFeature = { title: string; detail: string }
 type Suite = { name: string; icon: LucideIcon; summary: string; features: CatalogFeature[] }
+
+const suiteAccents = ['#4f46e5', '#db2777', '#d97706', '#0891b2', '#7c3aed', '#059669', '#ea580c', '#2563eb', '#475569', '#9333ea']
+const dashboardPreviews = [
+  '/dashboard-previews/preview-1.png',
+  '/dashboard-previews/preview-2.png',
+  '/dashboard-previews/preview-3.png',
+]
 
 const suites: Suite[] = [
   { name: 'Workspace & Productivity', icon: LayoutDashboard, summary: 'A permission-aware workspace that keeps daily priorities and organization-wide signals together.', features: [
@@ -81,51 +88,106 @@ const suites: Suite[] = [
 
 export function FeaturesPage() {
   const [activeSuite, setActiveSuite] = useState(0)
+  const [activeFeature, setActiveFeature] = useState(0)
   const reduced = useReducedMotion()
   useEffect(() => {
     const previous = document.title
-    document.title = 'Core System Features | Birqai'
+    document.title = 'Features | Birqai'
     return () => { document.title = previous }
   }, [])
 
   const selected = suites[activeSuite]
+  const selectedFeature = selected.features[activeFeature]
+  const previewImage = dashboardPreviews[(activeSuite + activeFeature) % dashboardPreviews.length]
+  const suiteStyle = { '--suite-accent': suiteAccents[activeSuite] } as CSSProperties
+  const moveFeature = (direction: number) => {
+    setActiveFeature(index => (index + direction + selected.features.length) % selected.features.length)
+  }
+
   return <MotionConfig reducedMotion="user">
     <div className="features-page">
       <HeroGradient/>
-      <div className="core-catalog">
-                <header className="core-catalog-heading">
-          <motion.span className="core-catalog-eyebrow" initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .4 }}>
-            <span className="mr-2 inline-block size-1.5 rounded-full bg-white align-middle shadow-[0_0_0_4px_rgba(255,255,255,0.18)]" aria-hidden="true" />
-            Birqai ERP Product Catalog
-          </motion.span>
-          <motion.h1 initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5, delay: .06 }}>
-            <span className="text-[#00008B]">Core System </span>
-            <span className="text-gradient-brand">Features</span>
-          </motion.h1>
-          <div className="hero-accent-strip" aria-hidden="true"><span /></div>
-          <motion.p initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .5, delay: .18 }}>
-            Explore the platform capabilities by suite. Choose a category to see the workflows, controls, and tools included.
-          </motion.p>
+      <div className="feature-explorer">
+        <header className="feature-explorer-heading">
+          <span className="feature-explorer-eyebrow"><i aria-hidden="true"/>Birqai ERP · Product Explorer</span>
+          <h1>Explore Birqai ERP</h1>
+          <p>Choose a suite, browse its capabilities, and see how each part fits into one connected workspace.</p>
         </header>
-        <div className="core-catalog-layout">
-          <nav className="core-suite-nav" aria-label="Core feature suites">
-            <p className="core-suite-nav-title">Module suites</p>
-            {suites.map(({ name, icon: Icon }, index) => <button key={name} type="button" aria-pressed={activeSuite === index} onClick={() => setActiveSuite(index)} className={'core-suite-button ' + (activeSuite === index ? 'is-active' : '')}>
-              <Icon size={18}/><span>{name}</span><span className="core-suite-count">{String(suites[index].features.length).padStart(2, '0')}</span>
-            </button>)}
-          </nav>
-          <motion.section key={selected.name} className="core-suite-content" aria-live="polite" initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .28 }}>
-            <div className="core-suite-header"><span className="core-suite-icon"><selected.icon size={23}/></span><div><p>SUITE {String(activeSuite + 1).padStart(2, '0')} / {String(suites.length).padStart(2, '0')}</p><h2>{selected.name}</h2><span>{selected.summary}</span></div></div>
-            <div className="core-suite-grid">
-              {selected.features.map((feature, index) => <motion.article key={feature.title} className="core-suite-card feature-glow-card" initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} whileHover={reduced ? undefined : { y: -4, scale: 1.01 }} transition={{ duration: .28, delay: index * .04 }}>
-                <span className="core-suite-card-index">{String(index + 1).padStart(2, '0')}</span>
-                <h3>{feature.title}</h3>
-                <p>{feature.detail}</p>
-                <span className="core-suite-card-strip" aria-hidden="true"/>
-              </motion.article>)}
+
+        <nav className="feature-explorer-suites" aria-label="Product suites">
+          {suites.map(({ name, icon: Icon, features }, index) => <button
+            key={name}
+            type="button"
+            className={'feature-explorer-suite' + (activeSuite === index ? ' is-active' : '')}
+            aria-pressed={activeSuite === index}
+            onClick={() => { setActiveSuite(index); setActiveFeature(0) }}
+          >
+            <Icon size={17}/><span>{name}</span><small>{String(features.length).padStart(2, '0')}</small>
+          </button>)}
+        </nav>
+
+        <div className="feature-explorer-layout" style={suiteStyle}>
+          <aside className="feature-explorer-panel feature-explorer-list-panel">
+            <div className="feature-explorer-panel-heading">
+              <div><span>SUITE {String(activeSuite + 1).padStart(2, '0')}</span><h2>Capabilities</h2></div>
+              <small>{String(selected.features.length).padStart(2, '0')}</small>
             </div>
-            <div className="core-catalog-actions"><a className="btn btn-primary" href="/contact">Contact Us <ArrowRight size={18}/></a></div>
+            <nav className="feature-explorer-list" aria-label={`Features in ${selected.name}`}>
+              {selected.features.map((feature, index) => <button
+                key={feature.title}
+                type="button"
+                className={'feature-explorer-feature' + (activeFeature === index ? ' is-active' : '')}
+                aria-pressed={activeFeature === index}
+                onClick={() => setActiveFeature(index)}
+              >
+                <span className="feature-explorer-feature-number">{String(index + 1).padStart(2, '0')}</span>
+                <span>{feature.title}</span>
+                <ArrowRight size={14}/>
+              </button>)}
+            </nav>
+          </aside>
+
+          <motion.section
+            key={`${selected.name}-${selectedFeature.title}`}
+            className="feature-explorer-panel feature-explorer-detail"
+            aria-live="polite"
+            initial={reduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: .3 }}
+          >
+            <div className="feature-explorer-detail-kicker"><span>{selected.name}</span><span>CAPABILITY {String(activeFeature + 1).padStart(2, '0')} / {String(selected.features.length).padStart(2, '0')}</span></div>
+            <h2>{selectedFeature.title}</h2>
+            <p>{selectedFeature.detail}</p>
+            <div className="feature-explorer-detail-bottom">
+              <div className="feature-explorer-pager">
+                <button type="button" aria-label="Previous feature" onClick={() => moveFeature(-1)}><ArrowLeft size={16}/></button>
+                <span>{String(activeFeature + 1).padStart(2, '0')} <i/> {String(selected.features.length).padStart(2, '0')}</span>
+                <button type="button" aria-label="Next feature" onClick={() => moveFeature(1)}><ArrowRight size={16}/></button>
+              </div>
+              <a href="/contact" className="feature-explorer-contact">Talk to our team <ArrowRight size={16}/></a>
+            </div>
           </motion.section>
+
+          <figure className="feature-explorer-panel feature-explorer-preview">
+            <div className="feature-explorer-preview-head">
+              <span><i aria-hidden="true"/>PRODUCT PREVIEW</span>
+              <span className="feature-explorer-preview-url">birqai · workspace</span>
+            </div>
+            <div className="feature-explorer-preview-image">
+              <motion.img
+                key={previewImage}
+                src={previewImage}
+                alt={`${selected.name} sample dashboard screen`}
+                initial={reduced ? false : { opacity: 0, scale: 1.015 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: .35 }}
+              />
+            </div>
+            <figcaption>
+              <div><span>SELECTED SUITE</span><strong>{selected.name}</strong></div>
+              <span className="feature-explorer-preview-tag">Illustrative interface</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </div>
