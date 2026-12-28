@@ -1,9 +1,7 @@
 import { useEffect } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BrainCircuit, Check, Code2, Eye, Layers3, ShieldCheck, Sparkles } from 'lucide-react'
-import { SiInertia, SiLaravel, SiMysql, SiReact, SiTypescript } from 'react-icons/si'
+import { ArrowRight, BrainCircuit, Check, Eye, ShieldCheck, Sparkles } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
-import { modules } from '../data/content'
 
 const reasons = [
   { title: 'All-in-One Business Management', text: 'Connect HR, finance, CRM, inventory, procurement and daily operations in one shared workspace.' },
@@ -12,18 +10,6 @@ const reasons = [
   { title: 'Advanced Security & Access Control', text: 'Use role permissions, approvals and activity tracking to keep business information controlled.' },
   { title: 'Real-Time Business Visibility', text: 'Bring reports and operational updates together for a clearer view of organizational activity.' },
   { title: 'Flexible & Scalable Platform', text: 'Configure departments, roles and workflows to fit different teams and changing requirements.' },
-]
-
-const moduleCards = [
-  { source: 'Human resources', title: 'Human Resources & Employee Management' },
-  { source: 'Finance', title: 'Finance & Accounting' },
-  { source: 'CRM', title: 'Customer Relationship Management' },
-  { source: 'Inventory', title: 'Inventory Management' },
-  { source: 'Procurement', title: 'Procurement Management' },
-  { source: 'Operations', title: 'Projects & Daily Operations' },
-  { source: 'Chat', title: 'Team Chat & Meetings' },
-  { source: 'Reports', title: 'Reports & Business Analytics' },
-  { source: 'Documents', title: 'Document Management' },
 ]
 
 const aiCapabilities = [
@@ -97,26 +83,6 @@ export function WhyPage() {
           </div>
           <div className="why-column">{[3, 4, 5].map(index => <Reason key={index} index={index} side="right" />)}</div>
         </div>
-        <motion.section className="why-added-section why-modules-section" aria-labelledby="why-modules-title" initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: .5 }}>
-          <div className="why-added-heading">
-            <span className="why-section-kicker"><Layers3 size={14} /> ONE CONNECTED BUSINESS PLATFORM</span>
-            <h2 id="why-modules-title">Every Department. One Connected System.</h2>
-            <p>Birqai connects essential departments so teams can coordinate work, share relevant information and manage organizational processes in one place.</p>
-          </div>
-          <div className="why-module-grid">
-            {moduleCards.map(({ source, title }, index) => {
-              const module = modules.find(item => item.name === source)
-              if (!module) return null
-              const Icon = module.icon
-              return <motion.article key={source} className="why-module-card" initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .35, delay: (index % 3) * .06 }} whileHover={reduced ? undefined : { y: -4 }}>
-                <span className="why-module-icon"><Icon size={19} /></span>
-                <span className="why-module-copy"><strong>{title}</strong><span>{module.text}</span></span>
-                <span className="why-module-index">{String(index + 1).padStart(2, '0')}</span>
-              </motion.article>
-            })}
-          </div>
-        </motion.section>
-
         <motion.section className="why-added-section why-ai-section" aria-labelledby="why-ai-title" initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .5 }}>
           <div className="why-ai-copy">
             <span className="why-ai-kicker"><Sparkles size={14} /> AI & INNOVATION</span>

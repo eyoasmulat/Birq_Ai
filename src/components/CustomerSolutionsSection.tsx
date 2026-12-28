@@ -19,17 +19,17 @@ const proofPoints = [
 export function CustomerSolutionsSection() {
   const reduced = useReducedMotion()
 
-  return <section aria-labelledby="customer-solutions-title" className="customer-solutions-section relative isolate overflow-hidden px-4 py-10 text-[#00008B] sm:px-6 lg:min-h-[calc(100svh-76px)] lg:py-12">
+  return <section aria-labelledby="customer-solutions-title" className="customer-solutions-section relative isolate overflow-hidden px-4 py-10 text-[#00008B] sm:px-6 lg:h-[calc(100svh-76px)] lg:min-h-0 lg:py-6">
     <div aria-hidden="true" className="customer-solutions-glow pointer-events-none absolute inset-0" />
-    <div className="relative z-10 mx-auto grid w-full max-w-[1160px] items-center gap-9 lg:grid-cols-[.96fr_1.04fr] lg:gap-14">
+    <div className="relative z-10 mx-auto grid w-full max-w-[1160px] items-center gap-8 lg:grid-cols-[.96fr_1.04fr] lg:gap-10">
       <motion.figure
-        className="customer-solutions-visual relative mx-auto w-full max-w-[500px]"
+        className="customer-solutions-visual relative mx-auto w-full max-w-[500px] lg:max-w-[440px]"
         initial={reduced ? false : { opacity: 0, x: -24, scale: .98 }}
         whileInView={{ opacity: 1, x: 0, scale: 1 }}
         viewport={{ once: true, amount: .25 }}
         transition={{ duration: .65, ease: 'easeOut' }}
       >
-        <div className="customer-solutions-photo-frame relative aspect-[3/2] overflow-hidden rounded-[28px]">
+        <div className="customer-solutions-photo-frame relative aspect-[1.55] overflow-hidden rounded-[28px] sm:aspect-[1.7]">
           <img src="/customer-solutions-team.png" alt="A team collaborating around computers in a bright workspace" className="customer-solutions-photo h-full w-full object-cover" loading="lazy" decoding="async" />
           <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#071638]/55 via-transparent to-[#071638]/10" />
 
@@ -66,24 +66,24 @@ export function CustomerSolutionsSection() {
         transition={{ duration: .6, delay: .08, ease: 'easeOut' }}
       >
 
-        <h2 id="customer-solutions-title" className="mt-4 max-w-[620px] font-heading text-[clamp(29px,3.5vw,46px)] font-extrabold leading-[1.08] tracking-[-.05em] text-[#101d48]">Customer-Driven ERP Solutions for Growing Businesses</h2>
-        <p className="mt-4 max-w-[610px] text-[14px] leading-relaxed text-[#586581] sm:text-[15px]">Birqai connects HR, finance, inventory, procurement, and customer operations in one adaptable platform, with real-time information and AI-powered insights to help teams move forward together.</p>
+        <h2 id="customer-solutions-title" className="max-w-[620px] font-heading text-[clamp(27px,3.1vw,42px)] font-extrabold leading-[1.08] tracking-[-.05em] text-[#101d48]">Customer-Driven ERP Solutions for Growing Businesses</h2>
+        <p className="mt-3 max-w-[610px] text-[14px] leading-relaxed text-[#586581] sm:text-[15px]">Birqai connects HR, finance, inventory, procurement, and customer operations in one adaptable platform, with real-time information and AI-powered insights to help teams move forward together.</p>
 
-        <div className="mt-5 grid gap-x-5 gap-y-3 sm:grid-cols-2">
+        <div className="customer-solutions-benefits mt-4 grid gap-x-5 gap-y-2 sm:grid-cols-2">
           {benefits.map((benefit, index) => <motion.div key={benefit} className="flex items-center gap-2.5 text-[12px] font-semibold text-[#354263] sm:text-[13px]" initial={reduced ? false : { opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .35, delay: .16 + index * .07 }}>
             <span className="grid size-[18px] shrink-0 place-items-center rounded-full bg-[#148c70]/10 text-[#148c70]"><Check size={11} strokeWidth={3} /></span>
             {benefit}
           </motion.div>)}
         </div>
 
-        <div className="customer-solutions-proof mt-6 grid grid-cols-3 border-y border-[#00008B]/[.12] py-4 sm:mt-7 sm:py-5">
+        <div className="customer-solutions-proof mt-5 grid grid-cols-3 border-y border-[#00008B]/[.12] py-3 sm:mt-5 sm:py-4">
           {proofPoints.map((point, index) => <div key={point.value} className={`min-w-0 px-2 first:pl-0 ${index > 0 ? 'border-l border-[#00008B]/[.12] pl-3 sm:pl-5' : ''}`}>
             <strong className="block font-heading text-[22px] font-extrabold leading-none tracking-[-.04em] text-[#111d4a] sm:text-[27px]">{point.value}</strong>
             <span className="mt-1.5 block max-w-[125px] text-[9px] font-medium leading-snug text-[#77819a] sm:text-[10px]">{point.label}</span>
           </div>)}
         </div>
 
-        <a href="/features" className="customer-solutions-cta mt-5 inline-flex items-center gap-2 rounded-xl bg-[#00008B] px-4 py-3 text-[12px] font-bold text-white shadow-[0_10px_24px_#00008b24] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_#00008b35] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1758bb]">
+        <a href="/features" className="customer-solutions-cta mt-4 inline-flex items-center gap-2 rounded-xl bg-[#00008B] px-4 py-3 text-[12px] font-bold text-white shadow-[0_10px_24px_#00008b24] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_#00008b35] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1758bb]">
           Explore Birqai ERP <ArrowRight size={15} />
         </a>
       </motion.div>

@@ -90,7 +90,6 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
             onClick={() => setActivePlanIndex(index => (index + 1) % plans.length)}
           ><ArrowRight size={18} /></button>
         </div>}
-        <p className="pricing-disclaimer">Prices and limits are samples and are subject to Birqai confirmation.</p>
 
       </div>
     </div>

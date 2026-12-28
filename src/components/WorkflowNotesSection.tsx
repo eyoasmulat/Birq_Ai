@@ -57,10 +57,8 @@ export function WorkflowNotesSection() {
       aria-labelledby="workflow-notes-title"
       className="workflow-notes-outer"
     >
-      <div className="workflow-notes-content mx-auto w-[min(100%-40px,1200px)] px-0 pt-80 pb-16 sm:pt-80 sm:pb-24">
-        <div className="mx-auto mb-3 w-fit rounded-full border border-white/35 bg-white/10 px-4 py-1.5 text-[11px] font-semibold tracking-[0.13em] text-white uppercase backdrop-blur-sm sm:text-xs">
-          #WORKFLOW
-        </div>
+      <div className="workflow-notes-content mx-auto w-[min(100%-40px,1200px)] px-0 pt-48 pb-12 sm:pt-48 sm:pb-16">
+
         <motion.div
           className="mx-auto max-w-xl text-center"
           initial={reduced ? false : { opacity: 0, y: 14 }}

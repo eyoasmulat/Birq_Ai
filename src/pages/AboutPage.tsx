@@ -1,18 +1,33 @@
 import { useEffect } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Database, Radar, ShieldCheck, Target, Workflow } from 'lucide-react'
+import {
+  ArrowRight, BrainCircuit, Building2, Cloud, Database, GraduationCap,
+  Headphones, Layers3, Lightbulb, Link2, Monitor, Network, ShieldCheck,
+  Sparkles, Target,
+} from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
 
-const story = [
-  { icon: Database, title: 'Connected Operations', text: 'Birqai brings finance, customer work, projects, people, inventory, procurement, and documents into one organized platform. Teams can follow requests and updates from shared records instead of repeating work across separate tools.' },
-  { icon: Target, title: 'Mission & Vision', text: 'Our mission is to help organizations manage daily work with clarity through connected and dependable technology. Our vision is to become a trusted digital backbone for growing teams as their operations become more complex.' },
+const values = [
+  { icon: Lightbulb, title: 'Innovation', text: 'We keep exploring modern technology to improve how businesses work.' },
+  { icon: ShieldCheck, title: 'Reliability', text: 'We build with care for security, quality, and consistency.' },
+  { icon: Headphones, title: 'Customer Support', text: 'We listen to real challenges and help teams succeed.' },
+  { icon: Sparkles, title: 'Usability', text: 'We design software that makes everyday work easier.' },
 ]
 
-const principles = [
-  { icon: Database, title: 'Single Source of Truth', text: 'Shared records help teams use consistent customer, finance, project, HR, and inventory information. Changes remain connected to the work they affect, giving people a clearer view of current details.' },
-  { icon: ShieldCheck, title: 'Governance Built Into Work', text: 'Role-based access, clear approval paths, and recorded activity support responsible operations. Teams can control who sees information and who can approve or update it.' },
-  { icon: Workflow, title: 'Local Reality, Enterprise Rigor', text: 'Workflows account for local calendars, currency, tax requirements, and practical business needs. Clear steps and permissions help organizations stay consistent as they grow.' },
-  { icon: Radar, title: 'Actionable Intelligence', text: 'Reports and timely alerts help teams notice important work, understand progress, and decide what needs attention. Managers can review shared information and plan follow-up with more confidence.' },
+const engineeringCapabilities = [
+  { icon: Monitor, label: 'Modern web applications' },
+  { icon: Cloud, label: 'Cloud-ready architecture' },
+  { icon: Link2, label: 'API integration' },
+  { icon: Database, label: 'Data management and reporting' },
+  { icon: BrainCircuit, label: 'Artificial intelligence integration' },
+  { icon: Network, label: 'Responsive, user-centered interfaces' },
+]
+
+const audiences = [
+  { icon: Building2, title: 'Growing Businesses', text: 'Coordinate activity and manage growth with a clearer view of daily work.' },
+  { icon: Layers3, title: 'Established Enterprises', text: 'Bring complex processes and teams into a clearer shared view.' },
+  { icon: Headphones, title: 'Service Organizations', text: 'Coordinate employees, customers, and service delivery.' },
+  { icon: GraduationCap, title: 'Technology Companies', text: 'Organize people, projects, and internal operations in one place.' },
 ]
 
 export function AboutPage() {
@@ -54,34 +69,43 @@ export function AboutPage() {
           </motion.div>
         </section>
 
-        <section className="about-editorial-section" aria-labelledby="about-story-title">
-          <h2 id="about-story-title">Our Story &amp; Purpose</h2>
-          <p className="about-editorial-section-note">We focus on making everyday operations easier to understand, coordinate, and improve across an organization.</p>
-          <div className="about-editorial-story-grid">
-            {story.map(({ icon: Icon, title, text }, index) => <motion.article key={title} className="about-editorial-card about-story-card" initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .3 }} transition={{ duration: .4, delay: index * .08 }} whileHover={reduced ? undefined : { y: -4 }}>
-              <span className="about-editorial-icon"><Icon size={25} /></span><div><h3>{title}</h3><p>{text}</p></div><span className="about-editorial-card-strip" />
+        <section className="about-reference-section about-reference-who" aria-labelledby="about-who-title">
+          <div className="about-reference-intro-grid">
+            <div className="about-reference-who-copy">
+              <span className="about-reference-eyebrow">About AIT Technology</span>
+              <h2 id="about-who-title">Who we are</h2>
+              <p>AIT Technology is a technology company committed to helping businesses transform how they operate through thoughtful software.</p>
+              <p>We combine modern software engineering, business process understanding, and user-centered design to build practical, reliable, and adaptable systems.</p>
+            </div>
+            <div className="about-reference-purpose">
+              <article className="about-reference-purpose-card is-dark">
+                <span className="about-reference-purpose-icon"><Target size={21} /></span>
+                <div><h3>Our Mission</h3><p>Deliver accessible, reliable, and innovative solutions that simplify operations and empower organizations to achieve more.</p></div>
+              </article>
+              <article className="about-reference-purpose-card">
+                <span className="about-reference-purpose-icon"><Network size={21} /></span>
+                <div><h3>Our Vision</h3><p>Become a trusted technology partner for smarter, connected, and future-ready business management.</p></div>
+              </article>
+            </div>
+          </div>
+          <div className="about-reference-values-grid">
+            {values.map(({ icon: Icon, title, text }, index) => <motion.article key={title} className="about-reference-value-card" initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .32, delay: index * .05 }} whileHover={reduced ? undefined : { y: -4 }}>
+              <span className="about-reference-card-icon"><Icon size={21} /></span><h3>{title}</h3><p>{text}</p>
             </motion.article>)}
           </div>
         </section>
 
-        <section className="about-editorial-section about-principles-section" aria-labelledby="about-principles-title">
-          <h2 id="about-principles-title">Our 4 Engineering Principles</h2>
-          <p className="about-editorial-section-note">These principles guide how we shape features, permissions, workflows, and information across Birqai ERP.</p>
-          <div className="about-editorial-principles-grid">
-            {principles.map(({ icon: Icon, title, text }, index) => <motion.article key={title} className="about-editorial-card about-principle-card" initial={reduced ? false : { opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .4, delay: index * .06 }} whileHover={reduced ? undefined : { y: -4 }} onPointerMove={event => {
-              const bounds = event.currentTarget.getBoundingClientRect()
-              event.currentTarget.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`)
-              event.currentTarget.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`)
-            }}>
-              <span className="about-editorial-icon"><Icon size={25} /></span><h3>{title}</h3><p>{text}</p><span className="about-editorial-card-strip" />
-            </motion.article>)}
-          </div>
+        <section className="about-reference-engineering" aria-labelledby="about-engineering-title">
+          <div className="about-reference-engineering-copy"><span className="about-reference-eyebrow">How we build</span><h2 id="about-engineering-title">Building with modern technology</h2><p>Our engineering practices keep solutions maintainable, adaptable, and easy to use.</p></div>
+          <ul className="about-reference-engineering-list">{engineeringCapabilities.map(({ icon: Icon, label }) => <li key={label}><span className="about-reference-engineering-icon"><Icon size={17} /></span>{label}</li>)}</ul>
         </section>
 
-        <section className="about-editorial-industries" aria-labelledby="about-industries-title">
-          <div><span className="about-editorial-kicker">Who we serve</span><h2 id="about-industries-title">Target Industries</h2><p className="about-industries-note">Birqai supports teams that coordinate customers, people, projects, and resources every day.</p></div>
-          <div className="about-industry-list">
-            {['Service & Consulting', 'BPO & Customer Support', 'Educational Institutions', 'Trading & Procurement'].map(label => <span key={label} className="about-industry-pill">{label}</span>)}
+        <section className="about-reference-section" aria-labelledby="about-audiences-title">
+          <div className="about-reference-section-heading"><span className="about-reference-eyebrow">Who we serve</span><h2 id="about-audiences-title">Built for organizations moving forward</h2></div>
+          <div className="about-reference-audience-grid">
+            {audiences.map(({ icon: Icon, title, text }, index) => <motion.article key={title} className="about-reference-audience-card" initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .32, delay: index * .05 }} whileHover={reduced ? undefined : { y: -4 }}>
+              <span className="about-reference-card-icon"><Icon size={21} /></span><h3>{title}</h3><p>{text}</p>
+            </motion.article>)}
           </div>
         </section>
 
