@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Minus, Plus } from 'lucide-react'
-import { Link, routes } from '../router'
+import { Minus, Plus } from 'lucide-react'
 
 const questions = [
   {

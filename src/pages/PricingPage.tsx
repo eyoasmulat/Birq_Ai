@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, Layers3 } from 'lucide-react'
+import { ArrowRight, Check, Layers3 } from 'lucide-react'
 import { plans } from '../data/content'
 import { HeroGradient } from '../components/HeroGradient'
 import { Modal } from '../components/Modal'
@@ -20,6 +20,7 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
   const hasLaunchOffer = new URLSearchParams(search).get('offer') === 'launch-20'
   const [activePlanIndex, setActivePlanIndex] = useState(() => Math.max(0, plans.findIndex(plan => plan.name === 'Normal')))
   const [selectedPlanName, setSelectedPlanName] = useState<string | null>(null)
+  const carouselTouchStart = useRef<{ x: number; y: number } | null>(null)
   const selectedPlan = plans.find(plan => plan.name === selectedPlanName)
 
   useEffect(() => {
@@ -29,6 +30,29 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
     }, 4000)
     return () => window.clearInterval(interval)
   }, [embedded, reduced, isMobileCarousel, selectedPlanName])
+
+  function handleCarouselTouchStart(event: TouchEvent<HTMLDivElement>) {
+    const touch = event.touches[0]
+    carouselTouchStart.current = { x: touch.clientX, y: touch.clientY }
+  }
+
+  function handleCarouselTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    const start = carouselTouchStart.current
+    const touch = event.changedTouches[0]
+    carouselTouchStart.current = null
+    if (!start || !touch) return
+
+    const deltaX = touch.clientX - start.x
+    const deltaY = touch.clientY - start.y
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return
+    setActivePlanIndex(index => (index + (deltaX < 0 ? 1 : -1) + plans.length) % plans.length)
+  }
+
+  function handleCarouselKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (!embedded || event.target !== event.currentTarget) return
+    if (event.key === 'ArrowRight') setActivePlanIndex(index => (index + 1) % plans.length)
+    if (event.key === 'ArrowLeft') setActivePlanIndex(index => (index - 1 + plans.length) % plans.length)
+  }
 
   useDocumentTitle(embedded ? undefined : 'Pricing | Birqai')
   return <MotionConfig reducedMotion="user">
@@ -41,14 +65,36 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
           <p>Choose a starting point for your organization. Compare workspace access, modules and support across the three plans.</p>
           {hasLaunchOffer && <p className="mt-3 inline-flex rounded-full bg-[#00008B] px-4 py-1.5 text-sm font-semibold text-[#eee7f0]">Launch offer applied: 20% off all plans for 3 months</p>}
         </motion.div>
-        <div className="pricing-grid">
+
+        <div
+          className="pricing-grid"
+          role={embedded ? 'region' : undefined}
+          aria-label={embedded ? 'Pricing plans. Use the left and right arrow keys to browse.' : undefined}
+          aria-roledescription={embedded ? 'carousel' : undefined}
+          tabIndex={embedded ? 0 : undefined}
+          onKeyDown={handleCarouselKeyDown}
+          onTouchStart={embedded ? handleCarouselTouchStart : undefined}
+          onTouchEnd={embedded ? handleCarouselTouchEnd : undefined}
+          onTouchCancel={embedded ? () => { carouselTouchStart.current = null } : undefined}
+        >
           {plans.map((plan, index) => {
             const relativePosition = (index - activePlanIndex + plans.length) % plans.length
             const carouselPosition = relativePosition === 0 ? 'center' : relativePosition === 1 ? 'right' : 'left'
             return (
               <motion.article
                 key={plan.name}
-                className={'pricing-card' + (plan.name === 'Normal' ? ' pricing-recommended' : '') + (embedded ? ` pricing-carousel-${carouselPosition}` : '')}
+                className={'pricing-card' + (plan.name === 'Normal' ? ' pricing-recommended' : '') + (embedded ? ` pricing-carousel-${carouselPosition} pricing-carousel-selectable` : '')}
+                role={embedded ? 'group' : undefined}
+                aria-label={embedded ? `Select the ${plan.name} plan in the carousel` : undefined}
+                tabIndex={embedded ? 0 : undefined}
+                onClick={() => { if (embedded) setActivePlanIndex(index) }}
+                onKeyDown={event => {
+                  if (!embedded || event.target !== event.currentTarget) return
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    setActivePlanIndex(index)
+                  }
+                }}
                 initial={reduced ? false : { opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -77,12 +123,6 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
           })}
         </div>
         {embedded && <div className="pricing-carousel-controls" role="group" aria-label="Pricing plan carousel controls">
-          <button
-            type="button"
-            className="pricing-carousel-arrow"
-            aria-label="Show previous plan"
-            onClick={() => setActivePlanIndex(index => (index - 1 + plans.length) % plans.length)}
-          ><ArrowLeft size={18} /></button>
           <div className="pricing-carousel-steps" role="group" aria-label="Choose the featured plan">
             {plans.map((plan, index) => <button
               key={plan.name}
@@ -94,14 +134,7 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
             ><span aria-hidden="true" /></button>)}
           </div>
           <span className="pricing-carousel-status">Featured: {plans[activePlanIndex].name}</span>
-          <button
-            type="button"
-            className="pricing-carousel-arrow"
-            aria-label="Show next plan"
-            onClick={() => setActivePlanIndex(index => (index + 1) % plans.length)}
-          ><ArrowRight size={18} /></button>
         </div>}
-
       </div>
       {selectedPlan && <Modal title={selectedPlan.name + ' plan details'} onClose={() => setSelectedPlanName(null)}>
         <div className="pricing-modal-content mt-4">

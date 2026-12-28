@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 
 interface WorkflowNote {
   number: string
+  title: string
   text: string
   cardBg: string
   numberColor: string
@@ -13,7 +14,8 @@ interface WorkflowNote {
 const NOTES: WorkflowNote[] = [
   {
     number: '01',
-    text: 'Capture leads, employee records, requests, and stock movements in one workspace.',
+    title: 'Add the work',
+    text: 'Enter a request, customer detail, employee update, or stock change in one place.',
     cardBg: '#fdeceb',
     numberColor: '#b64b3b',
     tapeBg: 'rgba(235, 114, 102, 0.78)',
@@ -22,7 +24,8 @@ const NOTES: WorkflowNote[] = [
   },
   {
     number: '02',
-    text: 'Route approvals, leave, budgets, and tasks through role-based access rules.',
+    title: 'Get approval',
+    text: 'The right manager reviews each request and approves it or sends it back with a note.',
     cardBg: '#dcf7e2',
     numberColor: '#2d7a47',
     tapeBg: 'rgba(86, 198, 106, 0.78)',
@@ -31,7 +34,8 @@ const NOTES: WorkflowNote[] = [
   },
   {
     number: '03',
-    text: 'Track project milestones, SLA tickets, stock levels, and ledger balances live.',
+    title: 'Track progress',
+    text: 'See what is done, what is waiting, who owns the next step, and when it is due.',
     cardBg: '#fef0bc',
     numberColor: '#94711b',
     tapeBg: 'rgba(239, 212, 106, 0.84)',
@@ -40,7 +44,8 @@ const NOTES: WorkflowNote[] = [
   },
   {
     number: '04',
-    text: 'Review executive digests, export auditable reports, and scale across every unit.',
+    title: 'Review results',
+    text: 'Use reports to understand what happened and decide what your team should do next.',
     cardBg: '#d8f4f7',
     numberColor: '#156f7c',
     tapeBg: 'rgba(108, 199, 206, 0.78)',
@@ -70,10 +75,10 @@ export function WorkflowNotesSection() {
             id="workflow-notes-title"
             className="font-heading text-[clamp(30px,3.8vw,46px)] font-semibold leading-[1.15] tracking-[-0.03em] text-white"
           >
-            So, what happens next?
+            How your work flows
           </h2>
           <p className="mt-3.5 max-w-md text-[13.5px] leading-[1.55] text-[#e4edff] sm:text-[14.5px]">
-            Once your departments connect inside Birqai ERP, daily work moves cleanly from request to verified results.
+            Birqai ERP guides everyday work through four clear steps: add it, approve it, track it, and review the results.
           </p>
         </motion.div>
 
@@ -106,7 +111,10 @@ export function WorkflowNotesSection() {
                 >
                   {note.number}
                 </span>
-                <p className="mt-3 text-[13.5px] leading-[1.45] font-normal text-[#1e2430] sm:text-[14px]">
+                <h3 className="mt-3 font-heading text-[16px] font-bold leading-tight text-[#1e2430] sm:text-[17px]">
+                  {note.title}
+                </h3>
+                <p className="mt-2 text-[13.5px] leading-[1.45] font-normal text-[#1e2430] sm:text-[14px]">
                   {note.text}
                 </p>
               </div>

@@ -43,14 +43,9 @@ export function AboutPage() {
       
             <h1>
               <span className="text-[#00008B]">Built by AIT Technology to Bring Clarity to </span>
-              <motion.span
-                className="text-gradient-brand inline-block"
-                initial={reduced ? false : { opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: .65, delay: .18 }}
-              >
+              <span className="text-[#00008B]">
                 Complex Operations.
-              </motion.span>
+              </span>
             </h1>
             <div className="hero-accent-strip hero-accent-strip-left" aria-hidden="true"><span /></div>
             <motion.p initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .5, delay: .28 }}>

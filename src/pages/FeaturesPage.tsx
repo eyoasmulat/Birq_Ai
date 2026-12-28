@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, BrainCircuit, BriefcaseBusiness, Boxes, CircleDollarSign, Files, LayoutDashboard, LifeBuoy, ShieldCheck, UsersRound } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BrainCircuit, BriefcaseBusiness, Boxes, Check, CircleDollarSign, Files, LayoutDashboard, LifeBuoy, ShieldCheck, UsersRound } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
 import { Link, routes, useDocumentTitle } from '../router'
@@ -106,6 +106,58 @@ const suites: Suite[] = [
   },
 ]
 
+const featureHighlights: Record<string, string[]> = {
+  'Role-Based Customizable Dashboard': ['KPI widgets and status charts for each role', 'Assigned work, deadlines, and approval queues', 'Stock and procurement signals filtered by permissions'],
+  'Global Quick Search': ['Jump to accessible modules and records', 'Search across connected business areas', 'Open search quickly with Ctrl+K or Cmd+K'],
+  'Operations Command Radar': ['Spot blocked work and overdue tasks', 'Review project updates in one place', 'See items that need follow-up'],
+  'Daily Executive Digest': ['Review operational and financial activity', 'See team targets and pending approvals', 'Get a concise summary for leadership'],
+  'Telegram & WhatsApp Morning Briefings': ['See priorities at the start of the day', 'Review meetings and follow-ups', 'Receive reminders for pending approvals'],
+  'Unified Calendar': ['Bring meetings and task deadlines together', 'See approved leave alongside schedules', 'Track project milestones in the same view'],
+  'Lead Management & Scoring': ['Organize incoming leads and their details', 'Review interest and lead scores', 'Find possible duplicates and prioritize follow-up'],
+  'Lead Assignment & Response Tracking': ['Assign new leads to responsible teammates', 'Track first responses and follow-up status', 'Give managers visibility into team response work'],
+  'Clear Customer Records': ['Keep organizations and contacts together', 'Find customer relationship information more easily', 'Maintain a consistent customer history'],
+  'Opportunities & Kanban Board': ['View opportunities by sales stage', 'Follow changes from first contact to decision', 'Keep activity history with each opportunity'],
+  'Marketing Campaigns & Segments': ['Organize audiences into useful segments', 'Coordinate campaign activity', 'Review which efforts bring in leads'],
+  'Activities & Follow-Up Rules': ['Coordinate calls, meetings, and tasks', 'Set reminders for the next action', 'Escalate follow-ups when configured rules require it'],
+  'School & Institutional Onboarding': ['Keep institution and branch details together', 'Track onboarding progress', 'Follow required documents and next steps'],
+  'Portfolio & Project Management': ['Organize teams and project visibility', 'Connect dependencies and milestones', 'Track linked tasks and deliverable acceptance'],
+  'Risk & Scope Governance': ['Record project risks for review', 'Route scope changes through approvals', 'Keep a history of progress decisions'],
+  'Task & Deadline Control': ['Set priorities and due dates', 'Connect checklists and dependencies', 'Coordinate recurring work and reviews'],
+  'Timesheets & Utilization': ['Link time entries to projects and tasks', 'Filter recorded time by project', 'Use entries in billing and utilization reports'],
+  'Weekly & Monthly Planning': ['Set team and employee commitments', 'Link dependencies and supporting evidence', 'Review planned work against actual progress'],
+  'Enterprise Ticketing': ['Create and categorize service requests', 'Add custom fields, comments, and attachments', 'Manage ticket closure and reopening periods'],
+  'Automated SLA Engine': ['Set response and resolution expectations', 'Account for configured working hours', 'Alert teams when a target needs attention'],
+  'Blocker-to-Task Sync': ['Connect a blocker to its related task', 'Mark the task blocked when an issue is opened', 'Clear the blocked status when it is resolved'],
+  'BPO Service Desk Mode': ['Handle service requests in a shared queue', 'Give teams and managers a view of ticket work', 'Review service desk activity and performance'],
+  'Employee Directory & Lifecycle': ['Maintain central employee profiles', 'Protect sensitive HR fields and documents', 'Track training dates and onboarding or exit checklists'],
+  'Work Schedules & Attendance': ['Manage shifts, attendance, and breaks', 'Record attendance correction requests', 'Account for approved leave and holidays'],
+  'Leave Management': ['Configure paid and unpaid leave types', 'Review leave balances and supporting files', 'Route requests to supervisors for approval'],
+  'Performance Management': ['Run structured review cycles and assessments', 'Connect goals, feedback, and evidence', 'Plan development and training recommendations'],
+  'Statutory Payroll Engine': ['Organize salary, earnings, and deductions', 'Prepare payroll for review', 'Manage payslips with local requirements in mind'],
+  'Guided Setup & Ethiopian Fiscal Calendar': ['Set up financial periods', 'Organize account records', 'Bring existing financial information into the workspace'],
+  'Accounts Receivable & Billing': ['Create invoices and record payments', 'Manage credit notes and voids', 'Support recurring, tender, and time-based billing workflows'],
+  'Accounts Payable & Employee Expenses': ['Organize vendors and bills', 'Record payments and expense claims', 'Track upcoming and overdue finance work'],
+  'General Ledger & Banking': ['Keep accounting entries organized', 'Review bank records and reconciliations', 'Prepare cash-flow reporting from connected records'],
+  'Budgets, Cost Centers & Tax Compliance': ['Track budgets and spending by team', 'Review targets across cost centers', 'Organize tax records and finance requirements'],
+  'Procurement-to-Pay': ['Route requisitions through review and approval', 'Connect purchase orders to vendors and projects', 'Turn received orders into vendor bills'],
+  'Goods Receipt Notes': ['Receive goods against an order or directly', 'Separate inspection from final stock-in', 'Create serial or asset tracking records when needed'],
+  'Dual Inventory Tracking': ['Track bulk stock quantities', 'Track individually identified assets', 'Keep both record types in a consistent inventory view'],
+  'Warehouse Operations': ['Manage stock across warehouses', 'Coordinate requests, issues, and transfers', 'Track reservations, assets, adjustments, and replenishment alerts'],
+  'Controlled Business Documents': ['Store files with related business records', 'Keep revisions and important dates organized', 'Review documents with controlled access'],
+  'Real-Time Team Chat & Meetings': ['Use direct, group, and channel conversations', 'Search messages and link work records', 'Record meeting agendas, notes, and action items'],
+  'Dynamic Workflow Engine': ['Set workflow conditions and responsible owners', 'Send notifications at key steps', 'Escalate work when configured rules call for it'],
+  'Enterprise Access & Audit': ['Set permissions by role', 'Limit access to sensitive information', 'Review a history of important activity'],
+  'Role-Scoped Reports': ['Review reports by team permissions', 'See operations, projects, and customer activity', 'Bring people, inventory, and finance measures together'],
+  'Safe Data Exports': ['Export approved business information', 'Respect workspace access rules', 'Share data while keeping permissions in effect'],
+  'AI-Powered ERP Integration': ['Connect AI assistance to shared ERP information', 'Bring insights across finance and operations', 'Use business context from accessible modules'],
+  'Notification Automation': ['Send reminders for due tasks and approvals', 'Alert teams when stock needs attention', 'Notify owners as service targets approach'],
+  'Predictive Business Insights': ['Surface patterns in operational information', 'Review changes that may need attention', 'Support planning conversations with trend context'],
+  'AI Assistant & Knowledge Search': ['Find relevant information in the workspace', 'Get concise answers from accessible records', 'Reduce time spent searching across business areas'],
+  'Workflow Assistance': ['See suggested next steps for configured work', 'Use contextual guidance as a process moves forward', 'Keep suggestions aligned to the current task'],
+  'AI-Assisted Reporting': ['Summarize key report findings', 'Review exceptions and activity changes', 'Identify follow-up priorities for managers'],
+  'Role-Aware AI Access': ['Respect the user’s existing permissions', 'Limit AI answers to accessible records', 'Keep assistance aligned with authorized actions'],
+}
+
 export function FeaturesPage() {
   const [activeSuite, setActiveSuite] = useState(0)
   const [activeFeature, setActiveFeature] = useState(0)
@@ -127,7 +179,7 @@ export function FeaturesPage() {
         <header className="feature-explorer-heading">
 
           <h1>Explore Birqai ERP</h1>
-          <p>Choose a suite, browse its capabilities, and see how each part fits into one connected workspace.</p>
+
         </header>
 
         <nav className="feature-explorer-suites" aria-label="Product suites">
@@ -177,6 +229,12 @@ export function FeaturesPage() {
               <div className="feature-explorer-detail-kicker"><span>{selected.name}</span><span>CAPABILITY {String(activeFeature + 1).padStart(2, '0')} / {String(selected.features.length).padStart(2, '0')}</span></div>
               <h2>{selectedFeature.title}</h2>
               <p>{selectedFeature.detail}</p>
+              <div className="feature-explorer-detail-includes" aria-labelledby="feature-includes-title">
+                <h3 id="feature-includes-title">What this includes</h3>
+                <ul>
+                  {featureHighlights[selectedFeature.title].map(item => <li key={item}><Check size={13} aria-hidden="true" />{item}</li>)}
+                </ul>
+              </div>
             </motion.div>
             <div className="feature-explorer-detail-bottom">
               <div className="feature-explorer-pager">
@@ -184,7 +242,7 @@ export function FeaturesPage() {
                 <span>{String(activeFeature + 1).padStart(2, '0')} <i /> {String(selected.features.length).padStart(2, '0')}</span>
                 <button type="button" aria-label="Next feature" onClick={() => moveFeature(1)}><ArrowRight size={16} /></button>
               </div>
-              <Link to={routes.contact} className="feature-explorer-contact">Talk to our team <ArrowRight size={16} /></Link>
+
             </div>
           </motion.section>
 
