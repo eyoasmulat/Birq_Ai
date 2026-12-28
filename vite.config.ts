@@ -3,8 +3,10 @@ import { resolve } from 'node:path'
 import { defineConfig, loadEnv, type Connect, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { planNames } from './src/config/plans.ts'
 
 function enquiryPlugin(env: Record<string, string>): Plugin {
+  const attempts = new Map<string, number[]>()
   const handle: Connect.NextHandleFunction = async (req, res, next) => {
     if (req.url?.split('?')[0] !== '/api/enquiries') return next()
     if (req.method !== 'POST') {
@@ -17,6 +19,22 @@ function enquiryPlugin(env: Record<string, string>): Plugin {
       res.end(JSON.stringify(body))
     }
     try {
+      const origin = req.headers.origin
+      const host = req.headers.host
+      if (origin && host) {
+        let originHost = ''
+        try { originHost = new URL(origin).host } catch { return reply(403, { error: 'Invalid origin.' }) }
+        if (originHost !== host) return reply(403, { error: 'Origin not allowed.' })
+      }
+      const clientKey = req.socket.remoteAddress ?? 'unknown'
+      const now = Date.now()
+      const recent = (attempts.get(clientKey) ?? []).filter(time => now - time < 10 * 60 * 1000)
+      if (recent.length >= 5) {
+        attempts.set(clientKey, recent)
+        return reply(429, { error: 'Too many enquiries. Please try again later.' })
+      }
+      recent.push(now)
+      attempts.set(clientKey, recent)
       const contentType = String(req.headers['content-type'] ?? '')
       if (contentType && !contentType.toLowerCase().includes('application/json')) {
         return reply(415, { error: 'Content-Type must be application/json.' })
@@ -40,13 +58,15 @@ function enquiryPlugin(env: Record<string, string>): Plugin {
         return reply(400, { error: 'Invalid enquiry payload.' })
       }
       const source = input as Record<string, unknown>
+      // Honeypot field: hidden from real users, filled only by automated bots.
+      if (source.website) return reply(400, { error: 'Invalid enquiry payload.' })
       const limits: Record<string, number> = { name: 120, organization: 160, email: 160, phone: 40, plan: 40, message: 4000 }
       const fields = ['name', 'organization', 'email', 'phone', 'plan', 'message'] as const
       const entry = Object.fromEntries(fields.map(key => [key, String(source[key] ?? '').trim().slice(0, limits[key])])) as Record<string, string>
       if (!entry.name || !entry.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry.email)) {
         return reply(400, { error: 'Name, a valid email and a message are required.' })
       }
-      if (entry.plan && !['Starter', 'Normal', 'VIP'].includes(entry.plan)) {
+      if (entry.plan && !(planNames as readonly string[]).includes(entry.plan)) {
         return reply(400, { error: 'Invalid plan selection.' })
       }
       entry.receivedAt = new Date().toISOString()

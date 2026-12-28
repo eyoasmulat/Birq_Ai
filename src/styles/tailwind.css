@@ -4,11 +4,7 @@
 @theme {
   --color-brand: #304b80;
   --color-navy: #00008B;
-  --color-rose: #ffffff;
   --color-pale: #f1eaf4;
-  --color-slate-400: #89879e;
-  --color-slate-500: #626981;
-  --color-slate-600: #515c76;
   --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
   --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
 }

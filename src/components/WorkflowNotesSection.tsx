@@ -57,10 +57,10 @@ export function WorkflowNotesSection() {
       aria-labelledby="workflow-notes-title"
       className="workflow-notes-outer"
     >
-      <div className="workflow-notes-content mx-auto w-[min(100%-40px,1200px)] px-0 pt-48 pb-12 sm:pt-48 sm:pb-16">
+      <div className="workflow-notes-content mx-auto w-[min(100%-40px,1200px)] px-0 pt-32 pb-8 sm:pt-32 sm:pb-10 lg:pb-10">
 
         <motion.div
-          className="mx-auto max-w-xl text-center"
+          className="max-w-xl text-left"
           initial={reduced ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -72,13 +72,13 @@ export function WorkflowNotesSection() {
           >
             So, what happens next?
           </h2>
-          <p className="mx-auto mt-3.5 max-w-md text-[13.5px] leading-[1.55] text-[#e4edff] sm:text-[14.5px]">
+          <p className="mt-3.5 max-w-md text-[13.5px] leading-[1.55] text-[#e4edff] sm:text-[14.5px]">
             Once your departments connect inside Birqai ERP, daily work moves cleanly from request to verified results.
           </p>
         </motion.div>
 
         {/* Four tilted taped sticky-note cards */}
-        <div className="mx-auto mt-12 grid max-w-[1200px] grid-cols-1 gap-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-7">
+        <div className="mx-auto mt-8 grid max-w-[1200px] grid-cols-1 gap-8 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-7">
           {NOTES.map((note, index) => (
             <motion.article
               key={note.number}

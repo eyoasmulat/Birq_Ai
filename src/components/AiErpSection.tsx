@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, BellRing, ChartNoAxesCombined, ShieldCheck, Workflow } from 'lucide-react'
+import { linkProps, routes } from '../router'
 
 const capabilities = [
   { icon: Workflow, label: 'Automated Workflows' },
@@ -33,7 +34,7 @@ export function AiErpSection() {
         {audiences.map(audience => <span key={audience} className="rounded-full border border-[#eee7f0]/30 bg-[#00008B]/75 px-4 py-2 text-xs font-semibold tracking-wide text-[#eee7f0]/90 sm:text-sm">{audience}</span>)}
       </div>
 
-      <motion.a href="/features" whileHover={reduced ? undefined : { y: -3, scale: 1.035 }} whileTap={reduced ? undefined : { scale: .98 }} transition={{ type: 'spring', stiffness: 320, damping: 18 }} className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#eee7f0]/60 bg-linear-to-r from-[#eee7f0]/15 to-[#eee7f0]/[.06] px-6 py-3 font-semibold text-[#eee7f0] shadow-[0_0_24px_#eee7f026] transition-colors duration-300 hover:bg-[#eee7f0] hover:text-[#00008B] hover:shadow-[0_0_30px_#eee7f040] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#eee7f0] motion-reduce:transform-none">Explore AI Features <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1"/></motion.a>
+      <motion.a {...linkProps(routes.features)} whileHover={reduced ? undefined : { y: -3, scale: 1.035 }} whileTap={reduced ? undefined : { scale: .98 }} transition={{ type: 'spring', stiffness: 320, damping: 18 }} className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#eee7f0]/60 bg-linear-to-r from-[#eee7f0]/15 to-[#eee7f0]/[.06] px-6 py-3 font-semibold text-[#eee7f0] shadow-[0_0_24px_#eee7f026] transition-colors duration-300 hover:bg-[#eee7f0] hover:text-[#00008B] hover:shadow-[0_0_30px_#eee7f040] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#eee7f0] motion-reduce:transform-none">Explore AI Features <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1"/></motion.a>
     </div>
   </section>
 }

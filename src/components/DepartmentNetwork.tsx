@@ -65,11 +65,12 @@ const departments: Department[] = [
 ]
 
 function connectionPath(x: number, y: number) {
+  // viewBox 1000x600 maps x and y percentages directly onto the container.
   const centerX = 500
-  const centerY = 250
+  const centerY = 300
 
   const targetX = x * 10
-  const targetY = y * 5
+  const targetY = y * 6
 
   const dx = targetX - centerX
   const dy = targetY - centerY
@@ -80,9 +81,9 @@ function connectionPath(x: number, y: number) {
       halfHeight / Math.max(Math.abs(dy), 1),
     )
 
-  const startScale = edgeScale(170, 100)
+  const startScale = edgeScale(170, 105)
   // Stop just outside each card so the arrowhead stays visible.
-  const endScale = edgeScale(104, 72)
+  const endScale = edgeScale(95, 72)
 
   const startX = centerX + dx * startScale
   const startY = centerY + dy * startScale
@@ -135,7 +136,7 @@ export function DepartmentNetwork() {
             {/* SVG Connections */}
             <svg
               aria-hidden="true"
-              viewBox="0 0 1000 500"
+              viewBox="0 0 1000 600"
               preserveAspectRatio="none"
               className="pointer-events-none absolute inset-0 hidden size-full lg:block"
             >
@@ -229,6 +230,8 @@ export function DepartmentNetwork() {
               <img
                 src="/department-monitor.png"
                 alt="Birqai ERP workspace displayed on a desktop monitor"
+                width={1344}
+                height={756}
                 className="h-full w-full object-contain drop-shadow-[0_14px_22px_#00008B24]"
               />
             </div>

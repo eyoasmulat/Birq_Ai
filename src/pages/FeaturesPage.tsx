@@ -1,13 +1,13 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, BrainCircuit, BriefcaseBusiness, Boxes, CircleDollarSign, Files, LayoutDashboard, LifeBuoy, ShieldCheck, UsersRound } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
+import { Link, routes, useDocumentTitle } from '../router'
 
 type CatalogFeature = { title: string; detail: string }
 type Suite = { name: string; icon: LucideIcon; summary: string; features: CatalogFeature[] }
 
-const suiteAccents = ['#4f46e5', '#db2777', '#d97706', '#0891b2', '#7c3aed', '#059669', '#ea580c', '#2563eb', '#475569', '#9333ea']
 const dashboardPreviews = [
   '/dashboard-previews/preview-1.png',
   '/dashboard-previews/preview-2.png',
@@ -110,16 +110,12 @@ export function FeaturesPage() {
   const [activeSuite, setActiveSuite] = useState(0)
   const [activeFeature, setActiveFeature] = useState(0)
   const reduced = useReducedMotion()
-  useEffect(() => {
-    const previous = document.title
-    document.title = 'Features | Birqai'
-    return () => { document.title = previous }
-  }, [])
+  useDocumentTitle('Features | Birqai')
 
   const selected = suites[activeSuite]
   const selectedFeature = selected.features[activeFeature]
   const previewImage = dashboardPreviews[(activeSuite + activeFeature) % dashboardPreviews.length]
-  const suiteStyle = { '--suite-accent': suiteAccents[activeSuite] } as CSSProperties
+  const suiteStyle = { '--suite-accent': '#00008B' } as CSSProperties
   const moveFeature = (direction: number) => {
     setActiveFeature(index => (index + direction + selected.features.length) % selected.features.length)
   }
@@ -168,23 +164,27 @@ export function FeaturesPage() {
           </aside>
 
           <motion.section
-            key={`${selected.name}-${selectedFeature.title}`}
             className="feature-explorer-panel feature-explorer-detail"
             aria-live="polite"
-            initial={reduced ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: .3 }}
           >
-            <div className="feature-explorer-detail-kicker"><span>{selected.name}</span><span>CAPABILITY {String(activeFeature + 1).padStart(2, '0')} / {String(selected.features.length).padStart(2, '0')}</span></div>
-            <h2>{selectedFeature.title}</h2>
-            <p>{selectedFeature.detail}</p>
+            <motion.div
+              key={`${selected.name}-${selectedFeature.title}`}
+              className="feature-explorer-detail-content"
+              initial={reduced ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: .2 }}
+            >
+              <div className="feature-explorer-detail-kicker"><span>{selected.name}</span><span>CAPABILITY {String(activeFeature + 1).padStart(2, '0')} / {String(selected.features.length).padStart(2, '0')}</span></div>
+              <h2>{selectedFeature.title}</h2>
+              <p>{selectedFeature.detail}</p>
+            </motion.div>
             <div className="feature-explorer-detail-bottom">
               <div className="feature-explorer-pager">
                 <button type="button" aria-label="Previous feature" onClick={() => moveFeature(-1)}><ArrowLeft size={16} /></button>
                 <span>{String(activeFeature + 1).padStart(2, '0')} <i /> {String(selected.features.length).padStart(2, '0')}</span>
                 <button type="button" aria-label="Next feature" onClick={() => moveFeature(1)}><ArrowRight size={16} /></button>
               </div>
-              <a href="/contact" className="feature-explorer-contact">Talk to our team <ArrowRight size={16} /></a>
+              <Link to={routes.contact} className="feature-explorer-contact">Talk to our team <ArrowRight size={16} /></Link>
             </div>
           </motion.section>
 

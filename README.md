@@ -1,6 +1,6 @@
 # Birqai ERP website
 
-A responsive public product website built with React, TypeScript, Tailwind CSS, Vite and Lucide icons.
+A responsive public product website built with React, TypeScript, Tailwind CSS, Vite, Framer Motion and Lucide icons.
 
 ## Run locally
 
@@ -8,62 +8,59 @@ A responsive public product website built with React, TypeScript, Tailwind CSS, 
 2. Run `npm install`.
 3. Run `npm run dev` and open the local address shown in the terminal.
 
-Run `npm run build` to generate the static frontend in `dist`. Run `npm run preview` to preview the build locally.
+Run `npm run typecheck` to check TypeScript. Run `npm run build` to generate the static frontend in `dist`, and `npm run preview` to preview the build locally.
 
 ## Project structure
 
 ~~~text
 src/
-  components/       Shared UI, navigation, logo, preview and dialogs
-  sections/         Home, About, How It Works, Features, Benefits, Pricing and Contact
+  components/       Shared UI, header, footer, hero, sections and dialogs
+  pages/            Route pages (Home sections are composed in App.tsx)
   data/             Typed navigation, module, workflow and pricing content
+  config/           Shared site contact details and plan names
+  hooks/            Small reusable React hooks
+  router.tsx        Single route map, client-side navigation and title helper
+  styles/           Tailwind theme and shared component styles
   types/            Shared TypeScript interfaces and types
-  App.tsx           Page composition and shared state
+  App.tsx           Route composition and shared state
   main.tsx          React entry point
-  index.css         Tailwind theme and shared styles
   vite-env.d.ts     Environment variable types
-vite.config.ts      Vite configuration and enquiry API
+public/             Static images and SVG assets
+scripts/            Local artwork generator
+vite.config.ts      Vite configuration and dev/preview enquiry API
 tsconfig.json       Strict TypeScript settings
 ~~~
 
 ## Color palette
 
-The palette is inspired by the supplied sign-in screenshot. Theme colors are defined in `src/index.css`.
+Theme tokens are defined in `src/styles/tailwind.css`; shared component styles are in `src/styles/components.css`.
 
 | Color | Value |
 | --- | --- |
-| Navy | `#14234B` |
+| Navy | `#00008B` |
 | Brand blue | `#304B80` |
-| Lavender | `#F1EAF4` |
-| Pink accent | `#D5A0C3` |
+| Lavender | `#EEE7F0` |
+| Accent blue | `#155EEF` |
 
-Run `npm run typecheck` to check the TypeScript interfaces and application code.
-## Home page artwork
+Run `node scripts/generate-hero.mjs` to regenerate the local hero backdrop (uses Node.js built-in modules only).
 
-The full-width background is an original, locally rendered city illustration at `public/ait-city-hero.png`. To regenerate it, run `node scripts/generate-hero.mjs`. The renderer uses Node.js built-in modules.
-
-The home page uses a separate artwork layout on smaller screens. Module cards open the corresponding feature details.
 ## Website settings
 
-Copy `.env.example` to `.env.local` and fill in the available values. Restart the development server after changes. Frontend settings are included at build time.
+Copy `.env.example` to `.env.local` and fill in the available values. Restart the development server after changes. `VITE_*` settings are included at build time.
 
-- `VITE_BIRQAI_LOGO_URL` and `VITE_ERP_SCREENSHOT_URL` can point to official image assets. Local images can be placed in `public` and referenced with paths such as `/birqai-logo.png`.
-- `VITE_AIT_EMAIL`, `VITE_AIT_PHONE`, and `VITE_AIT_ADDRESS` display contact details when supplied.
-- `VITE_AIT_LINKEDIN_URL` and `VITE_AIT_TELEGRAM_URL` display social links when supplied.
+- `VITE_BIRQAI_LOGO_URL` points to the official logo asset; defaults to `/birqai-logo.webp` in `public`.
+- `VITE_ERP_SCREENSHOT_URL` optionally overrides the dashboard preview screenshot in `src/components/Preview.tsx`.
+- `VITE_AIT_EMAIL`, `VITE_AIT_PHONE` and `VITE_AIT_ADDRESS` override the contact details in `src/config/site.ts`, which are shared by the header/footer and contact page.
 - `ENQUIRY_DIRECTORY` defaults to `data`. The local API writes enquiries to `enquiries.jsonl` in that directory.
 - `SALES_WEBHOOK_URL` optionally receives each saved enquiry as JSON. Notification failures are logged and the saved enquiry remains available locally.
 
-The enquiry API runs in the Vite development and preview servers. A static-only deployment will need a separately hosted enquiry API. For a public launch, arrange a persistent backend, sales notification delivery, HTTPS and spam protection with the hosting team.
+The enquiry API runs in the Vite development and preview servers, with basic validation, origin checking, rate limiting and a honeypot field. A static-only deployment needs a separately hosted enquiry API with persistent storage, HTTPS and spam protection.
 
 ## Before publication
 
 - Approve the copy, mission, vision, values, prices and plan limits.
-- Supply the official logo, real ERP screenshots, contact details.
-- Replace the privacy notice with Birqai's approved privacy policy.
-- Verify the contact delivery workflow and test links and forms on mobile and desktop.
+- Supply the official logo, real ERP screenshots and verified contact details.
+- Replace the placeholder privacy notice with Birqai's approved privacy policy.
+- Verify the contact delivery workflow and test links and forms at mobile, tablet and desktop widths, including 200% zoom and `prefers-reduced-motion`.
 
 The current logo and dashboard illustration are placeholders. Prices are sample values from the supplied documentation.
-
-
-
-

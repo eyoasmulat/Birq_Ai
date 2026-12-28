@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { Activity, ArrowRight, Check, ChartNoAxesCombined, Sparkles } from 'lucide-react'
+import { Activity, ArrowRight, Check, ChartNoAxesCombined } from 'lucide-react'
+import { Link, routes } from '../router'
 
 const benefits = [
   'Personalized workflows',
@@ -19,7 +20,7 @@ const proofPoints = [
 export function CustomerSolutionsSection() {
   const reduced = useReducedMotion()
 
-  return <section aria-labelledby="customer-solutions-title" className="customer-solutions-section relative isolate overflow-hidden px-4 py-10 text-[#00008B] sm:px-6 lg:h-[calc(100svh-76px)] lg:min-h-0 lg:py-6">
+  return <section aria-labelledby="customer-solutions-title" className="customer-solutions-section relative isolate overflow-hidden px-4 py-10 text-[#00008B] sm:px-6 lg:min-h-[calc(100svh-76px)] lg:py-10">
     <div aria-hidden="true" className="customer-solutions-glow pointer-events-none absolute inset-0" />
     <div className="relative z-10 mx-auto grid w-full max-w-[1160px] items-center gap-8 lg:grid-cols-[.96fr_1.04fr] lg:gap-10">
       <motion.figure
@@ -30,7 +31,7 @@ export function CustomerSolutionsSection() {
         transition={{ duration: .65, ease: 'easeOut' }}
       >
         <div className="customer-solutions-photo-frame relative aspect-[1.55] overflow-hidden rounded-[28px] sm:aspect-[1.7]">
-          <img src="/customer-solutions-team.png" alt="A team collaborating around computers in a bright workspace" className="customer-solutions-photo h-full w-full object-cover" loading="lazy" decoding="async" />
+          <img src="/customer-solutions-team.png" alt="A team collaborating around computers in a bright workspace" width={1247} height={832} className="customer-solutions-photo h-full w-full object-cover" loading="lazy" decoding="async" />
           <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#071638]/55 via-transparent to-[#071638]/10" />
 
           <motion.div
@@ -83,9 +84,9 @@ export function CustomerSolutionsSection() {
           </div>)}
         </div>
 
-        <a href="/features" className="customer-solutions-cta mt-4 inline-flex items-center gap-2 rounded-xl bg-[#00008B] px-4 py-3 text-[12px] font-bold text-white shadow-[0_10px_24px_#00008b24] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_#00008b35] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1758bb]">
+        <Link to={routes.features} className="customer-solutions-cta mt-4 inline-flex items-center gap-2 rounded-xl bg-[#00008B] px-4 py-3 text-[12px] font-bold text-white shadow-[0_10px_24px_#00008b24] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_#00008b35] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1758bb]">
           Explore Birqai ERP <ArrowRight size={15} />
-        </a>
+        </Link>
       </motion.div>
     </div>
   </section>

@@ -1,5 +1,6 @@
 import { Sparkles, LayoutDashboard, Users, BriefcaseBusiness, Boxes, ShoppingCart, Wallet, Files, MessagesSquare, ChartNoAxesCombined, ShieldCheck, Settings, ClipboardList, CircleCheck, Target, Eye } from 'lucide-react'
 import type { NavigationLink, ModuleDefinition, WorkflowStep, PlanDefinition } from '../types/erp'
+import { planNames } from '../config/plans'
 export const links: NavigationLink[] = [
   { label: 'Home', id: 'home' }, { label: 'About Us', id: 'about' }, { label: 'How It Works', id: 'how' },
   { label: 'Features', id: 'features' }, { label: 'Why Birqai ERP', id: 'why' }, { label: 'Blog', id: 'blog' }, { label: 'Contact Us', id: 'contact' }
@@ -20,16 +21,16 @@ export const modules: ModuleDefinition[] = [
   { name: 'Administration', icon: Settings, text: 'Manage settings and recurring work across the system.', items: ['Settings and reminders', 'Scheduled jobs and recurring tasks', 'Telegram integration'] }
 ]
 export const steps: WorkflowStep[] = [
-  { title: 'Set up', icon: Settings, description: 'Add departments, employees, roles and permissions.' },
-  { title: 'Record', icon: ClipboardList, description: 'Enter requests, tasks, customers and transactions.' },
-  { title: 'Approve', icon: CircleCheck, description: 'Send requests to the responsible people for review.' },
-  { title: 'Track', icon: Eye, description: 'Follow progress, deadlines and stock levels.' },
-  { title: 'Report', icon: ChartNoAxesCombined, description: 'View reports and export them as CSV files.' }
+  { title: 'Set up', icon: Settings, description: 'Add departments, employees, roles and permissions.', summary: 'Add departments, employees, roles and permissions.', detail: 'Create your organization’s structure in the system. Assign roles and permissions so each person can access the information their role allows.' },
+  { title: 'Record', icon: ClipboardList, description: 'Enter requests, tasks, customers and transactions.', summary: 'Enter requests, tasks, customers and transactions.', detail: 'Teams record their daily work in one place, reducing scattered files and the need to type the same information repeatedly.' },
+  { title: 'Approve', icon: CircleCheck, description: 'Send requests to the responsible people for review.', summary: 'Send requests to the responsible people for review.', detail: 'Reviewers check the details and make a decision. Each request follows a clear approval process with accountability along the way.' },
+  { title: 'Track', icon: Eye, description: 'Follow progress, deadlines and stock levels.', summary: 'Follow progress, deadlines and stock levels.', detail: 'Managers and teams monitor work as it moves forward, helping them spot delays or shortages early and take action.' },
+  { title: 'Report', icon: ChartNoAxesCombined, description: 'View reports and export them as CSV files.', summary: 'View reports and export them as CSV files.', detail: 'Review organizational performance, share updates and use reports to plan the next steps.' }
 ]
 export const plans: PlanDefinition[] = [
-  { name: 'Starter', price: '3,000', audience: 'Small teams', users: 'Up to 10 users', features: ['Dashboard, HR, tasks and chat', 'Basic reports', 'Email support'], button: 'Choose Starter' },
-  { name: 'Normal', price: '8,000', audience: 'Growing organizations', users: 'Up to 50 users', features: ['Starter features plus CRM and projects', 'Inventory and procurement', 'Standard reports with CSV export', 'Email and phone support'], button: 'Choose Normal' },
-  { name: 'VIP', price: '20,000', audience: 'Large organizations', users: 'Unlimited users', features: ['All modules, including finance', 'All reports', 'Priority support and training'], button: 'Contact Sales' }
+  { name: planNames[0], price: '3,000', audience: 'Small teams', users: 'Up to 10 users', features: ['Dashboard, HR, tasks and chat', 'Basic reports', 'Email support'], button: 'Choose Starter' },
+  { name: planNames[1], price: '8,000', audience: 'Growing organizations', users: 'Up to 50 users', features: ['Starter features plus CRM and projects', 'Inventory and procurement', 'Standard reports with CSV export', 'Email and phone support'], button: 'Choose Normal' },
+  { name: planNames[2], price: '20,000', audience: 'Large organizations', users: 'Unlimited users', features: ['All modules, including finance', 'All reports', 'Priority support and training'], button: 'Contact Sales' }
 ]
 
 

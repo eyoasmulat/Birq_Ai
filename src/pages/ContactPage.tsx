@@ -1,26 +1,25 @@
 import { useState, type FormEvent } from 'react'
 import { Mail, MapPin, Phone, Send } from 'lucide-react'
+import { siteContact } from '../config/site'
+import { useRoute } from '../router'
 import type { ContactProps } from '../types/erp'
-
-function queryValue(key: string) {
-  return new URLSearchParams(window.location.search).get(key) ?? ''
-}
 
 export function ContactPage({ plan, onPlanChange }: ContactProps) {
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
-  const initialEmail = queryValue('email')
-  const initialIndustry = queryValue('industry')
-  const initialSize = queryValue('size')
-  const initialNeed = queryValue('need')
+  const { search } = useRoute()
+  const params = new URLSearchParams(search)
+  const initialEmail = params.get('email') ?? ''
+  const initialIndustry = params.get('industry')
+  const initialSize = params.get('size')
+  const initialNeed = params.get('need')
   const initialMessage = [
     initialIndustry && `Industry: ${initialIndustry}`,
     initialSize && `Company size: ${initialSize}`,
     initialNeed && `Primary need: ${initialNeed}`,
+    params.get('offer') === 'launch-20' && 'Interested in the launch offer: 20% off all plans for 3 months.',
   ].filter(Boolean).join('\n')
-  const phone = import.meta.env.VITE_AIT_PHONE || '+251972265151'
-  const email = import.meta.env.VITE_AIT_EMAIL || 'info@aittechworld.com'
-  const address = import.meta.env.VITE_AIT_ADDRESS || '22 Bata Complex building\n6th floor infront of Axum Hotel'
+  const { phone, email, address } = siteContact
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -75,6 +74,7 @@ export function ContactPage({ plan, onPlanChange }: ContactProps) {
           <h2>Drop Us a Line</h2>
           <p className="contact-form-intro">Tell us what your organization needs. We’ll get back to you within 24 hours.</p>
           <input type="hidden" name="plan" value={plan}/>
+          <div className="sr-only" aria-hidden="true"><label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off"/></label></div>
           <div className="contact-form-grid">
             <label className="contact-line-field">
               <span className="sr-only">Your Name*</span>

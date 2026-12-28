@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight, BrainCircuit, Building2, Cloud, Database, GraduationCap,
@@ -6,6 +5,7 @@ import {
   Sparkles, Target,
 } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
+import { linkProps, routes, useDocumentTitle } from '../router'
 
 const values = [
   { icon: Lightbulb, title: 'Innovation', text: 'We keep exploring modern technology to improve how businesses work.' },
@@ -32,16 +32,12 @@ const audiences = [
 
 export function AboutPage() {
   const reduced = useReducedMotion()
-  useEffect(() => {
-    const previous = document.title
-    document.title = 'About Us | Birqai'
-    return () => { document.title = previous }
-  }, [])
+  useDocumentTitle('About Us | Birqai')
 
   return <MotionConfig reducedMotion="user">
     <div className="about-page about-editorial-page">
       <HeroGradient />
-      <main className="about-editorial-wrap">
+      <div className="about-editorial-wrap">
         <section className="about-editorial-hero">
           <motion.div className="about-editorial-copy" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55, ease: 'easeOut' }}>
       
@@ -58,14 +54,14 @@ export function AboutPage() {
             </h1>
             <div className="hero-accent-strip hero-accent-strip-left" aria-hidden="true"><span /></div>
             <motion.p initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .5, delay: .28 }}>
-              We engineer enterprise software designed for how modern organizations actually operate-uniting commercial growth, daily execution, people operations, physical inventory, and financial accounting in one disciplined platform. Birqai connects teams around shared information, clearer processes, and practical tools for managing work from start to finish.
+              We engineer enterprise software designed for how modern organizations actually operate — uniting commercial growth, daily execution, people operations, physical inventory, and financial accounting in one disciplined platform. Birqai connects teams around shared information, clearer processes, and practical tools for managing work from start to finish.
             </motion.p>
-            <motion.a className="about-editorial-cta" href="/features" whileHover={reduced ? undefined : { y: -2, scale: 1.01 }} whileTap={reduced ? undefined : { scale: .98 }}>
+            <motion.a className="about-editorial-cta" {...linkProps(routes.features)} whileHover={reduced ? undefined : { y: -2, scale: 1.01 }} whileTap={reduced ? undefined : { scale: .98 }}>
               Explore Operation ERP <ArrowRight size={16} />
             </motion.a>
           </motion.div>
           <motion.div aria-label="Birqai ERP laptop workspace" className="about-editorial-laptop" initial={reduced ? false : { opacity: 0, x: 18, scale: .96 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: .6, delay: .12 }}>
-            <img src="/about-erp-laptop-cutout.png" alt="Birqai ERP calendar workspace on a laptop" />
+            <img src="/about-erp-laptop-cutout.png" alt="Birqai ERP calendar workspace on a laptop" width={1180} height={680} />
           </motion.div>
         </section>
 
@@ -109,7 +105,7 @@ export function AboutPage() {
           </div>
         </section>
 
-      </main>
+      </div>
     </div>
   </MotionConfig>
 }

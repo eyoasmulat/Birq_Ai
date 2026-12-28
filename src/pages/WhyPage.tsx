@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import { ArrowRight, BrainCircuit, Check, Eye, ShieldCheck, Sparkles } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
+import { Link, routes, useDocumentTitle } from '../router'
 
 const reasons = [
   { title: 'All-in-One Business Management', text: 'Connect HR, finance, CRM, inventory, procurement and daily operations in one shared workspace.' },
@@ -55,26 +55,14 @@ function Reason({ index, side }: { index: number; side: 'left' | 'right' }) {
 
 export function WhyPage() {
   const reduced = useReducedMotion()
-  useEffect(() => {
-    const previous = document.title
-    document.title = 'Why Choose Birqai | Birqai'
-    return () => { document.title = previous }
-  }, [])
+  useDocumentTitle('Why Choose Birqai | Birqai')
   return <MotionConfig reducedMotion="user">
     <div className="why-page">
       <HeroGradient />
       <div className="wrap">
-        {/* <motion.div className="why-intro" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
-          <span className="about-eyebrow">Why Choose Birqai</span>
-          <h1><span className="text-[#00008B]">Everything Your Business Needs. </span><span className="text-gradient-brand">One Intelligent ERP Platform.</span></h1>
-
-          <div className="hero-accent-strip" aria-hidden="true"><span /></div>
-
-        </motion.div> */}
         <motion.div className="why-benefits-intro" initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .4 }}>
           <span>WHY BUSINESSES CHOOSE BIRQAI</span>
           <h2>One connected platform for better control.</h2>
-          <p>Discover how Birqai simplifies business management, connects departments and helps organizations maintain control of their operations.</p>
         </motion.div>
         <div className="why-orbit">
           <div className="why-column">{[0, 1, 2].map(index => <Reason key={index} index={index} side="left" />)}</div>
@@ -88,7 +76,7 @@ export function WhyPage() {
             <span className="why-ai-kicker"><Sparkles size={14} /> AI & INNOVATION</span>
             <h2 id="why-ai-title">Smarter Business Management with AI</h2>
             <p>Bring intelligence into everyday work. Birqai’s AI integration can help teams analyze information, discover business knowledge and review useful insights to support informed decisions.</p>
-            <a href="/features" className="why-ai-link">Explore AI features <ArrowRight size={16} /></a>
+            <Link to={routes.features} className="why-ai-link">Explore AI features <ArrowRight size={16} /></Link>
           </div>
           <div className="why-ai-capabilities" aria-label="AI capabilities">
             <div className="why-ai-core"><BrainCircuit size={32} /><span>AI-assisted workspace</span></div>
@@ -118,7 +106,7 @@ export function WhyPage() {
 
         <motion.section className="why-end" initial={reduced ? false : { opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           <div><h2>Ready to Move Your Business Forward?</h2><p>Bring your business operations together, improve visibility and create more connected workflows with Birqai.</p></div>
-          <div className="why-cta-actions"><a className="btn btn-primary" href="/contact">Request a Demo <ArrowRight size={18} /></a><a className="btn btn-outline" href="/contact">Contact Our Team</a></div>
+          <div className="why-cta-actions"><Link className="btn btn-primary" to={routes.contact}>Request a Demo <ArrowRight size={18} /></Link><Link className="btn btn-outline" to={routes.contact}>Contact Our Team</Link></div>
         </motion.section>
       </div>
     </div>
