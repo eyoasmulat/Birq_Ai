@@ -36,7 +36,7 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
       <HeroGradient />
       <div className="wrap">
         <motion.div className="pricing-intro" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <span className="about-eyebrow">Birqai Pricing</span>
+
           <h1>Plans for every stage.</h1>
           <p>Choose a starting point for your organization. Compare workspace access, modules and support across the three plans.</p>
           {hasLaunchOffer && <p className="mt-3 inline-flex rounded-full bg-[#00008B] px-4 py-1.5 text-sm font-semibold text-[#eee7f0]">Launch offer applied: 20% off all plans for 3 months</p>}
