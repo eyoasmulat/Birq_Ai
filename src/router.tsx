@@ -6,7 +6,7 @@ export const routes = {
   how: '/how-it-works',
   features: '/features',
   why: '/why-birqai',
-  pricing: '/pricing',
+  pricing: '/#pricing',
   blog: '/blog',
   contact: '/contact',
 } as const
@@ -40,11 +40,18 @@ function subscribe(listener: () => void) {
 
 function scrollToTarget(hash: string) {
   if (hash) {
-    const element = document.getElementById(decodeURIComponent(hash.slice(1)))
-    if (element) {
-      element.scrollIntoView()
-      return
+    const targetId = decodeURIComponent(hash.slice(1))
+    let attempts = 0
+    const scrollWhenReady = () => {
+      const element = document.getElementById(targetId)
+      if (element) {
+        element.scrollIntoView()
+        return
+      }
+      if (attempts++ < 5) window.requestAnimationFrame(scrollWhenReady)
     }
+    window.requestAnimationFrame(scrollWhenReady)
+    return
   }
   window.scrollTo({ top: 0, left: 0 })
 }

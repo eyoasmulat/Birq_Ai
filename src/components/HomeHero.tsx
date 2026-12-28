@@ -1,6 +1,7 @@
 import { ArrowRight, Gift } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
+import { Link } from '../router'
 
 const highlights = [
   'Connected Operations',
@@ -76,7 +77,7 @@ export function HomeHero() {
           <strong className="block text-lg font-bold">Launch Offer</strong>
           <span className="mt-1 block text-[38px] font-extrabold leading-tight tracking-tight">-20%</span>
           <span className="block text-sm">on all plans for 3 months</span>
-          <a href="/pricing?offer=launch-20" className="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-lg bg-[#344f91] px-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#4564ad]">Claim Offer</a>
+          <Link to="/?offer=launch-20#pricing" className="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-lg bg-[#344f91] px-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#4564ad]">Claim Offer</Link>
         </motion.aside>
       </div>
     </section>

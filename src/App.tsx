@@ -18,7 +18,7 @@ import { HomeCtaSection } from './components/HomeCtaSection'
 import { DemoSection } from './components/DemoSection'
 import { FAQSection } from './components/FAQSection'
 import { HeroGradient } from './components/HeroGradient'
-import { Link, normalizePathname, routes, useDocumentTitle, useRoute } from './router'
+import { Link, navigate, normalizePathname, routes, useDocumentTitle, useRoute } from './router'
 import { siteTitle } from './config/site'
 import { planNames } from './config/plans'
 import type { PlanName } from './types/erp'
@@ -58,6 +58,12 @@ function NotFoundPage() {
   </section>
 }
 
+function PricingRedirect() {
+  const { search } = useRoute()
+  useEffect(() => { navigate('/' + search + '#pricing', { replace: true }) }, [search])
+  return null
+}
+
 export function App() {
   const { pathname, search } = useRoute()
   const path = normalizePathname(pathname)
@@ -67,11 +73,11 @@ export function App() {
   useEffect(() => { setPlan(planFromSearch(search)) }, [search])
 
   let page
-  if (path === routes.about) page = <AboutPage />
+  if (path === '/pricing') page = <PricingRedirect />
+  else if (path === routes.about) page = <AboutPage />
   else if (path === routes.how) page = <HowItWorksPage />
   else if (path === routes.features) page = <FeaturesPage />
   else if (path === routes.why) page = <WhyPage />
-  else if (path === routes.pricing) page = <PricingPage />
   else if (path === routes.blog) page = <BlogPage />
   else if (path.startsWith('/blog/')) page = <BlogPage articleSlug={path.slice('/blog/'.length)} />
   else if (path === routes.contact) page = <div className="contact-page"><HeroGradient /><ContactPage plan={plan} onPlanChange={setPlan} /></div>

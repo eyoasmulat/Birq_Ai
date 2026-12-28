@@ -56,7 +56,7 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
 
   useDocumentTitle(embedded ? undefined : 'Pricing | Birqai')
   return <MotionConfig reducedMotion="user">
-    <div className={'pricing-page' + (embedded ? ' pricing-embedded' : '')}>
+    <div id={embedded ? 'pricing' : undefined} className={'pricing-page' + (embedded ? ' pricing-embedded' : '')}>
       <HeroGradient />
       <div className="wrap">
         <motion.div className="pricing-intro" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>

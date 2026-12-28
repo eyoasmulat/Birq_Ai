@@ -73,9 +73,8 @@ export function WhyPage() {
             <div className="why-column">{[3, 4, 5].map(index => <Reason key={index} index={index} side="right" />)}</div>
           </div>
         </section>
-
-
-        <div className="why-control-grid">
+        <section className="why-followup-screen" aria-label="More reasons to choose Birqai">
+          <div className="why-control-grid">
           <motion.section className="why-detail-panel why-security-panel" aria-labelledby="why-security-title" initial={reduced ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .45 }}>
             <span className="why-detail-icon"><ShieldCheck size={20} /></span>
             <span className="why-section-kicker">SECURITY & INTERNAL CONTROL</span>
@@ -90,13 +89,12 @@ export function WhyPage() {
             <p>Use centralized reports, visual dashboards and operational summaries to review activity and performance across the organization.</p>
             <ul>{reportingCapabilities.map(item => <li key={item}><Check size={14} />{item}</li>)}</ul>
           </motion.section>
-        </div>
-
-
-        <motion.section className="why-end" initial={reduced ? false : { opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <div><h2>Ready to Move Your Business Forward?</h2><p>Bring your business operations together, improve visibility and create more connected workflows with Birqai.</p></div>
-          <div className="why-cta-actions"><Link className="btn btn-primary" to={routes.contact}>Request a Demo <ArrowRight size={18} /></Link><Link className="btn btn-outline" to={routes.contact}>Contact Our Team</Link></div>
-        </motion.section>
+          </div>
+          <motion.section className="why-end" initial={reduced ? false : { opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div><h2>Ready to Move Your Business Forward?</h2><p>Bring your business operations together, improve visibility and create more connected workflows with Birqai.</p></div>
+            <div className="why-cta-actions"><Link className="btn btn-primary" to={routes.contact}>Request a Demo <ArrowRight size={18} /></Link><Link className="btn btn-outline" to={routes.contact}>Contact Our Team</Link></div>
+          </motion.section>
+        </section>
       </div>
     </div>
   </MotionConfig>
