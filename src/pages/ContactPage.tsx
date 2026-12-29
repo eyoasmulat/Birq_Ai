@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Mail, MapPin, Phone, Send } from 'lucide-react'
+import emailjs from '@emailjs/browser'
 import { siteContact } from '../config/site'
 import { useRoute } from '../router'
 import type { ContactProps } from '../types/erp'
@@ -24,21 +25,38 @@ export function ContactPage({ plan, onPlanChange }: ContactProps) {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
-    const body = Object.fromEntries(new FormData(form))
+    const formData = new FormData(form)
+    const senderName = String(formData.get('name') ?? '').trim()
+    const senderEmail = String(formData.get('email') ?? '').trim()
+    const senderPhone = String(formData.get('phone') ?? '').trim()
+    const message = String(formData.get('message') ?? '').trim()
+    const selectedPlan = String(formData.get('plan') ?? '').trim()
+    const subject = selectedPlan ? `Website enquiry — ${selectedPlan} plan` : 'Website enquiry'
+    const { VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY } = import.meta.env
+    if (!VITE_EMAILJS_SERVICE_ID || !VITE_EMAILJS_TEMPLATE_ID || !VITE_EMAILJS_PUBLIC_KEY) {
+      setStatus(`Email delivery is not configured. Please email us at ${email}.`)
+      return
+    }
+
     setBusy(true)
     setStatus('')
     try {
-      const response = await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      })
-      if (!response.ok) throw new Error('Unable to send')
+      await emailjs.send(VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, {
+        from_name: senderName,
+        from_email: senderEmail,
+        reply_to: senderEmail,
+        phone: senderPhone,
+        plan: selectedPlan,
+        subject,
+        message,
+        to_email: email,
+      }, { publicKey: VITE_EMAILJS_PUBLIC_KEY })
       form.reset()
       onPlanChange('')
       setStatus('Thank you! Your enquiry has been received.')
-    } catch {
-      setStatus('Your enquiry could not be sent. Please try again.')
+    } catch (error) {
+      console.error('EmailJS contact form submission failed:', error)
+      setStatus(`Your enquiry could not be sent. Please try again or email us at ${email}.`)
     } finally {
       setBusy(false)
     }
@@ -74,7 +92,6 @@ export function ContactPage({ plan, onPlanChange }: ContactProps) {
           <h2>Drop Us a Line</h2>
           <p className="contact-form-intro">Tell us what your organization needs. We’ll get back to you within 24 hours.</p>
           <input type="hidden" name="plan" value={plan}/>
-          <div className="sr-only" aria-hidden="true"><label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off"/></label></div>
           <div className="contact-form-grid">
             <label className="contact-line-field">
               <span className="sr-only">Your Name*</span>
