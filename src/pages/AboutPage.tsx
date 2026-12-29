@@ -48,7 +48,7 @@ export function AboutPage() {
             </motion.a>
           </motion.div>
           <motion.div aria-label="Birqai ERP tablet workspace" className="about-editorial-device" initial={reduced ? false : { opacity: 0, x: 18, scale: .96 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: .6, delay: .12 }}>
-            <img src="/about-hero-tablet.png" alt="Tablet mockup displaying the BIRQAI ERP calendar workspace" width={864} height={1152} />
+            <img src="/pages/about/hero/tablet.png" alt="Tablet mockup displaying the BIRQAI ERP calendar workspace" width={864} height={1152} />
           </motion.div>
         </section>
 
@@ -67,7 +67,7 @@ export function AboutPage() {
 
             </motion.div>
             <motion.figure className="about-reference-who-visual" initial={reduced ? false : { opacity: 0, x: 18, scale: .98 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: .08 }}>
-              <img src="/about-who-phone.png" alt="Phone mockup showing the AIT ERP sign-in screen" width={864} height={1145} loading="lazy" />
+              <img src="/pages/about/who-we-are/phone.png" alt="Phone mockup showing the AIT ERP sign-in screen" width={864} height={1145} loading="lazy" />
             </motion.figure>
           </div>
           <div className="about-reference-principles" role="group" aria-label="Our mission, core values, and vision">

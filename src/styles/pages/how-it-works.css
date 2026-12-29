@@ -103,6 +103,7 @@
 }
 
 .how-step-image {
+  width: 100%;
   max-width: 410px;
   margin-inline: auto;
 }
@@ -113,13 +114,13 @@
   aspect-ratio: 1180 / 680;
 }
 
-.how-laptop-screen {
+.how-step-image .how-laptop-screen {
   position: absolute;
   z-index: 3;
   top: 7.3%;
   left: 12.9%;
-  width: 73.5%;
-  height: 65%;
+  width: 72.5%;
+  height: 64.4%;
   border-radius: 2px;
   object-fit: fill;
 }

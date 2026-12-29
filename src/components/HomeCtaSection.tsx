@@ -17,7 +17,7 @@ export function HomeCtaSection() {
       </motion.div>
       <motion.div className="relative mx-auto w-full max-w-[720px]" initial={reduced ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .5, delay: .08 }}>
         <div aria-hidden="true" className="absolute inset-[18%_8%_8%] rounded-full bg-[#eee7f0]/10 blur-3xl"/>
-        <img src="/home-cta-devices-cutout.png" alt="BIRQAI ERP dashboard shown on desktop, tablet, and phone screens" width={1344} height={756} loading="lazy" className="relative block w-full object-contain drop-shadow-[0_20px_35px_#11182f88]"/>
+        <img src="/pages/home/cta/devices.png" alt="BIRQAI ERP dashboard shown on desktop, tablet, and phone screens" width={1344} height={756} loading="lazy" className="relative block w-full object-contain drop-shadow-[0_20px_35px_#11182f88]"/>
       </motion.div>
     </div>
   </section>

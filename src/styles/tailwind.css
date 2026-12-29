@@ -14,6 +14,7 @@
 @import "./shared/component-polish.css" layer(components);
 @import "./pages/feature-explorer.css" layer(components);
 @import "./shared/page-overrides.css" layer(components);
+@import "./shared/hero-spacing.css" layer(components);
 @import "./pages/feature-controls.css" layer(components);
 @import "./pages/faq.css" layer(components);
 @import "./pages/why-layout.css" layer(components);

@@ -12,7 +12,7 @@ const benefits = [
 const modules = ['People', 'Finance', 'Operations']
 
 const proofPoints = [
-  { value: '01', label: 'Unified ERP platform' },
+  { value: 'All-In-One-ERP', label: '' },
   { value: '>10', label: 'Connected business areas' },
   { value: 'AI', label: 'Built-in insights' },
 ]
@@ -31,7 +31,7 @@ export function CustomerSolutionsSection() {
         transition={{ duration: .65, ease: 'easeOut' }}
       >
         <div className="customer-solutions-photo-frame relative aspect-[1.55] overflow-hidden rounded-[28px] sm:aspect-[1.7]">
-          <img src="/customer-solutions-team.png" alt="A team collaborating around computers in a bright workspace" width={1247} height={832} className="customer-solutions-photo h-full w-full object-cover" loading="lazy" decoding="async" />
+          <img src="/pages/home/customer-solutions/team.png" alt="A team collaborating around computers in a bright workspace" width={1247} height={832} className="customer-solutions-photo h-full w-full object-cover" loading="lazy" decoding="async" />
           <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#071638]/55 via-transparent to-[#071638]/10" />
 
           <motion.div

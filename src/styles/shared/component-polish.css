@@ -191,7 +191,7 @@
   overflow: hidden;
   background-color: transparent;
   background-image:
-    url('/workflow-wave.svg'),
+    url('/pages/home/workflow-notes/wave.svg'),
     linear-gradient(to bottom, transparent 0, transparent 249px, #00008b 249px);
   background-repeat: no-repeat, no-repeat;
   background-position: top center, top left;
@@ -206,7 +206,7 @@
 @media (max-width: 640px) {
   .workflow-notes-outer {
     background-image:
-      url('/workflow-wave.svg'),
+      url('/pages/home/workflow-notes/wave.svg'),
       linear-gradient(to bottom, transparent 0, transparent 279px, #00008b 279px);
     background-size: 100% 280px, 100% 100%;
   }

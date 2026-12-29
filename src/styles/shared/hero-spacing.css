@@ -1,0 +1,20 @@
+:root {
+  --page-hero-space: clamp(20px, 2.5vw, 32px);
+}
+
+.landing-hero>div.relative,
+.about-editorial-wrap,
+.how-intro,
+.why-page,
+.feature-explorer,
+.pricing-page:not(.pricing-embedded),
+.contact-content,
+.blog-page:not(.blog-listing-page) {
+  padding-block: var(--page-hero-space);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --page-hero-space: clamp(16px, 4vw, 24px);
+  }
+}

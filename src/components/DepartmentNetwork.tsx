@@ -228,7 +228,7 @@ export function DepartmentNetwork() {
             {/* Center ERP Illustration */}
             <div className="relative z-10 col-span-full mx-auto flex h-[190px] w-full max-w-[320px] items-center justify-center sm:mb-3 lg:absolute lg:top-1/2 lg:left-1/2 lg:mb-0 lg:h-[210px] lg:w-[360px] lg:max-w-none lg:-translate-x-1/2 lg:-translate-y-1/2">
               <img
-                src="/department-monitor.png"
+                src="/pages/home/department-network/monitor.png"
                 alt="Birqai ERP workspace displayed on a desktop monitor"
                 width={1344}
                 height={756}

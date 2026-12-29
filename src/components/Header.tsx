@@ -26,18 +26,18 @@ export function Header() {
 
   useEffect(() => { setOpen(false) }, [path])
 
-  return <header id="top" className={'site-header sticky top-0 z-30 shrink-0 border-b border-[#00008B]/20 bg-white px-4 py-2 text-[#00008B] transition-shadow duration-200' + (scrolled ? ' shadow-[0_4px_16px_#00008B18]' : '')}>
-    <div className="mx-auto flex min-h-[60px] w-full max-w-[1600px] items-center justify-between gap-4 px-2 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+  return <header id="top" className={'site-header sticky top-0 z-30 shrink-0 border-b border-[#00008B]/20 bg-white py-2 text-[#00008B] transition-shadow duration-200' + (scrolled ? ' shadow-[0_4px_16px_#00008B18]' : '')}>
+    <div className="mx-auto flex min-h-[67px] w-[min(100%-120px,1280px)] items-center justify-between gap-4 max-md:w-[calc(100%-32px)] lg:grid lg:grid-cols-[1fr_auto_1fr]">
       <Logo />
       <nav aria-label="Main navigation" className="hidden items-center justify-center gap-1 lg:flex">
         {pageLinks.map(({ label, id }) => <Link key={id} to={destinations[id]} aria-current={active(id) ? 'page' : undefined}
-          className="rounded-full px-2.5 py-2.5 text-[13px] font-semibold whitespace-nowrap transition-colors 2xl:px-4 2xl:text-[14px]">
-          {label}
+          className="rounded-full px-3.5 py-2.5 text-[15px] font-semibold whitespace-nowrap transition-colors">
+          {id === 'about' ? 'About us' : id === 'how' ? 'How it works' : label}
         </Link>)}
       </nav>
       <div className="flex items-center justify-end gap-2">
         <Link to={routes.contact} aria-current={active('contact') ? 'page' : undefined} onClick={() => setOpen(false)}
-          className="rounded-full bg-[#00008B] px-5 py-2.5 text-sm font-semibold text-[#ece6f1] transition hover:brightness-125">Contact Us</Link>
+          className="rounded-md bg-[#00008B] px-8 py-3 text-sm font-semibold text-[#ece6f1] transition hover:brightness-125">Contact us</Link>
         <button type="button" onClick={() => setOpen(current => !current)} aria-expanded={open} aria-controls="mobile-navigation" aria-label="Toggle menu"
           className="grid size-10 place-items-center rounded-full border border-[#00008B]/20 lg:hidden">
           {open ? <X size={20} /> : <Menu size={20} />}
