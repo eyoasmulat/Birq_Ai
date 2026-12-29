@@ -1,18 +1,10 @@
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import {
-  ArrowRight, BrainCircuit, Building2, Cloud, Database, GraduationCap,
-  Headphones, Layers3, Lightbulb, Link2, Monitor, Network, ShieldCheck,
-  Sparkles, Target,
+  ArrowRight, BrainCircuit, Building2, Check, Cloud, Database, GraduationCap,
+  Headphones, Layers3, Link2, Monitor, Network,
 } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
 import { linkProps, routes, useDocumentTitle } from '../router'
-
-const values = [
-  { icon: Lightbulb, title: 'Innovation', text: 'We keep exploring modern technology to improve how businesses work.' },
-  { icon: ShieldCheck, title: 'Reliability', text: 'We build with care for security, quality, and consistency.' },
-  { icon: Headphones, title: 'Customer Support', text: 'We listen to real challenges and help teams succeed.' },
-  { icon: Sparkles, title: 'Usability', text: 'We design software that makes everyday work easier.' },
-]
 
 const engineeringCapabilities = [
   { icon: Monitor, label: 'Modern web applications' },
@@ -40,7 +32,7 @@ export function AboutPage() {
       <div className="about-editorial-wrap">
         <section className="about-editorial-hero">
           <motion.div className="about-editorial-copy" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55, ease: 'easeOut' }}>
-      
+
             <h1>
               <span className="text-[#00008B]">Built by AIT Technology to Bring Clarity to </span>
               <span className="text-[#00008B]">
@@ -55,50 +47,58 @@ export function AboutPage() {
               Explore Operation ERP <ArrowRight size={16} />
             </motion.a>
           </motion.div>
-          <motion.div aria-label="Birqai ERP laptop workspace" className="about-editorial-laptop" initial={reduced ? false : { opacity: 0, x: 18, scale: .96 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: .6, delay: .12 }}>
-            <img src="/about-erp-laptop-cutout.png" alt="Birqai ERP calendar workspace on a laptop" width={1180} height={680} />
+          <motion.div aria-label="Birqai ERP tablet workspace" className="about-editorial-device" initial={reduced ? false : { opacity: 0, x: 18, scale: .96 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: .6, delay: .12 }}>
+            <img src="/about-hero-tablet.png" alt="Tablet mockup displaying the BIRQAI ERP calendar workspace" width={864} height={1152} />
           </motion.div>
         </section>
 
         <section className="about-reference-section about-reference-who" aria-labelledby="about-who-title">
-          <div className="about-reference-intro-grid">
-            <div className="about-reference-who-copy">
+          <div className="about-reference-who-intro">
+            <motion.div className="about-reference-who-copy" initial={reduced ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .45 }}>
               <span className="about-reference-eyebrow">About AIT Technology</span>
               <h2 id="about-who-title">Who we are</h2>
-              <p>AIT Technology is a technology company committed to helping businesses transform how they operate through thoughtful software.</p>
-              <p>We combine modern software engineering, business process understanding, and user-centered design to build practical, reliable, and adaptable systems.</p>
-            </div>
-            <div className="about-reference-purpose">
-              <article className="about-reference-purpose-card is-dark">
-                <span className="about-reference-purpose-icon"><Target size={21} /></span>
-                <div><h3>Our Mission</h3><p>Deliver accessible, reliable, and innovative solutions that simplify operations and empower organizations to achieve more.</p></div>
-              </article>
-              <article className="about-reference-purpose-card">
-                <span className="about-reference-purpose-icon"><Network size={21} /></span>
-                <div><h3>Our Vision</h3><p>Become a trusted technology partner for smarter, connected, and future-ready business management.</p></div>
-              </article>
-            </div>
+              <p>AIT Technology is a technology company committed to helping businesses modernize their operations through innovative software solutions and digital transformation.
+
+                We combine software engineering expertise, business process understanding, and user-centered design to develop practical, reliable, and adaptable technology solutions that address real organizational challenges.
+
+                As part of our commitment to improving business operations, we developed BIRQAI ERP, an integrated enterprise resource planning platform designed to help organizations manage their departments, resources, information, and daily activities through one centralized system.
+
+                Our focus is to simplify complex business processes, reduce manual operations, improve collaboration, and provide organizations with better control and visibility over their business activities.</p>
+
+            </motion.div>
+            <motion.figure className="about-reference-who-visual" initial={reduced ? false : { opacity: 0, x: 18, scale: .98 }} whileInView={{ opacity: 1, x: 0, scale: 1 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: .08 }}>
+              <img src="/about-who-phone.png" alt="Phone mockup showing the AIT ERP sign-in screen" width={864} height={1145} loading="lazy" />
+            </motion.figure>
           </div>
-          <div className="about-reference-values-grid">
-            {values.map(({ icon: Icon, title, text }, index) => <motion.article key={title} className="about-reference-value-card" initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .32, delay: index * .05 }} whileHover={reduced ? undefined : { y: -4 }}>
-              <span className="about-reference-card-icon"><Icon size={21} /></span><h3>{title}</h3><p>{text}</p>
-            </motion.article>)}
+          <div className="about-reference-principles" role="group" aria-label="Our mission, core values, and vision">
+            <motion.article className="about-reference-principle" initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .35 }}>
+              <span className="about-reference-principle-check"><Check aria-hidden="true" size={32} strokeWidth={3} /></span>
+              <div><h3>Mission</h3><p>To empower organizations with innovative, reliable, and integrated technology solutions that simplify business operations, improve productivity, and support sustainable organizational growth.</p></div>
+            </motion.article>
+            <motion.article className="about-reference-principle" initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .35, delay: .06 }}>
+              <span className="about-reference-principle-check"><Check aria-hidden="true" size={32} strokeWidth={3} /></span>
+              <div><h3>Core Values</h3><p>We bring these values to our work by exploring useful technology, building secure and dependable systems, listening to our customers, and designing software that makes everyday work easier.</p></div>
+            </motion.article>
+            <motion.article className="about-reference-principle" initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .35, delay: .12 }}>
+              <span className="about-reference-principle-check"><Check aria-hidden="true" size={32} strokeWidth={3} /></span>
+              <div><h3>Vision</h3><p>To become a trusted technology partner by delivering intelligent and adaptable digital solutions that transform how organizations operate, collaborate, and achieve their business goals.</p></div>
+            </motion.article>
           </div>
         </section>
 
-        <section className="about-reference-engineering" aria-labelledby="about-engineering-title">
+        <motion.section className="about-reference-engineering" aria-labelledby="about-engineering-title" initial={reduced ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .45 }}>
           <div className="about-reference-engineering-copy"><span className="about-reference-eyebrow">How we build</span><h2 id="about-engineering-title">Building with modern technology</h2><p>Our engineering practices keep solutions maintainable, adaptable, and easy to use.</p></div>
           <ul className="about-reference-engineering-list">{engineeringCapabilities.map(({ icon: Icon, label }) => <li key={label}><span className="about-reference-engineering-icon"><Icon size={17} /></span>{label}</li>)}</ul>
-        </section>
+        </motion.section>
 
-        <section className="about-reference-section" aria-labelledby="about-audiences-title">
+        <motion.section className="about-reference-section about-reference-audiences" aria-labelledby="about-audiences-title" initial={reduced ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .45 }}>
           <div className="about-reference-section-heading"><span className="about-reference-eyebrow">Who we serve</span><h2 id="about-audiences-title">Built for organizations moving forward</h2></div>
-          <div className="about-reference-audience-grid">
-            {audiences.map(({ icon: Icon, title, text }, index) => <motion.article key={title} className="about-reference-audience-card" initial={reduced ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .32, delay: index * .05 }} whileHover={reduced ? undefined : { y: -4 }}>
-              <span className="about-reference-card-icon"><Icon size={21} /></span><h3>{title}</h3><p>{text}</p>
+          <div className="about-reference-audience-list">
+            {audiences.map(({ icon: Icon, title, text }, index) => <motion.article key={title} className="about-reference-audience-item" initial={reduced ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .32, delay: index * .05 }}>
+              <Icon aria-hidden="true" className="about-reference-audience-icon" size={22} /><div><h3>{title}</h3><p>{text}</p></div>
             </motion.article>)}
           </div>
-        </section>
+        </motion.section>
 
       </div>
     </div>
