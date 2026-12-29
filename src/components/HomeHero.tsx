@@ -37,8 +37,8 @@ export function HomeHero() {
     <section id="home" className="landing-hero relative isolate overflow-hidden bg-[#10145d] text-white">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <img src="/pages/home/hero/office.png" alt="" className="absolute inset-0 size-full object-cover object-center" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,#10145df2_0%,#10145ddd_38%,#10145d9c_69%,#10145d80_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,#10145d88_0%,transparent_43%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#10145df5_0%,#10145de6_28%,#10145d9c_52%,#10145d4d_72%,#10145d1f_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,#10145d4d_0%,#10145d15_28%,transparent_48%)]" />
       </div>
 
       <div className="relative mx-auto flex min-h-[calc(100svh-84px)] w-[min(100%-120px,1248px)] items-center justify-between gap-12 py-12 max-lg:w-[calc(100%-40px)] max-lg:gap-7 max-md:min-h-[calc(100svh-77px)] max-md:flex-col max-md:items-stretch max-md:justify-center max-md:gap-8 max-md:py-9">
@@ -74,7 +74,7 @@ export function HomeHero() {
           </p>
         </motion.div>
 
-        <motion.aside
+        {/* <motion.aside
           aria-label="Launch offer"
           className="relative w-[clamp(280px,24vw,328px)] shrink-0 translate-x-1 translate-y-[40px] rounded-[14px] bg-white px-[30px] pt-[35px] pb-[35px] text-[#171d70] shadow-[0_24px_70px_#050a3c66] max-md:mx-auto max-md:w-[min(100%,328px)] max-md:translate-x-0 max-md:translate-y-0"
           initial={reduced ? false : { opacity: 0, y: 14, scale: .98 }}
@@ -88,7 +88,7 @@ export function HomeHero() {
           <Link to={routes.pricing + '?offer=launch-20'} className="mt-3 inline-flex min-h-[30px] w-full items-center justify-center rounded-lg bg-[#171d70] px-4 py-1 text-[14px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#252e91]">
             Claim offer
           </Link>
-        </motion.aside>
+        </motion.aside> */}
       </div>
     </section>
   </MotionConfig>

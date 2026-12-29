@@ -8,11 +8,7 @@ import { useDocumentTitle } from '../router'
 type CatalogFeature = { title: string; label?: string; detail: string }
 type Suite = { name: string; icon: LucideIcon; summary: string; features: CatalogFeature[] }
 
-const dashboardPreviews = [
-  '/pages/features/previews/preview-1.png',
-  '/pages/features/previews/preview-2.png',
-  '/pages/features/previews/preview-3.png',
-]
+const featurePreview = '/pages/features/previews/feature-overview.png'
 
 const suites: Suite[] = [
   {
@@ -166,7 +162,6 @@ export function FeaturesPage() {
 
   const selected = suites[activeSuite]
   const selectedFeature = selected.features[activeFeature]
-  const previewImage = dashboardPreviews[(activeSuite + activeFeature) % dashboardPreviews.length]
   return <MotionConfig reducedMotion="user">
     <div className="features-page">
       <HeroGradient />
@@ -230,8 +225,7 @@ export function FeaturesPage() {
             <figure className="feature-explorer-preview">
               <div className="feature-explorer-preview-image">
                 <motion.img
-                  key={previewImage}
-                  src={previewImage}
+                  src={featurePreview}
                   alt={`${selectedFeature.title} sample screen`}
                   initial={reduced ? false : { opacity: 0, scale: 1.015 }}
                   animate={{ opacity: 1, scale: 1 }}

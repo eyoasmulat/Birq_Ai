@@ -71,10 +71,7 @@ export function HowItWorksPage() {
             {steps.map((step, index) => <TimelineStep key={step.title} index={index} />)}
           </ol>
         </div>
-        <div className="how-actions">
-          <Link to="/#home" className="btn"><ArrowLeft size={18} /> Back to Home</Link>
-          <Link to={routes.contact} className="btn btn-primary">Contact Us <ArrowRight size={18} /></Link>
-        </div>
+
       </div>
     </div>
   </MotionConfig>

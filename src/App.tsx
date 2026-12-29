@@ -65,6 +65,7 @@ function PricingRedirect() {
 export function App() {
   const { pathname, search } = useRoute()
   const path = normalizePathname(pathname)
+  const showFooter = path !== routes.features
   const [plan, setPlan] = useState<PlanName | ''>(() => planFromSearch(search))
   const [privacy, setPrivacy] = useState(false)
 
@@ -85,7 +86,7 @@ export function App() {
   return <>
     <Header />
     <main>{page}</main>
-    <Footer onPrivacy={() => setPrivacy(true)} />
+    {showFooter && <Footer onPrivacy={() => setPrivacy(true)} />}
     {privacy && <Modal title="Privacy information" onClose={() => setPrivacy(false)}>
       <p className="text-slate-600 mt-3">Enquiry details are used to respond to your request. A full privacy policy will be provided by Birqai before launch.</p>
     </Modal>}
