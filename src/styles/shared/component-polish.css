@@ -1,0 +1,231 @@
+/* === Attractive accent utilities === */
+.text-gradient-brand {
+  background-image: linear-gradient(110deg, #00008B 0%, #ffffff 35%, #00008B 50%, #ffffff 65%, #00008B 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 7s linear infinite;
+}
+
+.hero-accent-strip {
+  position: relative;
+  width: min(220px, 60%);
+  height: 4px;
+  margin: 18px auto 0;
+  border-radius: 999px;
+  background: rgba(38, 52, 91, 0.12);
+  overflow: hidden;
+}
+
+.hero-accent-strip>span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #00008B, #ffffff, #00008B);
+  background-size: 200% 100%;
+  animation: strip-slide 2.8s ease-in-out infinite;
+}
+
+.hero-accent-strip-left {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% center;
+  }
+
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes strip-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .text-gradient-brand,
+  .text-gradient-brand-light,
+  .hero-accent-strip>span {
+    animation: none !important;
+  }
+}
+
+.features-catalog-nav button.is-active {
+  border-color: #00008B;
+  background: linear-gradient(110deg, #00008B, #334d99);
+  color: #eee7f0;
+  box-shadow: 3px 3px 0 #10113c;
+}
+
+/* Keep card faces white across the site; reserve navy for selected cards. */
+.about-card,
+.about-values-grid .about-card,
+.about-editorial-card,
+.core-card,
+.core-suite-card,
+.highlight-card,
+.why-reason,
+.pricing-card:not(.pricing-recommended),
+.features-capability-card {
+  background: #fff;
+}
+
+.blog-page article.group,
+.features-suite-banner,
+.features-catalog-nav,
+.pricing-help,
+.contact-info-panel,
+.department-card {
+  min-height: 122px;
+  border: 1px solid #00008B18;
+  border-radius: 13px;
+  background: #fff;
+  color: #00008B;
+  box-shadow: 0 8px 22px #15244812;
+  transition: background-color .22s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+
+.department-card:hover,
+.department-card.is-highlighted {
+  border-color: #00008B;
+  background: #00008B;
+  color: #fff;
+  box-shadow: 0 12px 26px #00008B2b;
+}
+
+.department-card-icon {
+  border: 1px solid #00008B;
+  background: #00008B;
+  color: #fff;
+  transition: color .22s ease, background-color .22s ease, border-color .22s ease;
+}
+
+.department-card:hover .department-card-icon,
+.department-card.is-highlighted .department-card-icon {
+  border-color: #fff;
+  background: #fff;
+  color: #00008B;
+}
+
+.department-card-description {
+  color: #5b6680;
+  transition: color .22s ease;
+}
+
+.department-card:hover .department-card-description,
+.department-card.is-highlighted .department-card-description {
+  color: #e6eafa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .department-card,
+  .department-card-icon,
+  .department-card-description {
+    transition: none;
+  }
+}
+
+.pricing-card.pricing-recommended,
+.pricing-card.pricing-recommended:hover {
+  border-color: #fff;
+  background: #00008B;
+  color: #eee7f0;
+  box-shadow: 0 22px 52px #00008B38;
+}
+
+.pricing-recommended .pricing-audience,
+.pricing-recommended .pricing-note,
+.pricing-recommended .pricing-price,
+.pricing-recommended h2,
+.pricing-recommended ul,
+.pricing-recommended li svg {
+  color: #eee7f0;
+}
+
+.pricing-recommended .pricing-users {
+  border-color: #eee7f046;
+  color: #eee7f0;
+}
+
+.pricing-recommended .pricing-badge,
+.pricing-recommended .about-icon,
+.pricing-recommended .btn-primary {
+  border-color: #eee7f0;
+  background: #eee7f0;
+  color: #00008B;
+}
+
+.pricing-recommended .pricing-audience,
+.pricing-recommended .pricing-note {
+  color: #d9e4ff;
+}
+
+.about-card:hover,
+.about-editorial-card:hover,
+.core-card:hover,
+.core-suite-card:hover,
+.highlight-card:hover,
+.why-reason:hover,
+.pricing-card:not(.pricing-recommended):hover,
+.features-capability-card:hover {
+  background: #fff;
+}
+
+/* Workflow notes wave background and taped cards */
+.workflow-notes-outer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: transparent;
+  background-image:
+    url('/workflow-wave.svg'),
+    linear-gradient(to bottom, transparent 0, transparent 249px, #00008b 249px);
+  background-repeat: no-repeat, no-repeat;
+  background-position: top center, top left;
+  background-size: 100% 250px, 100% 100%;
+}
+
+.workflow-notes-content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .workflow-notes-outer {
+    background-image:
+      url('/workflow-wave.svg'),
+      linear-gradient(to bottom, transparent 0, transparent 279px, #00008b 279px);
+    background-size: 100% 280px, 100% 100%;
+  }
+}
+
+.workflow-note-tape {
+  border-radius: 2px;
+  clip-path: polygon(4% 0%, 96% 2%, 100% 98%, 0% 96%);
+  background-image:
+    linear-gradient(155deg, transparent 38%, rgba(255, 255, 255, 0.34) 47%, rgba(0, 0, 0, 0.08) 52%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.05));
+  box-shadow: 0 3px 8px rgba(24, 34, 62, 0.14);
+}
+
+.workflow-note-tape::after {
+  position: absolute;
+  inset: 52% 0 auto;
+  height: 1px;
+  content: '';
+  background: rgba(255, 255, 255, 0.32);
+}
+

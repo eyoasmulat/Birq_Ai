@@ -5,9 +5,18 @@ import { HeroGradient } from '../components/HeroGradient'
 import { steps } from '../data/content'
 import { Link, routes, useDocumentTitle } from '../router'
 
+const stepScreens = [
+  { src: '/how-it-works/screens/step-1-dashboard.png', label: 'dashboard overview' },
+  { src: '/how-it-works/screens/step-2-calendar.png', label: 'calendar schedule' },
+  { src: '/how-it-works/screens/step-3-tasks.png', label: 'tasks and deadlines' },
+  { src: '/how-it-works/screens/step-4-weekly-plan.png', label: 'weekly plan commitments' },
+  { src: '/how-it-works/screens/step-5-weekly-report.png', label: 'weekly planning overview' },
+]
+
 function TimelineStep({ index }: { index: number }) {
   const reduced = useReducedMotion()
   const step = steps[index]
+  const screen = stepScreens[index]
   const number = String(index + 1).padStart(2, '0')
   const reverse = index % 2 === 1
   return <motion.li className={'how-step' + (reverse ? ' how-step-reverse' : '')}
@@ -27,7 +36,10 @@ function TimelineStep({ index }: { index: number }) {
       whileInView={{ x: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.7, ease: 'easeOut' }}>
-      <img src="/birqai-dashboard-laptop.png" alt={'Birqai dashboard illustrating the ' + step.title + ' step'} loading={index === 0 ? 'eager' : 'lazy'} width={1180} height={680} />
+      <div className="how-laptop">
+        <img className="how-laptop-screen" src={screen.src} alt={`Birqai ${screen.label} screen for the ${step.title} step`} loading={index === 0 ? 'eager' : 'lazy'} width={1920} height={866} />
+        <img className="how-laptop-frame" src="/birqai-dashboard-laptop.png" alt="" aria-hidden="true" loading={index === 0 ? 'eager' : 'lazy'} width={1180} height={680} />
+      </div>
     </motion.div>
   </motion.li>
 }

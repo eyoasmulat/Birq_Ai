@@ -1,0 +1,229 @@
+/* Compact the feature explorer to fit as one desktop section. */
+@media (min-width: 1101px) {
+  .feature-explorer {
+    padding-block: 20px;
+  }
+
+  #root>main>.features-page .feature-explorer-heading h1 {
+    margin-top: 0;
+    font-size: clamp(32px, 3.2vw, 46px);
+    line-height: 1.05;
+  }
+
+  #root>main>.features-page .feature-explorer-heading>p {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .feature-explorer-suites {
+    gap: 6px;
+    margin-top: 15px;
+    padding-bottom: 10px;
+  }
+
+  .feature-explorer-suite {
+    min-height: 34px;
+    gap: 5px;
+    border-radius: 9px;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+
+  .feature-explorer-suite>svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .feature-explorer-suite>small {
+    min-width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    font-size: 10px;
+  }
+
+  .feature-explorer-layout {
+    height: clamp(320px, 48vh, 390px);
+    grid-template-columns: minmax(200px, .78fr) minmax(220px, .88fr) minmax(340px, 1.34fr);
+    gap: 12px;
+    margin-top: 13px;
+  }
+
+  .feature-explorer-panel {
+    border-radius: 16px;
+  }
+
+  .feature-explorer-list-panel {
+    padding: 12px 10px 10px;
+  }
+
+  .feature-explorer-panel-heading {
+    gap: 7px;
+    padding: 0 6px 8px;
+  }
+
+  .feature-explorer-panel-heading>div>span {
+    font-size: 10px;
+  }
+
+  .feature-explorer-panel-heading h2 {
+    font-size: 16px;
+  }
+
+  .feature-explorer-panel-heading>small {
+    min-width: 24px;
+    height: 24px;
+  }
+
+  .feature-explorer-list {
+    gap: 3px;
+    padding-top: 7px;
+  }
+
+  .feature-explorer-feature {
+    min-height: 34px;
+    grid-template-columns: 21px minmax(0, 1fr) 13px;
+    gap: 5px;
+    padding: 5px 6px;
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+
+  .feature-explorer-feature-number {
+    font-size: 10px;
+  }
+
+  .feature-explorer-detail {
+    padding: clamp(15px, 1.5vw, 21px);
+  }
+
+  .feature-explorer-detail-kicker span:first-child,
+  .feature-explorer-detail-kicker span:last-child {
+    font-size: 10px;
+  }
+
+  .feature-explorer-detail-kicker span:last-child {
+    padding: 4px 6px;
+  }
+
+  .feature-explorer-detail h2 {
+    margin-top: 14px;
+    font-size: clamp(21px, 1.7vw, 27px);
+  }
+
+  .feature-explorer-detail>p,
+  .feature-explorer-detail-content>p {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .feature-explorer-detail-bottom {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .feature-explorer-pager {
+    gap: 7px;
+  }
+
+  .feature-explorer-pager button {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .feature-explorer-contact {
+    gap: 5px;
+    border-radius: 8px;
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .feature-explorer-preview {
+    padding: 9px;
+  }
+
+  .feature-explorer-preview-head {
+    min-height: 28px;
+    padding: 1px 4px 6px;
+  }
+
+  .feature-explorer-preview-head>span:first-child,
+  .feature-explorer-preview-url {
+    font-size: 10px;
+  }
+
+  .feature-explorer-preview figcaption {
+    gap: 8px;
+    padding: 7px 4px 1px;
+  }
+
+  .feature-explorer-preview figcaption>div>span,
+  .feature-explorer-preview figcaption strong,
+  .feature-explorer-preview-tag {
+    font-size: 10px;
+  }
+}
+
+.feature-explorer-detail-includes {
+  flex: 0 0 auto;
+  margin-top: 10px;
+}
+
+.feature-explorer-detail-includes h3 {
+  color: #33436a;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.feature-explorer-detail-includes ul {
+  display: grid;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.feature-explorer-detail-includes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #53617f;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.feature-explorer-detail-includes li svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #168675;
+  stroke-width: 3;
+}
+
+@media (min-width: 1101px) {
+  .feature-explorer-detail-includes {
+    margin-top: 7px;
+  }
+
+  .feature-explorer-detail-includes h3 {
+    font-size: 9px;
+  }
+
+  .feature-explorer-detail-includes ul {
+    gap: 3px;
+    margin-top: 4px;
+  }
+
+  .feature-explorer-detail-includes li {
+    gap: 5px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .feature-explorer-detail-includes li svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+

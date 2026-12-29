@@ -1,0 +1,175 @@
+/* Keep the shared square gradient visible behind every public route. */
+#root>main>.about-page,
+#root>main>.how-page,
+#root>main>.features-page,
+#root>main>.why-page,
+#root>main>.pricing-page,
+#root>main>.contact-page,
+#root>main>.blog-page {
+  background: transparent;
+}
+
+#root>main>.about-editorial-page::before,
+#root>main>.blog-page::before {
+  display: none;
+}
+
+/* Match descriptive copy across page heroes without changing the home hero. */
+#root>main>.about-page .about-editorial-copy>p,
+#root>main>.how-page .how-intro>.wrap>p,
+#root>main>.features-page .feature-explorer-heading>p,
+#root>main>.why-page .why-benefits-intro>p,
+#root>main>.pricing-page .pricing-intro>p:not(.inline-flex),
+#root>main>.contact-page .contact-lead,
+#root>main>.blog-page article>header>p {
+  color: #52617a;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* Use the How It Works hero typography on Why, Features, and Blog. */
+#root>main>.why-page .why-benefits-intro h2,
+#root>main>.features-page .feature-explorer-heading h1,
+#root>main>.blog-page>div>header h1,
+#root>main>.blog-page article>header h1 {
+  color: #00008b;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+
+#root>main>.why-page .why-benefits-intro>p,
+#root>main>.features-page .feature-explorer-heading>p,
+#root>main>.blog-page article>header>p {
+  color: #4e5c74;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .feature-explorer {
+    width: min(100% - 40px, 900px);
+  }
+
+  .feature-explorer-layout {
+    grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr);
+  }
+
+  .feature-explorer-preview {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .feature-explorer-preview-image {
+    min-height: clamp(260px, 38vw, 440px);
+  }
+
+  .feature-explorer-preview-image img {
+    min-height: 0;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 760px) {
+  .feature-explorer {
+    width: min(100% - 32px, 620px);
+    padding-top: 32px;
+  }
+
+  .feature-explorer-heading h1 {
+    font-size: clamp(34px, 8vw, 46px);
+  }
+
+  .feature-explorer-suites {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding: 2px 16px 16px;
+    scrollbar-width: thin;
+  }
+
+  .feature-explorer-suite {
+    flex: 0 0 auto;
+  }
+
+  .feature-explorer-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 17px;
+  }
+
+  .feature-explorer-list-panel {
+    min-height: 0;
+  }
+
+  .feature-explorer-list {
+    max-height: 265px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-explorer-detail {
+    min-height: 0;
+  }
+
+  .feature-explorer-detail-bottom {
+    margin-top: 22px;
+  }
+
+  .feature-explorer-preview {
+    grid-column: auto;
+    min-height: 0;
+  }
+
+  .feature-explorer-preview-image {
+    min-height: clamp(220px, 60vw, 360px);
+  }
+
+  .feature-explorer-preview-image img {
+    min-height: 0;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 480px) {
+  .feature-explorer-heading>p {
+    font-size: 14px;
+  }
+
+  .feature-explorer-list {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-explorer-detail {
+    padding: 21px;
+  }
+
+  .feature-explorer-detail h2 {
+    margin-top: 17px;
+    font-size: 24px;
+  }
+
+  .feature-explorer-detail>p {
+    font-size: 13px;
+  }
+
+  .feature-explorer-preview figcaption {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .feature-explorer-suite,
+  .feature-explorer-feature,
+  .feature-explorer-pager button,
+  .feature-explorer-contact {
+    transition: none;
+  }
+}
+

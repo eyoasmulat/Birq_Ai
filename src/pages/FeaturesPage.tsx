@@ -3,7 +3,7 @@ import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, BrainCircuit, BriefcaseBusiness, Boxes, Check, CircleDollarSign, Files, LayoutDashboard, LifeBuoy, ShieldCheck, UsersRound } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
-import { Link, routes, useDocumentTitle } from '../router'
+import { useDocumentTitle } from '../router'
 
 type CatalogFeature = { title: string; detail: string }
 type Suite = { name: string; icon: LucideIcon; summary: string; features: CatalogFeature[] }
@@ -182,19 +182,19 @@ export function FeaturesPage() {
 
         </header>
 
-        <nav className="feature-explorer-suites" aria-label="Product suites">
-          {suites.map(({ name, icon: Icon, features }, index) => <button
-            key={name}
-            type="button"
-            className={'feature-explorer-suite' + (activeSuite === index ? ' is-active' : '')}
-            aria-pressed={activeSuite === index}
-            onClick={() => { setActiveSuite(index); setActiveFeature(0) }}
-          >
-            <Icon size={17} /><span>{name}</span><small>{String(features.length).padStart(2, '0')}</small>
-          </button>)}
-        </nav>
-
         <div className="feature-explorer-layout" style={suiteStyle}>
+          <nav className="feature-explorer-suites" aria-label="Product suites">
+            {suites.map(({ name, icon: Icon, features }, index) => <button
+              key={name}
+              type="button"
+              className={'feature-explorer-suite' + (activeSuite === index ? ' is-active' : '')}
+              aria-pressed={activeSuite === index}
+              onClick={() => { setActiveSuite(index); setActiveFeature(0) }}
+            >
+              <Icon size={17} /><span>{name}</span><small>{String(features.length).padStart(2, '0')}</small>
+            </button>)}
+          </nav>
+
           <aside className="feature-explorer-panel feature-explorer-list-panel">
             <div className="feature-explorer-panel-heading">
               <div><span>SUITE {String(activeSuite + 1).padStart(2, '0')}</span><h2>Capabilities</h2></div>
@@ -215,57 +215,58 @@ export function FeaturesPage() {
             </nav>
           </aside>
 
-          <motion.section
-            className="feature-explorer-panel feature-explorer-detail"
-            aria-live="polite"
-          >
-            <motion.div
-              key={`${selected.name}-${selectedFeature.title}`}
-              className="feature-explorer-detail-content"
-              initial={reduced ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: .2 }}
+          <div className="feature-explorer-panel feature-explorer-selected">
+            <motion.section
+              className="feature-explorer-detail"
+              aria-live="polite"
             >
-              <div className="feature-explorer-detail-kicker"><span>{selected.name}</span><span>CAPABILITY {String(activeFeature + 1).padStart(2, '0')} / {String(selected.features.length).padStart(2, '0')}</span></div>
-              <h2>{selectedFeature.title}</h2>
-              <p>{selectedFeature.detail}</p>
-              <div className="feature-explorer-detail-includes" aria-labelledby="feature-includes-title">
-                <h3 id="feature-includes-title">What this includes</h3>
-                <ul>
-                  {featureHighlights[selectedFeature.title].map(item => <li key={item}><Check size={13} aria-hidden="true" />{item}</li>)}
-                </ul>
+              <motion.div
+                key={`${selected.name}-${selectedFeature.title}`}
+                className="feature-explorer-detail-content"
+                initial={reduced ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: .2 }}
+              >
+                <div className="feature-explorer-detail-kicker"><span>{selected.name}</span><span>CAPABILITY {String(activeFeature + 1).padStart(2, '0')} / {String(selected.features.length).padStart(2, '0')}</span></div>
+                <h2>{selectedFeature.title}</h2>
+                <p>{selectedFeature.detail}</p>
+                <div className="feature-explorer-detail-includes" aria-labelledby="feature-includes-title">
+                  <h3 id="feature-includes-title">What this includes</h3>
+                  <ul>
+                    {featureHighlights[selectedFeature.title].map(item => <li key={item}><Check size={13} aria-hidden="true" />{item}</li>)}
+                  </ul>
+                </div>
+              </motion.div>
+              <div className="feature-explorer-detail-bottom">
+                <div className="feature-explorer-pager">
+                  <button type="button" aria-label="Previous feature" onClick={() => moveFeature(-1)}><ArrowLeft size={16} /></button>
+                  <span>{String(activeFeature + 1).padStart(2, '0')} <i /> {String(selected.features.length).padStart(2, '0')}</span>
+                  <button type="button" aria-label="Next feature" onClick={() => moveFeature(1)}><ArrowRight size={16} /></button>
+                </div>
               </div>
-            </motion.div>
-            <div className="feature-explorer-detail-bottom">
-              <div className="feature-explorer-pager">
-                <button type="button" aria-label="Previous feature" onClick={() => moveFeature(-1)}><ArrowLeft size={16} /></button>
-                <span>{String(activeFeature + 1).padStart(2, '0')} <i /> {String(selected.features.length).padStart(2, '0')}</span>
-                <button type="button" aria-label="Next feature" onClick={() => moveFeature(1)}><ArrowRight size={16} /></button>
+            </motion.section>
+
+            <figure className="feature-explorer-preview">
+              <div className="feature-explorer-preview-head">
+                <span><i aria-hidden="true" />PRODUCT PREVIEW</span>
+                <span className="feature-explorer-preview-url">birqai · workspace</span>
               </div>
-
-            </div>
-          </motion.section>
-
-          <figure className="feature-explorer-panel feature-explorer-preview">
-            <div className="feature-explorer-preview-head">
-              <span><i aria-hidden="true" />PRODUCT PREVIEW</span>
-              <span className="feature-explorer-preview-url">birqai · workspace</span>
-            </div>
-            <div className="feature-explorer-preview-image">
-              <motion.img
-                key={previewImage}
-                src={previewImage}
-                alt={`${selected.name} sample dashboard screen`}
-                initial={reduced ? false : { opacity: 0, scale: 1.015 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: .35 }}
-              />
-            </div>
-            <figcaption>
-              <div><span>SELECTED SUITE</span><strong>{selected.name}</strong></div>
-              <span className="feature-explorer-preview-tag">Illustrative interface</span>
-            </figcaption>
-          </figure>
+              <div className="feature-explorer-preview-image">
+                <motion.img
+                  key={previewImage}
+                  src={previewImage}
+                  alt={`${selected.name} sample dashboard screen`}
+                  initial={reduced ? false : { opacity: 0, scale: 1.015 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: .35 }}
+                />
+              </div>
+              <figcaption>
+                <div><span>SELECTED SUITE</span><strong>{selected.name}</strong></div>
+                <span className="feature-explorer-preview-tag">Illustrative interface</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </div>

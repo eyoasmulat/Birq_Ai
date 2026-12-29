@@ -1,5 +1,5 @@
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BrainCircuit, Check, Eye, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Eye, ShieldCheck } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
 import { Link, routes, useDocumentTitle } from '../router'
 
@@ -10,14 +10,6 @@ const reasons = [
   { title: 'Advanced Security & Access Control', text: 'Use role permissions, approvals and activity tracking to keep business information controlled.' },
   { title: 'Real-Time Business Visibility', text: 'Bring reports and operational updates together for a clearer view of organizational activity.' },
   { title: 'Flexible & Scalable Platform', text: 'Configure departments, roles and workflows to fit different teams and changing requirements.' },
-]
-
-const aiCapabilities = [
-  'AI-powered business insights',
-  'Intelligent data analysis',
-  'Automated workflow assistance',
-  'Smart information discovery',
-  'Decision-support capabilities',
 ]
 
 const securityCapabilities = [

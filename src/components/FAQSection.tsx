@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Minus, Plus } from 'lucide-react'
+import { ArrowRight, Minus, Plus } from 'lucide-react'
+import { Link, routes } from '../router'
 
 const questions = [
   {
@@ -43,14 +44,6 @@ const questions = [
     question: 'Can I see a demonstration before deciding?',
     answer: 'Yes. Contact the AIT Technology team to request a demonstration and discuss your business needs.',
   },
-  {
-    question: 'Why should my business move from spreadsheets to an ERP system?',
-    answer: 'Spreadsheets can become hard to manage as a business grows. An ERP system keeps information in one place, which helps reduce duplicate entry and errors.',
-  },
-  {
-    question: 'What happens if I need technical support?',
-    answer: 'Contact the AIT Technology team to report the problem and learn about the available support options.',
-  },
 ]
 
 export function FAQSection() {
@@ -59,16 +52,20 @@ export function FAQSection() {
 
   return <section id="faq" className="faq-section" aria-labelledby="faq-title">
     <div className="faq-wrap">
-      <header className="faq-heading">
-        <div>
+      <aside className="faq-intro">
+        <header className="faq-heading">
           <span className="faq-eyebrow">FAQs</span>
           <h2 id="faq-title">Frequently asked questions</h2>
           <p>Answers to common questions about getting started with BIRQAI ERP.</p>
+        </header>
+        <div className="faq-contact-block">
+          <h3>Still have questions?</h3>
+          <p>Talk to our team.</p>
+          <Link className="faq-contact-link" to={routes.contact}>Contact us <ArrowRight size={17} /></Link>
         </div>
+      </aside>
 
-      </header>
-
-      <div className="faq-grid">
+      <div className="faq-grid" aria-label="Frequently asked questions">
         {questions.map(({ question, answer }, index) => {
           const isOpen = openIndex === index
           const answerId = `faq-answer-${index + 1}`

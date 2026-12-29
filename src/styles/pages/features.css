@@ -1,0 +1,45 @@
+/* Features page */
+.features-page {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - 76px);
+  color: #111b43;
+  background: linear-gradient(145deg, #f8f9ff 0%, #eef3fb 54%, #f2eef9 100%);
+}
+
+.features-page>.core-hero,
+.features-page>.core-section {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.modules-page>section>.wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.core-hero-copy,
+.core-section>.wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.core-actions .btn:not(.btn-primary) {
+  border: 1px solid #aab3cb;
+  color: #304b80;
+}
+
+.core-suite-button.is-active {
+  border-color: #00008B33;
+  background: linear-gradient(115deg, #00008B, #35446d);
+  color: #eee7f0;
+  box-shadow: 0 8px 18px #00008B24;
+}
+
+@keyframes core-strip-flow {
+  to {
+    background-position: 200% 0;
+  }
+}
+

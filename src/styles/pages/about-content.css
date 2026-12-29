@@ -1,0 +1,156 @@
+/* About page: pair the story with an existing team photo and open, animated sections. */
+.about-reference-who-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+.about-reference-who-copy {
+  max-width: 650px;
+}
+
+.about-reference-who-visual {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.about-reference-who-visual img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(300px, 40vw, 480px);
+  object-fit: contain;
+  object-position: center;
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+
+.about-reference-who-visual:hover img {
+  transform: scale(1.035);
+}
+
+.about-reference-who-visual figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 40px 20px 17px;
+  background: linear-gradient(transparent, #071b49d9);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+.about-reference-engineering-list {
+  gap: 0 24px;
+}
+
+.about-reference-engineering-list li {
+  min-height: 50px;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid #ffffff2b;
+  border-radius: 0;
+  background: transparent;
+}
+
+.about-reference-engineering-icon {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #dce8ff;
+}
+
+.about-reference-audiences .about-reference-section-heading {
+  max-width: 760px;
+  margin: 0 0 24px;
+  text-align: left;
+}
+
+.about-reference-audience-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #00008b25;
+}
+
+.about-reference-audience-item {
+  display: flex;
+  min-height: 118px;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 19px 24px 19px 0;
+  border-bottom: 1px solid #00008b1c;
+  background: transparent;
+}
+
+.about-reference-audience-item:nth-child(even) {
+  padding-right: 0;
+  padding-left: 24px;
+  border-left: 1px solid #00008b1c;
+}
+
+.about-reference-audience-icon {
+  flex: 0 0 24px;
+  margin-top: 2px;
+  color: #00008b;
+  stroke-width: 1.8;
+}
+
+.about-reference-audience-item h3 {
+  color: #172d68;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.about-reference-audience-item p {
+  max-width: 440px;
+  margin-top: 6px;
+  color: #52617a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .about-reference-who-intro {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .about-reference-who-visual img {
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-reference-who-visual img {
+    max-height: 360px;
+  }
+
+  .about-reference-audience-list {
+    grid-template-columns: 1fr;
+  }
+
+  .about-reference-audience-item,
+  .about-reference-audience-item:nth-child(even) {
+    min-height: 0;
+    padding: 16px 0;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .about-reference-who-visual img,
+  .about-reference-who-visual:hover img {
+    transform: none;
+    transition: none;
+  }
+}
+

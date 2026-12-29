@@ -1,0 +1,150 @@
+/* Why Choose Birqai */
+.why-page {
+  position: relative;
+  isolation: isolate;
+  color: #00008B;
+  padding: clamp(38px, 5vw, 70px) 0;
+  background:
+    radial-gradient(ellipse 62% 24% at 50% 0%, #dce7ff 0%, transparent 100%),
+    linear-gradient(145deg, #f9faff 0%, #f1f5fc 54%, #f7f3ff 100%);
+}
+
+.why-page>.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 40px, 1160px);
+}
+
+.why-intro .about-eyebrow {
+  border: 1px solid #c3bfd7;
+  border-radius: 30px;
+  padding: 7px 15px;
+  letter-spacing: .09em;
+}
+
+.why-orbit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, .72fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 48px);
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.why-column {
+  display: grid;
+  gap: 16px;
+}
+
+.why-reason {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(18px, 2vw, 26px);
+  background: linear-gradient(145deg, #eee7f0ed, #e5ddeaed);
+  border: 1px solid #00008B24;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px #00008B16;
+  transition: border-color .25s, box-shadow .25s;
+}
+
+.why-reason::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  content: '';
+  background: linear-gradient(90deg, transparent, #00008B, #eee7f0, #00008B, transparent);
+  background-size: 200% 100%;
+  animation: core-strip-flow 8s linear infinite;
+}
+
+.why-reason:hover {
+  border-color: #00008B66;
+  box-shadow: 0 18px 36px #00008B25;
+}
+
+.why-reason h2 {
+  font-size: clamp(19px, 1.7vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  margin-bottom: 8px;
+}
+
+.why-reason h2 span {
+  color: #59688d;
+}
+
+.why-reason p,
+.why-end p {
+  color: #00008Bbd;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.why-center {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: clamp(160px, 34vw, 520px);
+}
+
+.why-center span {
+  display: block;
+  font-size: clamp(140px, 34vw, 520px);
+  line-height: 1.1;
+  font-weight: 800;
+  color: #00008B;
+  filter: drop-shadow(0 12px 12px #00008B30);
+}
+
+.why-end {
+  max-width: 1160px;
+  margin: clamp(28px, 4vw, 52px) auto 0;
+  padding: clamp(20px, 2.5vw, 30px);
+  border: 1px solid #00008B24;
+  background: linear-gradient(130deg, #eee7f0ed, #e5ddeaed);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 12px 28px #00008B16;
+}
+
+.why-end h2 {
+  font-size: clamp(26px, 2.5vw, 38px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 800px) {
+  .why-orbit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+
+  .why-center {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: clamp(140px, 34vw, 260px);
+  }
+
+  .why-center span {
+    font-size: clamp(130px, 34vw, 260px);
+  }
+}
+
+@media (max-width: 560px) {
+  .why-orbit {
+    grid-template-columns: 1fr;
+  }
+
+  .why-column {
+    gap: 14px;
+  }
+}
+

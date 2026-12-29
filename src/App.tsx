@@ -11,7 +11,6 @@ import { PricingPage } from './pages/PricingPage'
 import { ContactPage } from './pages/ContactPage'
 import { BlogPage } from './pages/BlogPage'
 import { DepartmentNetwork } from './components/DepartmentNetwork'
-import { WorkflowNotesSection } from './components/WorkflowNotesSection'
 import { AiErpSection } from './components/AiErpSection'
 import { CustomerSolutionsSection } from './components/CustomerSolutionsSection'
 import { HomeCtaSection } from './components/HomeCtaSection'
@@ -35,7 +34,6 @@ function HomePage() {
     <DepartmentNetwork />
     <AiErpSection />
     <CustomerSolutionsSection />
-    <WorkflowNotesSection />
     <PricingPage embedded />
     <FAQSection />
     <HomeCtaSection />

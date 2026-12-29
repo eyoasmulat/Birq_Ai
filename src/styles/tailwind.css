@@ -1,5 +1,25 @@
 @import "tailwindcss";
-@import "./components.css" layer(components);
+@import "./shared/base.css" layer(components);
+@import "./pages/about.css" layer(components);
+@import "./pages/how-it-works.css" layer(components);
+@import "./pages/features.css" layer(components);
+@import "./pages/why.css" layer(components);
+@import "./pages/pricing.css" layer(components);
+@import "./pages/blog.css" layer(components);
+@import "./shared/page-surfaces.css" layer(components);
+@import "./pages/home-pricing.css" layer(components);
+@import "./pages/contact.css" layer(components);
+@import "./pages/home.css" layer(components);
+@import "./pages/why-details.css" layer(components);
+@import "./shared/component-polish.css" layer(components);
+@import "./pages/feature-explorer.css" layer(components);
+@import "./shared/page-overrides.css" layer(components);
+@import "./pages/feature-controls.css" layer(components);
+@import "./pages/faq.css" layer(components);
+@import "./pages/why-layout.css" layer(components);
+@import "./pages/feature-explorer-layout.css" layer(components);
+@import "./pages/feature-explorer-screen.css" layer(components);
+@import "./pages/about-content.css" layer(components);
 
 @theme {
   --color-brand: #304b80;

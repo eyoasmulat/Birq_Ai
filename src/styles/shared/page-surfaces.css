@@ -1,0 +1,12 @@
+/* Reuse the soft teal grid throughout the site's page backgrounds. */
+#root>main,
+.site-grid-surface {
+  background-color: #eaf4f4;
+  background-image:
+    linear-gradient(rgba(0, 0, 139, .075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 139, .075) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(234, 244, 244, .96) 0%, rgba(220, 236, 237, .94) 52%, rgba(231, 241, 241, .96) 100%);
+  background-size: 44px 44px, 44px 44px, 100% 100%;
+  background-attachment: fixed;
+}
+

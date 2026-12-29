@@ -114,10 +114,9 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
                 <p className="pricing-note">per month · sample price</p>
                 <div className="pricing-users">{plan.users}</div>
                 <ul>{plan.features.map(feature => <li key={feature}><Check size={18} /><span>{feature}</span></li>)}</ul>
-                <button type="button" className="pricing-detail-button" aria-haspopup="dialog" onClick={() => setSelectedPlanName(plan.name)}>View plan details</button>
-                <Link className={'btn ' + (plan.name === 'Normal' ? 'btn-primary' : 'btn-outline')} to={'/contact?plan=' + encodeURIComponent(plan.name) + (hasLaunchOffer ? '&offer=launch-20' : '')}>
+                <button type="button" className={'btn ' + (plan.name === 'Normal' ? 'btn-primary' : 'btn-outline')} aria-haspopup="dialog" onClick={() => setSelectedPlanName(plan.name)}>
                   {plan.button} <ArrowRight size={17} />
-                </Link>
+                </button>
               </motion.article>
             )
           })}

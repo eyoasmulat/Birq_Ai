@@ -1,0 +1,82 @@
+/* Keep feature cards steady while the selected suite content changes. */
+.feature-explorer-layout {
+  height: 520px;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.feature-explorer-panel {
+  height: 100%;
+  min-height: 0;
+}
+
+.feature-explorer-suite.is-active,
+.feature-explorer-suite:focus-visible,
+.feature-explorer-feature.is-active,
+.feature-explorer-feature:focus-visible {
+  border-color: #00008b;
+  outline-color: #00008b;
+}
+
+.feature-explorer-feature.is-active {
+  background: color-mix(in srgb, #00008b 9%, white);
+  box-shadow: inset 3px 0 #00008b;
+}
+
+.feature-explorer-feature.is-active .feature-explorer-feature-number,
+.feature-explorer-feature.is-active>svg,
+.feature-explorer-detail-kicker span:first-child,
+.feature-explorer-panel-heading>small {
+  color: #00008b;
+}
+
+.feature-explorer-panel-heading>small {
+  background: #00008b12;
+}
+
+.feature-explorer-list-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.feature-explorer-list {
+  max-height: none;
+  min-height: 0;
+  flex: 1;
+}
+
+.feature-explorer-detail {
+  overflow: hidden;
+}
+
+.feature-explorer-detail-content {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.feature-explorer-detail-content>p {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 14px;
+  color: #53617f;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+@media (max-width: 1100px) {
+  .feature-explorer-layout {
+    height: auto;
+    grid-template-rows: 500px 440px;
+  }
+}
+
+@media (max-width: 760px) {
+  .feature-explorer-layout {
+    grid-template-rows: 360px 420px 360px;
+  }
+}
+
