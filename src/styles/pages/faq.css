@@ -207,14 +207,18 @@
 
 @media (max-width: 640px) {
   .faq-section {
-    height: calc(100svh - 68px);
+    height: auto;
+    min-height: 0;
+    overflow: visible;
     padding: 8px 0;
   }
 
   .faq-wrap {
     width: min(100% - 24px, 560px);
+    height: auto;
+    min-height: 0;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: max-content minmax(0, 1fr);
+    grid-template-rows: auto auto;
     gap: 9px;
   }
 
@@ -266,8 +270,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;
     gap: 5px;
-    overflow-y: auto;
-    padding-right: 3px;
+    overflow: visible;
+    padding-right: 0;
   }
 
   .faq-question {

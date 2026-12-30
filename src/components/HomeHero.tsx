@@ -41,9 +41,9 @@ export function HomeHero() {
         <div className="absolute inset-0 bg-[linear-gradient(0deg,#00008b4d_0%,#00008b15_28%,transparent_48%)]" />
       </div>
 
-      <div className="relative mx-auto flex min-h-[calc(100svh-84px)] w-[min(100%-120px,1248px)] items-center justify-between gap-12 py-12 max-lg:w-[calc(100%-40px)] max-lg:gap-7 max-md:min-h-[calc(100svh-77px)] max-md:flex-col max-md:items-stretch max-md:justify-center max-md:gap-8 max-md:py-9">
+      <div className="relative mx-auto flex min-h-[calc(100svh-84px)] w-[min(100%-120px,1248px)] items-center justify-between gap-12 py-12 max-lg:w-[calc(100%-40px)] max-lg:gap-7 max-md:h-[calc(100svh-77px)] max-md:min-h-[calc(100svh-77px)] max-md:flex-col max-md:items-stretch max-md:justify-center max-md:gap-8 max-md:py-9">
         <motion.div
-          className="w-full max-w-[600px] flex-1"
+          className="w-full max-w-[600px] flex-1 max-md:flex-none"
           initial={reduced ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: .45 }}
