@@ -65,7 +65,7 @@ function PricingRedirect() {
 export function App() {
   const { pathname, search } = useRoute()
   const path = normalizePathname(pathname)
-  const showFooter = path !== routes.features
+  const showFooter = true
   const [plan, setPlan] = useState<PlanName | ''>(() => planFromSearch(search))
   const [privacy, setPrivacy] = useState(false)
 

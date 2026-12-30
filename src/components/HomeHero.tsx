@@ -34,11 +34,11 @@ export function HomeHero() {
   const visibleHighlight = reduced ? currentHighlight : currentHighlight.slice(0, typedCount)
 
   return <MotionConfig reducedMotion="user">
-    <section id="home" className="landing-hero relative isolate overflow-hidden bg-[#10145d] text-white">
+    <section id="home" className="landing-hero relative isolate overflow-hidden bg-[#00008B] text-white">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <img src="/pages/home/hero/office.png" alt="" className="absolute inset-0 size-full object-cover object-center" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,#10145df5_0%,#10145de6_28%,#10145d9c_52%,#10145d4d_72%,#10145d1f_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,#10145d4d_0%,#10145d15_28%,transparent_48%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#00008bf5_0%,#00008be6_28%,#00008b9c_52%,#00008b4d_72%,#00008b1f_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,#00008b4d_0%,#00008b15_28%,transparent_48%)]" />
       </div>
 
       <div className="relative mx-auto flex min-h-[calc(100svh-84px)] w-[min(100%-120px,1248px)] items-center justify-between gap-12 py-12 max-lg:w-[calc(100%-40px)] max-lg:gap-7 max-md:min-h-[calc(100svh-77px)] max-md:flex-col max-md:items-stretch max-md:justify-center max-md:gap-8 max-md:py-9">
@@ -55,10 +55,10 @@ export function HomeHero() {
             Birqai ERP gives your team a clearer view of the business, cuts repetitive coordination and helps everyone make confident decisions as you grow.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
-            <Link to={routes.contact} className="inline-flex min-h-[53px] items-center justify-center rounded-lg bg-white px-8 py-3 text-[15px] font-bold text-[#10145d] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#f0f2ff]">
+            <Link to={routes.contact} className="inline-flex min-h-[53px] items-center justify-center rounded-lg bg-white px-8 py-3 text-[15px] font-bold text-[#00008B] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#f0f2ff]">
               Get started
             </Link>
-            <Link to={routes.features} className="inline-flex min-h-[53px] items-center justify-center rounded-lg border-2 border-[#b9c5ff] bg-[#10145d]/35 px-8 py-3 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10">
+            <Link to={routes.features} className="inline-flex min-h-[53px] items-center justify-center rounded-lg border-2 border-[#b9c5ff] bg-[#00008B]/35 px-8 py-3 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10">
               Explore features
             </Link>
           </div>

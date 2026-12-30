@@ -13,7 +13,7 @@ const modules = ['People', 'Finance', 'Operations']
 
 const proofPoints = [
   { value: 'All-In-One-ERP', label: '' },
-  { value: '>10', label: 'Connected business areas' },
+  { value: '>10', label: 'Connected modules' },
   { value: 'AI', label: 'Built-in insights' },
 ]
 

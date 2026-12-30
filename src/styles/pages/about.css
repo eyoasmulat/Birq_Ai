@@ -102,7 +102,7 @@
   grid-template-columns: 1fr .92fr;
   align-items: center;
   gap: clamp(24px, 5vw, 64px);
-  min-height: 340px;
+  min-height: calc(100svh - 84px - (var(--page-hero-space) * 2));
 }
 
 .about-editorial-copy {
@@ -120,7 +120,7 @@
 
 .about-editorial-copy p {
   margin-top: 16px;
-  color: #354261;
+  color: #00008B;
   font-size: 15px;
   line-height: 1.65;
 }
@@ -163,6 +163,12 @@
   filter: drop-shadow(0 20px 24px #00008B25);
 }
 
+@media (max-width: 767px) {
+  .about-editorial-hero {
+    min-height: calc(100svh - 77px - (var(--page-hero-space) * 2));
+  }
+}
+
 @media (max-width: 760px) {
   .about-editorial-hero {
     grid-template-columns: 1fr;
@@ -188,11 +194,11 @@
 .about-reference-eyebrow {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #155eef22;
+  border: 1px solid #00008B22;
   border-radius: 999px;
   background: linear-gradient(110deg, #ffffffdc, #eaf2ff);
   padding: 7px 11px;
-  color: #155eef;
+  color: #00008B;
   font-size: 12px;
   font-weight: 850;
   letter-spacing: .13em;
@@ -281,7 +287,7 @@
 }
 
 .about-reference-principle p strong {
-  color: #34466f;
+  color: #00008B;
   font-weight: 750;
 }
 
@@ -335,7 +341,7 @@
 .about-reference-tech-card h3,
 .about-reference-audience-card h3 {
   margin-top: 14px;
-  color: #172d68;
+  color: #00008B;
   font-size: 16px;
   font-weight: 800;
   letter-spacing: -.02em;
