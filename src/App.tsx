@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
-import { Modal } from './components/Modal'
 import { HomeHero } from './components/HomeHero'
 import { AboutPage } from './pages/AboutPage'
 import { HowItWorksPage } from './pages/HowItWorksPage'
@@ -67,7 +66,6 @@ export function App() {
   const path = normalizePathname(pathname)
   const showFooter = true
   const [plan, setPlan] = useState<PlanName | ''>(() => planFromSearch(search))
-  const [privacy, setPrivacy] = useState(false)
 
   useEffect(() => { setPlan(planFromSearch(search)) }, [search])
 
@@ -86,9 +84,6 @@ export function App() {
   return <>
     <Header />
     <main>{page}</main>
-    {showFooter && <Footer onPrivacy={() => setPrivacy(true)} />}
-    {privacy && <Modal title="Privacy information" onClose={() => setPrivacy(false)}>
-      <p className="text-slate-600 mt-3">Enquiry details are used to respond to your request. A full privacy policy will be provided by Birqai before launch.</p>
-    </Modal>}
+    {showFooter && <Footer />}
   </>
 }

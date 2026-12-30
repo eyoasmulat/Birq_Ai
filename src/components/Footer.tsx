@@ -16,7 +16,7 @@ const resourceLinks = [
   { title: 'Blog & Insights', href: routes.blog },
 ]
 
-export function Footer({ onPrivacy }: { onPrivacy: () => void }) {
+export function Footer() {
   return <footer className="border-t border-[#eee7f0]/15 bg-[#00008B] text-[#eee7f0]">
     <div className="mx-auto w-[min(100%-40px,1440px)] py-12 sm:py-16">
       <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 md:grid-cols-[minmax(0,1.2fr)_minmax(0,.85fr)_minmax(0,.9fr)_minmax(0,1.05fr)] md:gap-x-5 lg:gap-x-8 xl:gap-x-12">
@@ -60,7 +60,6 @@ export function Footer({ onPrivacy }: { onPrivacy: () => void }) {
         <a href="https://aittechworld.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit AIT Technology website (opens in a new tab)" title="Visit AIT Technology" className="inline-flex h-10 w-[60px] items-center justify-center overflow-hidden rounded-md bg-transparent p-0.5 transition hover:opacity-85">
           <img src="/brand/ait-technology-footer.png" alt="AIT Technology" width={1173} height={864} loading="lazy" className="max-h-full max-w-full object-contain mix-blend-screen" />
         </a>
-        
 
       </div>
     </div>
