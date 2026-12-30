@@ -60,7 +60,7 @@ export function Footer({ onPrivacy }: { onPrivacy: () => void }) {
         <a href="https://aittechworld.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit AIT Technology website (opens in a new tab)" title="Visit AIT Technology" className="inline-flex h-10 w-[60px] items-center justify-center overflow-hidden rounded-md bg-transparent p-0.5 transition hover:opacity-85">
           <img src="/brand/ait-technology-footer.png" alt="AIT Technology" width={1173} height={864} loading="lazy" className="max-h-full max-w-full object-contain mix-blend-screen" />
         </a>
-        <button type="button" className="transition hover:text-white" onClick={onPrivacy}>Privacy information</button>
+        
 
       </div>
     </div>
