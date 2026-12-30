@@ -140,8 +140,8 @@
 }
 
 .pricing-embedded .pricing-card ul {
-  max-height: 72px;
-  overflow-y: auto;
+  max-height: none;
+  overflow: visible;
   gap: 4px;
   margin: 6px 0 8px;
   font-size: 11px;

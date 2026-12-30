@@ -1,9 +1,8 @@
 import { useRef } from 'react'
 import { motion, MotionConfig, useReducedMotion, useScroll } from 'framer-motion'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { HeroGradient } from '../components/HeroGradient'
 import { steps } from '../data/content'
-import { Link, routes, useDocumentTitle } from '../router'
+import { useDocumentTitle } from '../router'
 
 const stepScreens = [
   { src: '/pages/how-it-works/screens/step-1-dashboard.png', label: 'dashboard overview' },

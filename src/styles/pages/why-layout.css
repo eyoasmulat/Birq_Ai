@@ -111,6 +111,25 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .why-first-screen .why-reason {
+    padding-right: 50px;
+    padding-left: 14px;
+  }
+
+  .why-first-screen .why-reason-right {
+    padding-right: 14px;
+    padding-left: 50px;
+  }
+
+  .why-first-screen .why-reason-left .why-number {
+    right: 6px;
+  }
+
+  .why-first-screen .why-reason-right .why-number {
+    right: auto;
+    left: 6px;
+  }
+
   .why-first-screen .why-center {
     min-height: clamp(220px, 34vw, 300px);
   }

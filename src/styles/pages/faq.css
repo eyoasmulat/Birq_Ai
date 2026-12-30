@@ -255,8 +255,10 @@
   .faq-contact-link {
     min-height: 38px;
     margin-top: 7px;
-    padding: 7px 9px;
-    font-size: 12px;
+    gap: 5px;
+    padding: 7px 8px;
+    font-size: 11px;
+    white-space: nowrap;
   }
 
   .faq-grid {
